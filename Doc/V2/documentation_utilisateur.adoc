@@ -1,0 +1,52 @@
+= Spinova — Documentation utilisateur (V2)
+:toc:
+:toc-title: Sommaire
+
+État décrit : branche `main` au 02/12/2026. Seul ce qui existe dans cette version est décrit.
+
+== Présentation
+
+Spinova est la boutique en ligne de toupies de combat à lévitation magnétique.
+Dans cette version, un visiteur peut consulter la page d'accueil et une première interface de catalogue.
+Il n'y a pas encore de compte, de panier ni de commande.
+
+== Installation
+
+. Installer un serveur web avec PHP (WampServer, XAMPP ou équivalent).
+. Placer le *contenu* du dossier `Site/` à la racine du serveur web (les feuilles de style et les images utilisent des chemins commençant par `/`).
+. Renseigner la connexion à la base dans `include/connect.inc.php`. Sans base accessible, le catalogue affiche des produits provisoires.
+. Ouvrir `index.php` dans le navigateur.
+
+NOTE: Sur un serveur Linux, la casse de certains chemins (`Routeur.php`, `Include/`) doit être corrigée avant que le site démarre (tâche #22).
+
+== Se repérer sur le site
+
+Le bandeau en haut de page contient le logo, le menu (Accueil, Catalogue, Initiation, Compétition, Accessoire), une barre de recherche, une icône de panier et un menu de compte.
+
+== Page d'accueil
+
+Elle présente le produit et son principe de lévitation. Le bouton *Voir le catalogue* ouvre le catalogue.
+
+== Catalogue
+
+Chaque produit affiche son nom, son prix, sa catégorie, sa matière, ses coloris et sa note.
+Un produit dont le stock est nul est signalé « Rupture de stock » et son bouton d'achat est désactivé.
+
+La page propose aussi des boutons de catégorie et un panneau de tri et de filtres (tri, mot-clé, fourchette de prix, nouveautés, soldes).
+
+== Limites connues de cette version
+
+[options="header",cols="3,1"]
+|===
+|Limite |Suivi
+|Les boutons de catégorie et « Appliquer les filtres » mènent à une page introuvable (`catalogue.php`). |#28, #34
+|La recherche du bandeau ramène à l'accueil. |#35
+|Les produits affichés sans base sont provisoires et ne sont pas des toupies. |#27
+|La fiche produit et le choix du coloris n'existent pas. |#29
+|« Ajouter au panier » et l'icône du panier ne font pas encore de panier. |#41, #43
+|Connexion et inscription ne sont pas encore disponibles sur `main`. |#36, #39
+|La page Initiation est vide ; Compétition et Accessoire ramènent à l'accueil. |#23
+|L'image du produit sur la page d'accueil est absente du dépôt. |US-01 (#14)
+|Le bouton « Découvrir Autan » ne fait rien. |US-01 (#14)
+|Le catalogue déborde en largeur sur un écran de 375 px. |#30
+|===
