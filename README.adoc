@@ -61,7 +61,7 @@ _À compléter._
 
 == Installation
 
-. Placer le dossier `Site/` à la racine du serveur web.
+. Placer le contenu du dossier `Site/` à la racine du serveur web.
 . Créer la base MySQL et configurer `Site/include/connect.inc.php`.
 
 == Évaluation des sprints (cf. EP)
