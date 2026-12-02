@@ -51,3 +51,7 @@ Gabriel : Round Robin
 - **Frontend :** HTML5, CSS3 Mobile-First (Charte Spinova : Nuit, Orange, Cyan, Blanc, Gris bleu)
 - **Accessibilité :** mémorisation par cookies
 - **Gestion de Version & Projet :** Git, GitHub Projects (Scrum Board & Milestones)
+
+## Evaluation des Sprints SAE - cf. EP
+
+![](https://docs.google.com/spreadsheets/d/e/2PACX-1vTc3HJJ9iSI4aa2I9a567wX1AUEmgGrQsPl7tHGSAJ_Z-lzWXwYhlhcVIhh5vCJxoxHXYKjSLetP6NS/pubchart?oid=1950296416&format=image)
