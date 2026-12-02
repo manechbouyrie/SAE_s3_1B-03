@@ -6,7 +6,7 @@ public function __construct() {
 }
 public function read() {
     $vlistItems = $this->modeleCatalogue->getListItems();
-    if (isset($_GET['orderby']) || isset($_GET['recherche']) || isset($_GET['prix_min']) || isset($_GET['prix_max']) || isset($_GET['nouveaute']) || isset($_GET['soldes'])){
+    if (isset($_GET['orderby']) || isset($_GET['recherche']) || isset($_GET['prix_min']) || isset($_GET['prix_max']) || isset($_GET['nouveaute']) || isset($_GET['soldes']) || isset($_GET['categorie'])) {
         $vlistItems = $this->modeleCatalogue->getListItemsTrier();
     }
     else{

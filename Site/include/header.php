@@ -1,17 +1,17 @@
-<?php $currentRoute = $_GET['route'] ?? 'accueil'; ?>
+<?php $currentRoute = $_GET['route'] ?? 'home'; ?>
 <link rel="stylesheet" href="/CSS/header.css"/>
 <body class="body">
     <header class="spinova-header">
         <div class="container">
             <div class="spinova-header-inner">
                 <!-- Logo -->
-                <a href="index.php?route=accueil" class="spinova-logo">
+                <a href="index.php?route=home" class="spinova-logo">
                     <img src="images/logo.png" alt="Logo Spinova" class="spinova-logo-img" width="auto" height="auto">
                 </a>
 
                 <!-- Navigation principale -->
                 <nav class="spinova-nav" aria-label="Navigation principale">
-                    <a href="index.php?route=accueil"<?= $currentRoute === 'accueil' ? ' class="active" aria-current="page"' : '' ?>>Accueil</a>
+                    <a href="index.php?route=home"<?= $currentRoute === 'home' ? ' class="active" aria-current="page"' : '' ?>>Accueil</a>
                     <a href="index.php?route=catalogue"<?= $currentRoute === 'catalogue' ? ' class="active" aria-current="page"' : '' ?>>Catalogue</a>
                     <a href="index.php?route=initiation"<?= $currentRoute === 'initiation' ? ' class="active" aria-current="page"' : '' ?>>Initiation</a>
                     <a href="index.php?route=competition"<?= $currentRoute === 'competition' ? ' class="active" aria-current="page"' : '' ?>>Compétition</a>

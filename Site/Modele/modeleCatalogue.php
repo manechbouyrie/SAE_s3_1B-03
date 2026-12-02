@@ -43,6 +43,9 @@ class modeleCatalogue {
                 if(isset($_GET['soldes'])) {
                     $req .= ' WHERE soldes.IdProduit = Produit.IdProduit';
                 }
+                if (isset($_GET['categorie'])) {
+                    $req .= ' WHERE NomCategorie = :categorie';
+                }
                 if (isset($_GET['orderby'])) {
                     $req .= ' ORDER BY :orderby';
                 }
