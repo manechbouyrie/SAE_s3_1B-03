@@ -43,6 +43,8 @@ Répartition SAÉ Python (ordonnancement) : Manech (EDF), Timéo (FIFO), Arthur 
 
 * link:Doc/Spinova_Product_Backlog_Complet_V2.pdf[Product backlog]
 * link:Doc/V2/cahier_recette.adoc[Cahier de recette]
+* link:Doc/V2/documentation_utilisateur.adoc[Documentation utilisateur]
+* link:Doc/V2/documentation_conception.adoc[Documentation de conception]
 
 == Chiffrage du projet
 
