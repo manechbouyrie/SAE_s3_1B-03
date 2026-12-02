@@ -1,0 +1,224 @@
+= Cahier de recette Spinova — Version 2 (sprint 2)
+:toc:
+
+== Contexte
+
+Environnement : serveur web, version PHP et MySQL : _à compléter_. Jeu de données : script SQL du dépôt.
+
+== Suivi des versions
+
+[cols="1,2,4"]
+|===
+|Version |Date |Modification
+|2.0 |02/12/2026 |Initialisation
+|===
+
+== US-01 — Découvrir Spinova depuis l'accueil
+
+[cols="1,3,3,2,1",options="header"]
+|===
+|ID |Action |Résultat attendu |Résultat obtenu |OK/KO
+
+|T01.1
+|Ouvrir index.php
+|L'accroche, un produit et le menu s'affichent sans erreur PHP
+|
+|
+
+|T01.2
+|Cliquer sur le bouton vers le catalogue
+|La page catalogue s'ouvre
+|
+|
+|===
+
+Testeur : — Date : 
+
+== US-02 — Parcourir le catalogue par catégorie
+
+[cols="1,3,3,2,1",options="header"]
+|===
+|ID |Action |Résultat attendu |Résultat obtenu |OK/KO
+
+|T02.1
+|Cliquer sur la catégorie Initiation
+|Seuls les produits Initiation et le bon compteur s'affichent
+|
+|
+
+|T02.2
+|Cliquer sur Tout
+|Tous les produits réapparaissent
+|
+|
+|===
+
+Testeur : — Date : 
+
+== US-03 — Consulter la fiche d'un produit
+
+[cols="1,3,3,2,1",options="header"]
+|===
+|ID |Action |Résultat attendu |Résultat obtenu |OK/KO
+
+|T03.1
+|Cliquer sur une toupie
+|Sa fiche affiche toutes les informations attendues
+|
+|
+
+|T03.2
+|Saisir un identifiant inexistant dans l'URL
+|Message « produit introuvable »
+|
+|
+|===
+
+Testeur : — Date : 
+
+== US-04 — Repérer les produits en rupture de stock
+
+[cols="1,3,3,2,1",options="header"]
+|===
+|ID |Action |Résultat attendu |Résultat obtenu |OK/KO
+
+|T04.1
+|Afficher un produit de stock 0
+|Mention visible et bouton désactivé
+|
+|
+
+|T04.2
+|Envoyer l'ajout au panier à la main pour ce produit
+|Le serveur refuse
+|
+|
+|===
+
+Testeur : — Date : 
+
+== US-05 — Filtrer et trier les produits
+
+[cols="1,3,3,2,1",options="header"]
+|===
+|ID |Action |Résultat attendu |Résultat obtenu |OK/KO
+
+|T05.1
+|Filtrer de 10 à 20 € et trier par prix croissant
+|Seuls les produits de la fourchette, dans l'ordre
+|
+|
+
+|T05.2
+|Rechercher « zzzz »
+|Message « 0 produit »
+|
+|
+|===
+
+Testeur : — Date : 
+
+== US-06 — Créer un compte
+
+[cols="1,3,3,2,1",options="header"]
+|===
+|ID |Action |Résultat attendu |Résultat obtenu |OK/KO
+
+|T06.1
+|S'inscrire avec des données valides
+|Compte créé, mot de passe haché en base
+|
+|
+
+|T06.2
+|S'inscrire avec un e-mail déjà utilisé
+|Refus avec message
+|
+|
+|===
+
+Testeur : — Date : 
+
+== US-07 — Se connecter et se déconnecter
+
+[cols="1,3,3,2,1",options="header"]
+|===
+|ID |Action |Résultat attendu |Résultat obtenu |OK/KO
+
+|T07.1
+|Se connecter avec un mot de passe faux
+|Message générique, pas de connexion
+|
+|
+
+|T07.2
+|Se déconnecter puis ouvrir Mon compte
+|Redirection vers la connexion
+|
+|
+|===
+
+Testeur : — Date : 
+
+== US-08 — Ajouter un produit au panier
+
+[cols="1,3,3,2,1",options="header"]
+|===
+|ID |Action |Résultat attendu |Résultat obtenu |OK/KO
+
+|T08.1
+|Ajouter un produit avec un coloris
+|Le panier contient le bon coloris
+|
+|
+
+|T08.2
+|Demander plus que le stock
+|Refus avec message
+|
+|
+|===
+
+Testeur : — Date : 
+
+== US-09 — Gérer mon panier
+
+[cols="1,3,3,2,1",options="header"]
+|===
+|ID |Action |Résultat attendu |Résultat obtenu |OK/KO
+
+|T09.1
+|Passer une quantité de 1 à 2
+|Le total est mis à jour
+|
+|
+
+|T09.2
+|Supprimer la seule ligne
+|Le panier est vide
+|
+|
+|===
+
+Testeur : — Date : 
+
+== US-10 — Passer une commande
+
+[cols="1,3,3,2,1",options="header"]
+|===
+|ID |Action |Résultat attendu |Résultat obtenu |OK/KO
+
+|T10.1
+|Valider un panier en étant connecté
+|Commande créée au statut devis, stock diminué
+|
+|
+
+|T10.2
+|Valider quand le stock est devenu insuffisant
+|Refus, aucune écriture en base
+|
+|
+|===
+
+Testeur : — Date : 
