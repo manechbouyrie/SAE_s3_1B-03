@@ -21,4 +21,47 @@ class modeleConnexion {
         }
         return null;
     }
+
+    public function addCompte($nom, $prenom, $email, $numeroTelephone, $mot_de_passe) {
+        global $conn;
+        include_once __DIR__ . '/../include/connect.inc.php';
+        if ($conn instanceof PDO) {
+            try {
+                $req = 'INSERT INTO Compte (IdCompte, Nom, Prenom, Email, numeroTelephone, MotDePasse) VALUES (Compte_NextVal(), :nom, :prenom, :email, :numeroTelephone, :mot_de_passe);';
+                $res = $conn->prepare($req);
+                $res->execute([
+                    ':nom' => $nom,
+                    ':prenom' => $prenom,
+                    ':email' => $email,
+                    ':numeroTelephone' => $numeroTelephone,
+                    ':mot_de_passe' => password_hash($mot_de_passe, PASSWORD_DEFAULT)
+                ]);
+                return true;
+            } catch (PDOException $e) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public function addAdresse($idCompte, $adresse, $ville, $codePostal) {
+        global $conn;
+        include_once __DIR__ . '/../include/connect.inc.php';
+        if ($conn instanceof PDO) {
+            try {
+                $req = 'INSERT INTO Adresse (IdAdresse, IdCompte, Adresse, Ville, CodePostal) VALUES (Adresse_NextVal(), :idCompte, :adresse, :ville, :codePostal);';
+                $res = $conn->prepare($req);
+                $res->execute([
+                    ':idCompte' => $idCompte,
+                    ':adresse' => $adresse,
+                    ':ville' => $ville,
+                    ':codePostal' => $codePostal
+                ]);
+                return true;
+            } catch (PDOException $e) {
+                return false;
+            }
+        }
+        return true;
+    }
 }

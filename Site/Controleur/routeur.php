@@ -21,6 +21,11 @@ case 'deconnexion' : $ctrlConn = new ControleurConnexion();$ctrlConn->deconnexio
 break;
 case 'home' : $ctrlHome = new ControleurHome();$ctrlHome->read();
 break;
+case 'inscription' : $ctrlConn = new ControleurConnexion();$ctrlConn->Inscription();
+break;
+case 'do-inscription' : $ctrlConn = new ControleurConnexion();$ctrlConn->doInscription();
+break;
+default : $ctrlHome = new ControleurHome();$ctrlHome->read();
 }
 }
 else {
