@@ -1,0 +1,79 @@
+= Spinova — Documentation de conception (V2)
+:toc:
+:toc-title: Sommaire
+
+État décrit : branche `main` au 02/12/2026.
+
+== Technologies
+
+HTML5, CSS3, JavaScript sans bibliothèque, PHP avec PDO, base MySQL.
+
+== Architecture MVC
+
+Toutes les pages passent par `index.php`, qui démarre la session et appelle le routeur.
+Le routeur choisit un contrôleur selon le paramètre `route`. Le contrôleur interroge le modèle si besoin, puis assemble l'en-tête, la vue et le pied de page.
+
+[options="header",cols="2,3"]
+|===
+|Fichier (dans `Site/`) |Rôle
+|`index.php` |Point d'entrée, session
+|`Controleur/routeur.php` |Aiguillage selon `route`
+|`Controleur/ControleurHome.php` |Page d'accueil
+|`Controleur/ControleurCatalogue.php` |Page catalogue
+|`Controleur/ControleurInitiation.php` |Page Initiation
+|`Modele/modeleCatalogue.php` |Lecture des produits, produits provisoires en secours
+|`Objet/Items.php` |Classe `Produit`
+|`Vue/VueHome.php`, `VueCatalogue.php`, `VueInitiation.php` |Affichage des pages
+|`include/head.php`, `header.php`, `menu.php`, `footer.php` |Éléments communs et panneau de filtres
+|`include/connect.inc.php` |Connexion PDO
+|`CSS/` |Une feuille par partie : `header`, `footer`, `home`, `catalogue`, `menu`
+|===
+
+=== Routes
+
+[options="header"]
+|===
+|Adresse |Page
+|`index.php` |Accueil
+|`index.php?route=catalogue` |Catalogue
+|`index.php?route=initiation` |Initiation (vide)
+|Toute autre route |Accueil
+|===
+
+== Données
+
+La classe `Produit` contient : identifiant, nom, prix, catégorie, coloris, commentaire, date d'ajout, matière, nombre d'achats, note, stock.
+Le modèle lit la table `Produit` avec les colonnes `IdProduit`, `nom`, `prix`, `NomCategorie`, `Coloris`, `Commentaire`, `DteAjout`, `Matiere`, `NbrAchat`, `Note`, `Stock`.
+
+Si la connexion ou la requête échoue, ou si la table est vide, cinq produits écrits dans le code sont affichés.
+
+Le script de création de la base n'est pas encore dans le dépôt (#25). Le dictionnaire de données et les diagrammes restent à déposer (#24).
+
+== Charte graphique
+
+Valeurs réellement utilisées dans `CSS/header.css`.
+
+[options="header"]
+|===
+|Rôle |Couleur
+|Nuit (fond) |`#070913`
+|Nuit, surfaces |`#0e1326`, `#121830`, `#182040`
+|Orange (action) |`#f46424`, survol `#ff7738`
+|Cyan (accent et focus) |`#2ec5e8`, survol `#77f0f8`
+|Gris bleu (texte secondaire) |`#c4ccde`
+|Blanc (texte) |`#ffffff`
+|===
+
+* Police : police système (`system-ui`, `Segoe UI`, `Roboto`, sans-serif).
+* Arrondis : 8 px, 12 px et boutons en pilule.
+* La page d'accueil réduit les animations si l'utilisateur le demande (`prefers-reduced-motion`).
+
+== Sécurité
+
+Les valeurs des produits sont échappées avec `htmlspecialchars` dans le catalogue.
+
+== Reste à concevoir ou à déposer
+
+* Diagramme d'enchaînement des pages (SEP) et document de charte graphique (#58)
+* Diagramme de classes, dictionnaire de données, schéma relationnel (#24)
+* Authentification, rôles, panier et commande (sprint 2)
