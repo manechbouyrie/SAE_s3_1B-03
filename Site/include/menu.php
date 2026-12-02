@@ -80,6 +80,7 @@
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("catalogue-filters-form");
   const prixMinInput = document.getElementById("prix-min");
   const prixMaxInput = document.getElementById("prix-max");
   const prixMinLabel = document.getElementById("prix-min-valeur");
@@ -130,6 +131,19 @@ document.addEventListener("DOMContentLoaded", () => {
     emitFilterChange();
   });
 
+
+  function emitFilterChange() {
+    window.dispatchEvent(
+      new CustomEvent("spinova:filters-changed", { detail: getActiveFilters() })
+    );
+  }
+
+  form.addEventListener("change", (event) => {
+    if (event.target !== prixMinInput && event.target !== prixMaxInput) {
+      emitFilterChange();
+    }
+  });
+
   resetBtn?.addEventListener("click", () => {
     form.reset();
     if (prixMinInput) prixMinInput.value = "0";
@@ -143,5 +157,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (params.has("prix_max") && prixMaxInput) {
     prixMaxInput.value = params.get("prix_max");
   }
+
+  syncPriceSlider("init");
 });
 </script>
