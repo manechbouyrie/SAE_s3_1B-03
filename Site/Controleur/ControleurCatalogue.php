@@ -6,12 +6,12 @@ public function __construct() {
 }
 public function read() {
     $vlistItems = $this->modeleCatalogue->getListItems();
-    //if (isset($_GET['categorie']) || isset($_GET['prix']) || isset($_GET['nouveaute']) || isset($_GET['recherche']) || isset($_GET['orderby'])){
-    //    $vlistItems = $this->modeleCatalogue->getListProduitsTrier();
-    //}
-    //else{
-    //    $vlistProduits = $this->modeleCatalogue->getListProduits();
-    //}
+    if (isset($_GET['orderby']) || isset($_GET['recherche']) || isset($_GET['prix_min']) || isset($_GET['prix_max']) || isset($_GET['nouveaute']) || isset($_GET['soldes'])){
+        $vlistItems = $this->modeleCatalogue->getListProduitsTrier();
+    }
+    else{
+        $vlistItems = $this->modeleCatalogue->getListItems();
+    }
     include __DIR__ . '/../include/header.php';
     include __DIR__ . '/../Vue/VueCatalogue.php';
     include __DIR__ . '/../include/footer.php';

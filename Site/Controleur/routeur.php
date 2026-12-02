@@ -6,6 +6,8 @@ require_once 'Controleur/ControleurInitiation.php';
 //require_once 'Controleur/ControleurY.php';
 Class Routeur {
 public function RouterRequete() {
+
+
 if (!empty($_GET['route'])) {
 switch ($_GET['route']) {
 case 'catalogue' : $ctrlCata = new ControleurCatalogue();$ctrlCata->read();

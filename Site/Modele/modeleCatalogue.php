@@ -23,6 +23,10 @@ class modeleCatalogue {
         return empty($ListProduits) ? $this->getPlaceholderItems() : $ListProduits;
     }
 
+    public function getListItemsTrier(){
+        
+    }
+
     private function getPlaceholderItems(){
         return [
             new Produit(1, 'Ballon d’entraînement', 24.90, 'Initiation', 'Bleu / Rose', 'Un ballon souple idéal pour débuter.', '2026-01-15', 'PVC', 18, 4.8, 12),
