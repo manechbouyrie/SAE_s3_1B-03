@@ -134,7 +134,13 @@ class ControleurConnexion {
         $modelConnexion = new modeleConnexion();
         $success = $modelConnexion->addCompte($nom, $prenom, $email, $numTelephone, $mot_de_passe);
 
-        $idCompte = $modelConnexion->getCompteByEmail($email, password_hash($mot_de_passe, PASSWORD_DEFAULT))->getId();
+        $idCompte = $modelConnexion->getCompteByEmail($email, password_hash($mot_de_passe, PASSWORD_DEFAULT));
+        if ($idCompte === null) {
+            $idCompte = 0; // Valeur par défaut si l'ID du compte n'est pas trouvé
+        }
+        else {
+            $idCompte = $idCompte->getId();
+        }
         if (isset($_POST['rue']) && isset($_POST['ville']) && isset($_POST['codePostal']) && isset($_POST['pays'])) {
             $rue = trim($_POST['rue']);
             $ville = trim($_POST['ville']);
