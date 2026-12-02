@@ -3,7 +3,21 @@
 
 == Contexte
 
-Environnement : serveur web, version PHP et MySQL : _à compléter_. Jeu de données : script SQL du dépôt.
+Cible : serveur web, PHP et MySQL ; jeu de données issu du script SQL du dépôt (pas encore présent, #25).
+
+== Exécution du 02/12/2026
+
+* Code testé : branche `main`, commit `931c58f`.
+* Environnement : Linux, serveur intégré de PHP 8.3.6, navigateur Chromium, *sans base de données* (produits provisoires).
+* Contournements sur une copie locale, non reportés dans le dépôt : casse de `Routeur.php` et `Include/`, connexion à la base désactivée, stock d'un produit mis à 0 pour T04.1.
+* OK : réussi. KO : échec. NT : non testé, fonction absente.
+
+[options="header"]
+|===
+|OK |KO |NT |Total
+|2 |8 |10 |20
+|===
+
 
 == Suivi des versions
 
@@ -11,6 +25,7 @@ Environnement : serveur web, version PHP et MySQL : _à compléter_. Jeu de donn
 |===
 |Version |Date |Modification
 |2.0 |02/12/2026 |Initialisation
+|2.1 |02/12/2026 |Première exécution sur `main`
 |===
 
 == US-01 — Découvrir Spinova depuis l'accueil
@@ -22,17 +37,17 @@ Environnement : serveur web, version PHP et MySQL : _à compléter_. Jeu de donn
 |T01.1
 |Ouvrir index.php
 |L'accroche, un produit et le menu s'affichent sans erreur PHP
-|
-|
+|Sous Linux sans correction : erreur fatale (`Routeur.php` introuvable). Après contournement : accroche et menu affichés, image du produit absente
+|KO
 
 |T01.2
 |Cliquer sur le bouton vers le catalogue
 |La page catalogue s'ouvre
-|
-|
+|La page catalogue s'ouvre avec 5 produits provisoires
+|OK
 |===
 
-Testeur : — Date : 
+Testeur : exécution automatisée (navigateur) — Date : 02/12/2026
 
 == US-02 — Parcourir le catalogue par catégorie
 
@@ -43,17 +58,17 @@ Testeur : — Date :
 |T02.1
 |Cliquer sur la catégorie Initiation
 |Seuls les produits Initiation et le bon compteur s'affichent
-|
-|
+|Page introuvable (`catalogue.php`)
+|KO
 
 |T02.2
 |Cliquer sur Tout
 |Tous les produits réapparaissent
-|
-|
+|Page introuvable (`catalogue.php`)
+|KO
 |===
 
-Testeur : — Date : 
+Testeur : exécution automatisée (navigateur) — Date : 02/12/2026
 
 == US-03 — Consulter la fiche d'un produit
 
@@ -64,17 +79,17 @@ Testeur : — Date :
 |T03.1
 |Cliquer sur une toupie
 |Sa fiche affiche toutes les informations attendues
-|
-|
+|Page introuvable (`produit.php`)
+|KO
 
 |T03.2
 |Saisir un identifiant inexistant dans l'URL
 |Message « produit introuvable »
-|
-|
+|Erreur 404 du serveur, pas de message « produit introuvable »
+|KO
 |===
 
-Testeur : — Date : 
+Testeur : exécution automatisée (navigateur) — Date : 02/12/2026
 
 == US-04 — Repérer les produits en rupture de stock
 
@@ -85,17 +100,17 @@ Testeur : — Date :
 |T04.1
 |Afficher un produit de stock 0
 |Mention visible et bouton désactivé
-|
-|
+|Mention « Rupture de stock » visible et bouton désactivé sur la vignette (pas de fiche produit)
+|OK
 
 |T04.2
 |Envoyer l'ajout au panier à la main pour ce produit
 |Le serveur refuse
-|
-|
+|Fonction absente de `main` : aucun ajout au panier côté serveur
+|NT
 |===
 
-Testeur : — Date : 
+Testeur : exécution automatisée (navigateur) — Date : 02/12/2026
 
 == US-05 — Filtrer et trier les produits
 
@@ -106,17 +121,17 @@ Testeur : — Date :
 |T05.1
 |Filtrer de 10 à 20 € et trier par prix croissant
 |Seuls les produits de la fourchette, dans l'ordre
-|
-|
+|Page introuvable (`catalogue.php`)
+|KO
 
 |T05.2
 |Rechercher « zzzz »
 |Message « 0 produit »
-|
-|
+|Page introuvable (`catalogue.php`)
+|KO
 |===
 
-Testeur : — Date : 
+Testeur : exécution automatisée (navigateur) — Date : 02/12/2026
 
 == US-06 — Créer un compte
 
@@ -127,17 +142,17 @@ Testeur : — Date :
 |T06.1
 |S'inscrire avec des données valides
 |Compte créé, mot de passe haché en base
-|
-|
+|Fonction absente de `main` : `route=inscription` affiche l'accueil
+|NT
 
 |T06.2
 |S'inscrire avec un e-mail déjà utilisé
 |Refus avec message
-|
-|
+|Fonction absente de `main`
+|NT
 |===
 
-Testeur : — Date : 
+Testeur : exécution automatisée (navigateur) — Date : 02/12/2026
 
 == US-07 — Se connecter et se déconnecter
 
@@ -148,17 +163,17 @@ Testeur : — Date :
 |T07.1
 |Se connecter avec un mot de passe faux
 |Message générique, pas de connexion
-|
-|
+|Fonction absente de `main` : `route=connexion` affiche l'accueil
+|NT
 
 |T07.2
 |Se déconnecter puis ouvrir Mon compte
 |Redirection vers la connexion
-|
-|
+|Fonction absente de `main`
+|NT
 |===
 
-Testeur : — Date : 
+Testeur : exécution automatisée (navigateur) — Date : 02/12/2026
 
 == US-08 — Ajouter un produit au panier
 
@@ -169,17 +184,17 @@ Testeur : — Date :
 |T08.1
 |Ajouter un produit avec un coloris
 |Le panier contient le bon coloris
-|
-|
+|Le bouton « Ajouter au panier » ne fait rien, aucun choix de coloris
+|KO
 
 |T08.2
 |Demander plus que le stock
 |Refus avec message
-|
-|
+|Fonction absente de `main` : aucune saisie de quantité
+|NT
 |===
 
-Testeur : — Date : 
+Testeur : exécution automatisée (navigateur) — Date : 02/12/2026
 
 == US-09 — Gérer mon panier
 
@@ -190,17 +205,17 @@ Testeur : — Date :
 |T09.1
 |Passer une quantité de 1 à 2
 |Le total est mis à jour
-|
-|
+|Fonction absente de `main` : pas de page panier
+|NT
 
 |T09.2
 |Supprimer la seule ligne
 |Le panier est vide
-|
-|
+|Fonction absente de `main` : pas de page panier
+|NT
 |===
 
-Testeur : — Date : 
+Testeur : exécution automatisée (navigateur) — Date : 02/12/2026
 
 == US-10 — Passer une commande
 
@@ -211,14 +226,14 @@ Testeur : — Date :
 |T10.1
 |Valider un panier en étant connecté
 |Commande créée au statut devis, stock diminué
-|
-|
+|Fonction absente de `main` : pas de commande
+|NT
 
 |T10.2
 |Valider quand le stock est devenu insuffisant
 |Refus, aucune écriture en base
-|
-|
+|Fonction absente de `main` : pas de commande
+|NT
 |===
 
-Testeur : — Date : 
+Testeur : exécution automatisée (navigateur) — Date : 02/12/2026
