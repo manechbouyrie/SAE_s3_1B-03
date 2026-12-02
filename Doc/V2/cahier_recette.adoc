@@ -7,7 +7,7 @@ Cible : serveur web, PHP et MySQL ; jeu de données issu du script SQL du dépô
 
 == Exécution du 02/12/2026
 
-* Code testé : branche `main`, commit `931c58f`.
+* Code testé : branche `main`, commit `4c4d594`.
 * Environnement : Linux, serveur intégré de PHP 8.3.6, navigateur Chromium, *sans base de données* (produits provisoires).
 * Contournements sur une copie locale, non reportés dans le dépôt : casse de `Routeur.php` et `Include/`, connexion à la base désactivée, stock d'un produit mis à 0 pour T04.1.
 * OK : réussi. KO : échec. NT : non testé, fonction absente.
