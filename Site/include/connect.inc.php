@@ -8,11 +8,13 @@ $user = 'root';
             'mysql:host=localhost;dbname=dbGarage',
             $user,
             $pass,
-            [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
+            [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_TIMEOUT => 1
+            ]
         );
     } catch (PDOException $e) {
-        echo "Erreur : " . $e->getMessage() . "<br>";
-        die();
+        $conn = null;
     }
 
 ?>

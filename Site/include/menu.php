@@ -1,6 +1,6 @@
 <link rel="stylesheet" href="CSS/menu.css">
 <aside id="catalogue-sidebar" aria-label="Tri et filtres du catalogue">
-  <form id="catalogue-filters-form" action="index.php?route=catalogue" method="post">
+  <form id="catalogue-filters-form" action="catalogue.php" method="get">
     <!-- Trier par -->
     <div class="filter-group">
       <label for="sort-by">Trier par</label>
@@ -72,8 +72,8 @@
 
     <!-- Actions -->
     <div class="filter-actions">
-      <button type="submit" id="apply-filters-btn">Appliquer les filtres</button>
-      <button type="button" id="reset-filters-btn">Réinitialiser</button>
+      <button type="submit" class="filter-button" id="apply-filters-btn">Appliquer les filtres</button>
+      <button type="button" class="filter-button" id="reset-filters-btn">Réinitialiser</button>
     </div>
   </form>
 </aside>

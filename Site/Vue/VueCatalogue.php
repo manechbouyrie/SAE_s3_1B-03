@@ -1,8 +1,8 @@
-<link rel="stylesheet" href="CSS/catalogue.css">
+<link rel="stylesheet" href="/CSS/catalogue.css">
 <main id="catalogue" aria-label="Catalogue Spinova">
 <div class='menu'>
 <h1>Catalogue</h1>
-<?php include('include/menu.php');?>
+<?php include __DIR__ . '/../include/menu.php'; ?>
 </div>
 <?php
 // Récupère la liste fournie par le contrôleur (filtrée ou complète)
@@ -68,9 +68,6 @@ $categorieActive = $_GET['categorie'] ?? '';
   </header>
 
   <div class="catalogue-layout">
-    <!-- Menu latéral de tri et filtres -->
-    <?php include('menu_2.php'); ?>
-
     <!-- Grille des produits -->
     <section id="catalogue-products" aria-label="Liste des produits">
       <?php if (empty($produitsAffiches)) : ?>

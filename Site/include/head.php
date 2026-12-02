@@ -5,9 +5,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Page Exemple</title>
-    <!-- Lien vers le fichier CSS -->
-    <link rel="stylesheet" href="CSS/charteGraphique.css">
-
 	<style>
 			/* Centrer les tableaux et leur contenu */
 			table {

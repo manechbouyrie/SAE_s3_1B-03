@@ -84,11 +84,10 @@
   outline-offset: 2px;
 }
 
-/* Disposition latérale (sidebar + grille produits) */
+/* Zone de liste des produits */
 .catalogue-layout {
   display: grid;
-  grid-template-columns: 270px minmax(0, 1fr);
-  gap: 1.75rem;
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
 }
 

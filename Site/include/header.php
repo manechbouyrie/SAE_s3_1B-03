@@ -1,4 +1,5 @@
-<link rel="stylesheet" href="CSS/header.css">
+<?php $currentRoute = $_GET['route'] ?? 'accueil'; ?>
+<link rel="stylesheet" href="/CSS/header.css"/>
 <body class="body">
     <header class="spinova-header">
         <div class="container">
@@ -10,11 +11,11 @@
 
                 <!-- Navigation principale -->
                 <nav class="spinova-nav" aria-label="Navigation principale">
-                    <a href="index.php?route=accueil" class="active">Accueil</a>
-                    <a href="index.php?route=catalogue">Catalogue</a>
-                    <a href="index.php?route=initiation">Initiation</a>
-                    <a href="index.php?route=competition">Compétition</a>
-                    <a href="index.php?route=accessoire">Accessoire</a>
+                    <a href="index.php?route=accueil"<?= $currentRoute === 'accueil' ? ' class="active" aria-current="page"' : '' ?>>Accueil</a>
+                    <a href="index.php?route=catalogue"<?= $currentRoute === 'catalogue' ? ' class="active" aria-current="page"' : '' ?>>Catalogue</a>
+                    <a href="index.php?route=initiation"<?= $currentRoute === 'initiation' ? ' class="active" aria-current="page"' : '' ?>>Initiation</a>
+                    <a href="index.php?route=competition"<?= $currentRoute === 'competition' ? ' class="active" aria-current="page"' : '' ?>>Compétition</a>
+                    <a href="index.php?route=accessoire"<?= $currentRoute === 'accessoire' ? ' class="active" aria-current="page"' : '' ?>>Accessoire</a>
                 </nav>
 
                 

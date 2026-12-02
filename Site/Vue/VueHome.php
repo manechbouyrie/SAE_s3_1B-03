@@ -1,5 +1,9 @@
 <link rel="stylesheet" href="CSS/home.css">
 <main id="contenu-principal">
+  <div class="background-particles" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
   <section class="hero">
     <div class="hero-texte">
       <h1>La toupie qui ne touche plus le sol.</h1>
@@ -11,8 +15,8 @@
       </p>
       
       <div class="hero-actions">
-        <button type="button" id="btn-catalogue">Voir le catalogue</button>
-        <button type="button" id="btn-autan">Découvrir Autan</button>
+        <a id="btn-catalogue" href="index.php?route=catalogue"><span>Voir le catalogue</span></a>
+        <button type="button" id="btn-autan"><span>Découvrir Autan</span></button>
       </div>
     </div>
 
@@ -29,24 +33,3 @@
     </div>
   </section>
 </main>
-<!-- Script JavaScript pour gérer les boutons -->
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-  const btnCatalogue = document.getElementById('btn-catalogue');
-  const btnAutan = document.getElementById('btn-autan');
-
-  // Redirection vers la page catalogue
-  if (btnCatalogue) {
-    btnCatalogue.addEventListener('click', () => {
-      window.location.href = 'catalogue.php';
-    });
-  }
-
-  // Redirection vers la fiche produit de la toupie Autan
-  if (btnAutan) {
-    btnAutan.addEventListener('click', () => {
-      window.location.href = 'produit.php?modele=autan';
-    });
-  }
-});
-</script>

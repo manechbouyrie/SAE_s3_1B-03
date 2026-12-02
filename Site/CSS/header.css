@@ -9,6 +9,7 @@
   --spinova-orange: #f46424;
   --spinova-orange-hover: #ff7738;
   --spinova-cyan: #2ec5e8;
+  --spinova-cyan-hover: #77f0f8;
   --spinova-blanc: #ffffff;
   --spinova-gris-bleu: #c4ccde;
   --spinova-border: rgba(196, 204, 222, 0.18);
@@ -41,9 +42,11 @@
     width: 100%;
     height: 68px;
     box-sizing: border-box;
-    background-color: var(--spinova-nuit);
+    background-color: rgba(7, 9, 19, 0.78);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
     color: var(--spinova-blanc);
-    border-bottom: 1px solid var(--spinova-bordure);
+    border-bottom: 1px solid var(--spinova-border);
     padding: 0 20px;
     z-index: 1030;
 }
@@ -59,6 +62,10 @@
     height: 100%;
 }
 
+.spinova-header-inner {
+    width: 100%;
+}
+
 /* Logo */
 .spinova-logo {
     display: inline-flex;
@@ -70,6 +77,15 @@
     font-style: italic;
     letter-spacing: 0.04em;
     text-transform: uppercase;
+}
+
+.spinova-logo-img {
+    display: block;
+    max-width: 140px;
+    max-height: 40px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
 }
 
 .spinova-logo:hover,
@@ -101,6 +117,7 @@
 .spinova-nav a.active {
     color: var(--spinova-orange);
     text-decoration: none;
+    transform: scale(1.05);
 }
 
 .spinova-nav a.active::after {
@@ -119,7 +136,7 @@
     display: flex;
     align-items: center;
     background-color: var(--spinova-nuit-elevated);
-    border: 1px solid var(--spinova-bordure);
+    border: 1px solid var(--spinova-border);
     padding: 0.2rem 0.35rem 0.2rem 0.75rem;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
     border-radius: 20px;
@@ -167,10 +184,10 @@
 /* Zone actions droite (Panier + Avatar) */
 .spinova-actions {
     display: flex;
-    align-items: flex-start;
-    margin-top:10px;
+    align-items: center;
+    margin-left: auto;
     gap: 0.65rem;
-    height: 40;
+    height: 40px;
 }
 
 .spinova-cart-btn {
@@ -181,7 +198,7 @@
     height: 38px;
     border-radius: 10px;
     background-color: var(--spinova-nuit-elevated);
-    border: 1px solid var(--spinova-bordure);
+    border: 1px solid var(--spinova-border);
     color: var(--spinova-blanc);
     text-decoration: none;
     transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
@@ -191,7 +208,7 @@
 .spinova-cart-btn:focus {
     border-color: var(--spinova-cyan);
     color: var(--spinova-cyan);
-    background-color: var(--spinova-nuit-surface);
+    background-color: var(--spinova-nuit-elevated);
     text-decoration: none;
 }
 
@@ -203,7 +220,7 @@
     padding: 0;
     border-radius: 50%;
     border: 2px solid var(--spinova-cyan);
-    background-color: var(--spinova-nuit-surface);
+    background-color: var(--spinova-nuit-elevated);
     overflow: hidden;
     cursor: pointer;
     display: inline-flex;
@@ -236,8 +253,8 @@
     top: calc(100% + 0.5rem);
     right: 0;
     min-width: 195px;
-    background-color: var(--spinova-nuit-surface);
-    border: 1px solid var(--spinova-bordure);
+    background-color: var(--spinova-nuit-elevated);
+    border: 1px solid var(--spinova-border);
     border-radius: 10px;
     padding: 0.4rem 0;
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
