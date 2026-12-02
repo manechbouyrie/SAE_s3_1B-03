@@ -24,6 +24,9 @@ Ce projet est développé dans le cadre de la SAÉ S3 à l'IUT de Blagnac. Il co
 | **Timéo** | Product Owner | Sprint 1  |
 | **Manech** | Développeur | Sprint 1 |
 | **Arthur** | Développeur | Sprint 1  |
+| **Timéo** | Développeur | Sprint 2 |
+| **Manech** | Scrum Master | Sprint 2 |
+| **Arthur** | Product Owner | Sprint 2 |
 
 Python : 
 Manech : EDF
