@@ -1,0 +1,67 @@
+= Spinova — Site e-commerce de toupies à lévitation magnétique
+SAÉ S3.01 — IUT de Blagnac — Groupe SAE_s3_1B-03
+
+Boutique en ligne de toupies de combat à lévitation magnétique, d'arènes, de lanceurs et de pièces détachées, développée en Scrum pour le client Spinova.
+Elle vise un front office et un back office en PHP 8 (MVC), une base MySQL (procédures stockées, triggers) et une démarche d'accessibilité numérique.
+
+== État d'avancement
+
+* Fait : page d'accueil, charte graphique, interface du catalogue avec produits provisoires.
+* En cours (sprint 2) : base de données, filtres, fiche produit, comptes, panier.
+
+== Équipe
+
+[options="header"]
+|===
+|Membre |Sprint 1 |Sprint 2
+|Timéo |Product Owner |Développeur
+|Manech |Développeur |Scrum Master
+|Arthur |Développeur |Product Owner
+|===
+
+Gabriel, Scrum Master au sprint 1, a quitté l'équipe.
+
+Répartition SAÉ Python (ordonnancement) : Manech (EDF), Timéo (FIFO), Arthur (priorité), Gabriel (Round Robin).
+
+== Stack technique
+
+* Serveur web : Apache
+* Back end : PHP
+* Base de données : MySQL / MariaDB, données générées avec PHP Faker
+* Front end : HTML5 et CSS3 mobile first (charte Spinova : nuit, orange, cyan, blanc, gris bleu)
+* Accessibilité : préférences mémorisées par cookies
+* Gestion de projet : Git, GitHub Projects (board Scrum et milestones)
+
+== Suivi
+
+* https://github.com/users/manechbouyrie/projects/1[Board du projet]
+* https://github.com/manechbouyrie/SAE_s3_1B-03/milestones[Sprints (milestones)]
+* https://app.clickup.com/1500500000015573/v/l/1amp9gqt16n-492[Planning GANTT]
+* https://github.com/manechbouyrie/SAE_s3_1B-03/releases[Releases]
+
+== Documentation
+
+* link:Doc/Spinova_Product_Backlog_Complet_V2.pdf[Product backlog]
+* link:Doc/V2/cahier_recette.adoc[Cahier de recette]
+
+== Chiffrage du projet
+
+[options="header"]
+|===
+|Sprint |Dates |Points prévus |Points réalisés
+|2 |30/11 au 13/12 |44 |à compléter
+|3 |14/12 au 10/01 |56 |à compléter
+|===
+
+== Planning télétravail
+
+_À compléter._
+
+== Installation
+
+. Placer le dossier `Site/` à la racine du serveur web.
+. Créer la base MySQL et configurer `Site/include/connect.inc.php`.
+
+== Évaluation des sprints (cf. EP)
+
+image::https://docs.google.com/spreadsheets/d/e/2PACX-1vTc3HJJ9iSI4aa2I9a567wX1AUEmgGrQsPl7tHGSAJ_Z-lzWXwYhlhcVIhh5vCJxoxHXYKjSLetP6NS/pubchart?oid=1950296416&format=image[Évaluation des sprints]
