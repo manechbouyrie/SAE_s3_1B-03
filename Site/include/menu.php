@@ -1,7 +1,7 @@
 <link rel="stylesheet" href="CSS/menu.css">
 <aside id="catalogue-sidebar" aria-label="Tri et filtres du catalogue">
-  <form id="catalogue-filters-form" action="catalogue.php" method="get">
-    <!-- Trier par -->
+  <form id="catalogue-filters-form" action="index.php" method="get">
+  <input type="hidden" name="route" value="catalogue" />
     <div class="filter-group">
       <label for="sort-by">Trier par</label>
       <select id="sort-by" name="orderby">
@@ -61,11 +61,11 @@
     <fieldset class="filter-group">
       <legend>Sélections</legend>
       <label>
-        <input type="checkbox" name="groupement[]" value="nouveautes" />
+        <input type="checkbox" name="nouveaute" value="nouveautes" />
         Nouveautés
       </label>
       <label>
-        <input type="checkbox" name="groupement[]" value="soldes" />
+        <input type="checkbox" name="soldes" value="soldes" />
         Soldes
       </label>
     </fieldset>
@@ -131,20 +131,6 @@ document.addEventListener("DOMContentLoaded", () => {
     emitFilterChange();
   });
 
-  function getActiveFilters() {
-    const formData = new FormData(form);
-    return {
-      orderby: formData.get("orderby") || "popularite",
-      recherche: (formData.get("recherche") || "").toString().trim(),
-      prixMin: Number(formData.get("prix_min") || 0),
-      prixMax: Number(formData.get("prix_max") || 100),
-      categorie: formData.get("categorie") || "",
-      marques: formData.getAll("marque[]"),
-      groupements: formData.getAll("groupement[]"),
-      noteMin: formData.get("note_min") ? Number(formData.get("note_min")) : null,
-      inclureRupture: formData.get("rupture") === "1"
-    };
-  }
 
   function emitFilterChange() {
     window.dispatchEvent(
@@ -158,12 +144,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  form.addEventListener("input", (event) => {
-    if (event.target && event.target.id === "filter-recherche") {
-      emitFilterChange();
-    }
-  });
-
   resetBtn?.addEventListener("click", () => {
     form.reset();
     if (prixMinInput) prixMinInput.value = "0";
@@ -171,26 +151,11 @@ document.addEventListener("DOMContentLoaded", () => {
     syncPriceSlider("reset");
     emitFilterChange();
   });
-
-  const params = new URLSearchParams(window.location.search);
-  if (params.has("orderby")) {
-    const select = document.getElementById("sort-by");
-    if (select) select.value = params.get("orderby");
-  }
-  if (params.has("recherche")) {
-    const searchInput = document.getElementById("filter-recherche");
-    if (searchInput) searchInput.value = params.get("recherche");
-  }
   if (params.has("prix_min") && prixMinInput) {
     prixMinInput.value = params.get("prix_min");
   }
   if (params.has("prix_max") && prixMaxInput) {
     prixMaxInput.value = params.get("prix_max");
-  }
-  if (params.has("categorie")) {
-    const catValue = params.get("categorie");
-    const radio = form.querySelector(`input[name="categorie"][value="${catValue}"]`);
-    if (radio) radio.checked = true;
   }
 
   syncPriceSlider("init");

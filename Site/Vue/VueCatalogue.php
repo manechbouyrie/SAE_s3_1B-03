@@ -129,13 +129,24 @@ $categorieActive = $_GET['categorie'] ?? '';
                     Rupture de stock
                   </button>
                 <?php else : ?>
-                  <a href="produit.php?id=<?= $id ?>" class="btn-choose-color">
+                  <a href="index.php?route=produit&id=<?= $id ?>" class="btn-choose-color">
                     Choisir un coloris
                   </a>
                   <button
                     type="button"
                     class="btn-add-cart"
                     data-product-id="<?= $id ?>"
+                    <?php if ($enRupture) : ?>
+                      disabled aria-disabled="true"
+                    <?php endif; ?>
+                    <?php if(isset ($_SESSION['user'])){
+                      echo 'onclick="window.location.href=\'index.php?route=panier&id=' . $id . '\'"';
+                    }
+                      else{
+                        echo 'onclick="window.location.href=\'index.php?route=connexion\'"';
+                      }
+                    ?>
+
                   >
                     Ajouter au panier
                   </button>
