@@ -12,7 +12,6 @@
   background-color: var(--spinova-nuit);
   color: var(--spinova-blanc);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  min-height: 100vh;
   padding: 2rem 1.25rem;
 }
 

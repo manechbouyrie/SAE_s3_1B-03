@@ -3,10 +3,10 @@ class ControleurInitiation {
 public function __construct() {
 }
 public function read() {
-    include 'Include/head.php';
-    include 'Include/header.php';
+    include 'include/head.php';
+    include 'include/header.php';
     include 'Vue/VueInitiation.php';
-    include 'Include/footer.php';
+    include 'include/footer.php';
 }
 }
 ?>

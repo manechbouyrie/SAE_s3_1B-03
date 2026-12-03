@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-require 'Controleur/Routeur.php';
+require 'Controleur/routeur.php';
 $routeur = new Routeur();
 $routeur->RouterRequete();
 ?>

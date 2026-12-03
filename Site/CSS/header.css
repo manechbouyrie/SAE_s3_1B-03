@@ -24,12 +24,19 @@
 }
 
 .body {
-    
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    box-sizing: border-box;
     margin: 0;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: var(--spinova-nuit);
     color: var(--spinova-blanc);
     padding-top: 68px;
+}
+
+.body > main {
+    flex: 1;
 }
 
 /* Header principal */
@@ -167,9 +174,9 @@
     color: var(--spinova-blanc);
     border: none;
     border-radius: 17px;
-    padding: 0.38rem 0.75rem;
+    padding: 0 0.75rem;
     font-size: 0.82rem;
-    height: 34px;
+    height: 30px;
     width: 42px;
     font-weight: 700;
     cursor: pointer;

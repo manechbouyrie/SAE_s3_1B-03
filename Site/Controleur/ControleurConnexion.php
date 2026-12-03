@@ -7,10 +7,10 @@ class ControleurConnexion {
 
         $rememberedUser = $_COOKIE['identifiant_souvenu'] ?? '';
 
-        include 'Include/head.php';
-        include 'Include/header.php';
+        include 'include/head.php';
+        include 'include/header.php';
         include 'Vue/VueConnexion.php';
-        include 'Include/footer.php';
+        include 'include/footer.php';
     }
 
     public function login(): void
@@ -85,10 +85,10 @@ class ControleurConnexion {
         $error = $_SESSION['login_error'] ?? null;
         unset($_SESSION['login_error']);
 
-        include 'Include/head.php';
-        include 'Include/header.php';
+        include 'include/head.php';
+        include 'include/header.php';
         include 'Vue/VueInscription.php';
-        include 'Include/footer.php';
+        include 'include/footer.php';
     }
 
     public function doInscription(): void
