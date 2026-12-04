@@ -73,7 +73,7 @@
     <!-- Actions -->
     <div class="filter-actions">
       <button type="submit" class="filter-button" id="apply-filters-btn">Appliquer les filtres</button>
-      <button type="button" class="filter-button" id="reset-filters-btn">Réinitialiser</button>
+      <a href='index.php?route=catalogue' class="filter-button" id="reset-filters-btn">Réinitialiser</a>
     </div>
   </form>
 </aside>
