@@ -37,7 +37,7 @@ class ControleurConnexion {
             
        
             session_regenerate_id(true);
-            $_SESSION['user'] = $identifiant;
+            $_SESSION['user'] = $compte;
             $_SESSION['acces'] = 'yes';
 
             if ($souvenir) {
