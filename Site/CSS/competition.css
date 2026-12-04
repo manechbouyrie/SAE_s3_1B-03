@@ -1,0 +1,11 @@
+.page-competition {
+    max-width: 1200px;
+    min-height: 50vh;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+    color: var(--spinova-blanc, #fff);
+}
+
+.page-competition h1 {
+    margin: 0 0 1rem;
+}

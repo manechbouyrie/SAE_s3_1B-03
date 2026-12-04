@@ -2,7 +2,10 @@
 require_once 'Controleur/ControleurHome.php';
 require_once 'Controleur/ControleurCatalogue.php';
 require_once 'Controleur/ControleurInitiation.php';
+require_once 'Controleur/ControleurCompetition.php';
+require_once 'Controleur/ControleurAccessoire.php';
 require_once 'Controleur/ControleurConnexion.php';
+require_once 'Controleur/ControleurPageNavigation.php';
 Class Routeur {
 public function RouterRequete() {
 
@@ -12,6 +15,10 @@ switch ($_GET['route']) {
 case 'catalogue' : $ctrlCata = new ControleurCatalogue();$ctrlCata->read();
 break;
 case 'initiation' : $ctrlInit = new ControleurInitiation();$ctrlInit->read();
+break;
+case 'competition' : $ctrlCompetition = new ControleurCompetition();$ctrlCompetition->read();
+break;
+case 'accessoire' : $ctrlAccessoire = new ControleurAccessoire();$ctrlAccessoire->read();
 break;
 case 'connexion' : $ctrlConn = new ControleurConnexion();$ctrlConn->read();
 break;
@@ -24,6 +31,11 @@ break;
 case 'inscription' : $ctrlConn = new ControleurConnexion();$ctrlConn->Inscription();
 break;
 case 'do-inscription' : $ctrlConn = new ControleurConnexion();$ctrlConn->doInscription();
+break;
+case 'recherche' :
+case 'panier' :
+case 'compte' :
+case 'commandes' : $ctrlPage = new ControleurPageNavigation();$ctrlPage->read($_GET['route']);
 break;
 default : $ctrlHome = new ControleurHome();$ctrlHome->read();
 }

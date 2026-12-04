@@ -1,0 +1,5 @@
+<link rel="stylesheet" href="CSS/accessoire.css">
+<main class="page-accessoire">
+    <h1><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></h1>
+    <p>Cette page est en cours de préparation.</p>
+</main>

@@ -1,12 +1,20 @@
 <?php
+require_once __DIR__ . '/../Modele/modeleInitiation.php';
+
 class ControleurInitiation {
-public function __construct() {
-}
-public function read() {
-    include 'include/head.php';
-    include 'include/header.php';
-    include 'Vue/VueInitiation.php';
-    include 'include/footer.php';
-}
+    private $modeleInitiation;
+
+    public function __construct() {
+        $this->modeleInitiation = new modeleInitiation();
+    }
+
+    public function read(): void {
+        $pageTitle = $this->modeleInitiation->getTitre();
+
+        include __DIR__ . '/../include/head.php';
+        include __DIR__ . '/../include/header.php';
+        include __DIR__ . '/../Vue/VueInitiation.php';
+        include __DIR__ . '/../include/footer.php';
+    }
 }
 ?>
