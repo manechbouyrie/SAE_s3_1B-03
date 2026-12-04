@@ -6,6 +6,7 @@ require_once 'Controleur/ControleurCompetition.php';
 require_once 'Controleur/ControleurAccessoire.php';
 require_once 'Controleur/ControleurConnexion.php';
 require_once 'Controleur/ControleurPageNavigation.php';
+require_once 'Controleur/ControleurCompte.php';
 Class Routeur {
 public function RouterRequete() {
 
@@ -32,9 +33,10 @@ case 'inscription' : $ctrlConn = new ControleurConnexion();$ctrlConn->Inscriptio
 break;
 case 'do-inscription' : $ctrlConn = new ControleurConnexion();$ctrlConn->doInscription();
 break;
+case 'compte' : $ctrlCompte = new ControleurCompte(); $ctrlCompte->read();
+break;
 case 'recherche' :
 case 'panier' :
-case 'compte' :
 case 'commandes' : $ctrlPage = new ControleurPageNavigation();$ctrlPage->read($_GET['route']);
 break;
 default : $ctrlHome = new ControleurHome();$ctrlHome->read();

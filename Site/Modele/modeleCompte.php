@@ -1,0 +1,31 @@
+<?php
+class modeleCompte {
+    public function modifCompte($userId, $nom, $prenom, $email, $numeroTelephone, $mot_de_passe) {
+        global $conn;
+        include_once __DIR__ . '/../include/connect.inc.php';
+        if ($conn instanceof PDO) {
+            try {
+                $req = 'UPDATE Compte
+                SET Nom = :nom,
+                    Prenom = :prenom,
+                    Email = :email,
+                    numeroTelephone = :numeroTelephone
+                    motDePasse = :mot_de_passe
+                WHERE userId = :UserId';
+                $res = $conn->prepare($req);
+                $res->execute([
+                    ':nom' => $nom,
+                    ':prenom' => $prenom,
+                    ':email' => $email,
+                    ':numeroTelephone' => $numeroTelephone,
+                    ':mot_de_passe' => password_hash($mot_de_passe, PASSWORD_DEFAULT)
+                ]);
+                return true;
+            } catch (PDOException $e) {
+                return false;
+            }
+        }
+        return true;
+    }
+}
+?>
