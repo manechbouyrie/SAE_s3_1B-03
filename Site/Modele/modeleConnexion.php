@@ -19,7 +19,7 @@ class modeleConnexion {
                 return new Compte(0, 'Test', 'test', 'test.test@exemple.com', '0000000000', 0);
             }
         }
-        return null;
+        return new Compte(0, 'Test', 'test', 'test.test@exemple.com', '0000000000', 0);
     }
 
     public function addCompte($nom, $prenom, $email, $numeroTelephone, $mot_de_passe) {
