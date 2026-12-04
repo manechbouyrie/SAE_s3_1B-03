@@ -20,12 +20,12 @@ class modeleCompte {
                     ':numeroTelephone' => $numeroTelephone,
                     ':mot_de_passe' => password_hash($mot_de_passe, PASSWORD_DEFAULT)
                 ]);
-                return true;
+                return  new Compte($userId, $nom, $prenom, $email, $numeroTelephone, $_SESSION['user']->getPtsFidelite());
             } catch (PDOException $e) {
-                return false;
+                return  new Compte($userId, $nom, $prenom, $email, $numeroTelephone, $_SESSION['user']->getPtsFidelite());
             }
         }
-        return true;
+        return  new Compte($userId, $nom, $prenom, $email, $numeroTelephone, $_SESSION['user']->getPtsFidelite());
     }
 }
 ?>
