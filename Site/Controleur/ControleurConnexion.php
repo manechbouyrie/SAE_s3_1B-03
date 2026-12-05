@@ -76,8 +76,13 @@ class ControleurConnexion {
         }
 
         session_destroy();
-        $_SESSION['acces'] = 'no';
-        $_SESSION['changes_ok'] = 'Vous avez été déconnecté avec succès.';
+        destroySessionCookie();
+        setcookie('identifiant_souvenu', '', [
+            'expires'  => time() - 3600,
+            'path'     => '/',
+            'httponly' => true,
+            'samesite' => 'Lax',
+        ]);
         header('Location: index.php?route=home');
         exit;
     }
