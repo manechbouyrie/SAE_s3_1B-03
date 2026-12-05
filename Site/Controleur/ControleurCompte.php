@@ -16,6 +16,11 @@ class ControleurCompte {
         $email = ($user instanceof Compte) ? $user->getEmail() : '';
         $telephone = ($user instanceof Compte) ? $user->getNumeroTelephone() : '';
         $ptsFidelite = ($user instanceof Compte) ? $user->getPtsFidelite() : 0;
+        $adresse = ($_SESSION['adresse'] instanceof Adresse) ? $_SESSION['adresse']->getAdresse() : '';
+        $codePostal = ($_SESSION['adresse'] instanceof Adresse) ? $_SESSION['adresse']->getCodePostal() : '';
+        $ville = ($_SESSION['adresse'] instanceof Adresse) ? $_SESSION['adresse']->getVille() : '';
+        $pays = ($_SESSION['adresse'] instanceof Adresse) ? $_SESSION['adresse']->getPays() : '';
+
 
         include __DIR__ . '/../include/head.php';
         include __DIR__ . '/../include/header.php';
@@ -105,6 +110,40 @@ class ControleurCompte {
             exit;
         } else {
             $_SESSION['changes_error'] = 'Une erreur est survenue lors de la modification du mot de passe.';
+            header('Location: index.php?route=compte');
+            exit;
+        }
+        exit;
+    }
+
+    public function do_ModifAdresse(): void {
+        $success = false;
+        if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
+            $_SESSION['changes_error'] = 'Méthode de requête invalide.';
+            header('Location: index.php?route=compte');
+            exit;
+        }
+
+        $adresse = trim($_POST['input-adresse'] ?? '');
+        $codePostal = trim($_POST['input-codePostal'] ?? '');
+        $ville = trim($_POST['input-ville'] ?? '');
+        $pays = trim($_POST['input-pays'] ?? '');
+
+        if ($adresse === '' || $codePostal === '' || $ville === '' || $pays === '') {
+            $_SESSION['changes_error'] = 'Veuillez remplir tous les champs obligatoires.';
+            header('Location: index.php?route=compte');
+            exit;
+        }
+
+        $modelConnexion = new modeleConnexion();
+        $adresseModifiee = $this->modeleCompte->modifAdresse($_SESSION['user']->getId(), $adresse, $codePostal, $ville, $pays);
+        if ($adresseModifiee) {
+            $_SESSION['adresse'] = $adresseModifiee;
+            $_SESSION['changes_ok'] = 'L\'adresse a été modifiée avec succès.';
+            header('Location: index.php?route=home');
+            exit;
+        } else {
+            $_SESSION['changes_error'] = 'Une erreur est survenue lors de la modification de l\'adresse.';
             header('Location: index.php?route=compte');
             exit;
         }

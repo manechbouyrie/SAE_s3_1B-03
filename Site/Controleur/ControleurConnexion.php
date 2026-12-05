@@ -32,12 +32,13 @@ class ControleurConnexion {
         $hash = password_hash($mot_de_passe, PASSWORD_DEFAULT);
         $modelConnexion = new modeleConnexion();
         $compte = $modelConnexion->getCompteByEmail($identifiant, $hash);
-
+        
         if ($compte !== null) {
             
-       
+            $adresse = $modelConnexion->getAdresseByCompteId($compte->getId());
             session_regenerate_id(true);
             $_SESSION['user'] = $compte;
+            $_SESSION['adresse'] = $adresse;
             $_SESSION['acces'] = 'yes';
 
             if ($souvenir) {
@@ -76,13 +77,6 @@ class ControleurConnexion {
         }
 
         session_destroy();
-        destroySessionCookie();
-        setcookie('identifiant_souvenu', '', [
-            'expires'  => time() - 3600,
-            'path'     => '/',
-            'httponly' => true,
-            'samesite' => 'Lax',
-        ]);
         header('Location: index.php?route=home');
         exit;
     }

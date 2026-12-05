@@ -39,6 +39,8 @@ case 'do-modif-compte' : $ctrlCompte = new ControleurCompte(); $ctrlCompte->do_M
 break;
 case 'do-modif-mdp' : $ctrlCompte = new ControleurCompte(); $ctrlCompte->do_ModifMdp();
 break;
+case 'do-modif-adresse' : $ctrlCompte = new ControleurCompte(); $ctrlCompte->do_ModifAdresse();
+break;
 case 'recherche' :
 case 'panier' :
 case 'commandes' : $ctrlPage = new ControleurPageNavigation();$ctrlPage->read($_GET['route']);

@@ -47,5 +47,33 @@ class modeleCompte {
         }
         return  True;
     }
+
+    public function modifAdresse($userId, $adresse, $ville, $codePostal, $pays) {
+        global $conn;
+        include_once __DIR__ . '/../include/connect.inc.php';
+        if ($conn instanceof PDO) {
+            try {
+                $req = 'UPDATE Adresse
+                SET Adresse = :adresse,
+                    Ville = :ville,
+                    CodePostal = :codePostal,
+                    Pays = :pays
+                WHERE userId = :UserId';
+                $res = $conn->prepare($req);
+                $res->execute([
+                    ':adresse' => $adresse,
+                    ':ville' => $ville,
+                    ':codePostal' => $codePostal,
+                    ':pays' => $pays,
+                    ':UserId' => $userId
+                ]);
+                return  new Adresse($_SESSION['adresse']->getId(), $adresse, $codePostal, $ville, $pays);
+            } catch (PDOException $e) {
+                return  new Adresse($_SESSION['adresse']->getId(), $adresse, $codePostal, $ville, $pays);
+            }
+        }
+        return  new Adresse($_SESSION['adresse']->getId(), $adresse, $codePostal, $ville, $pays);
+    }
+
 }
 ?>
