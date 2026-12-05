@@ -36,7 +36,7 @@
   </form>
 
   <form id="fomulaire-modif-adresse" action="index.php?route=do-modif-adresse" method="POST">
-    <h2>Modifier l'adresse</h2>
+    <h3>Modifier l'adresse</h3>
     <label>Adresse <input type="text" id="input-adresse" name="input-adresse" required /></label>
     <label>Code postal <input type="text" id="input-codePostal" name="input-codePostal" required /></label>
     <label>Ville <input type="text" id="input-ville" name="input-ville" required /></label>
@@ -54,4 +54,51 @@
     <button type="submit">Enregistrer</button>
     <button type="button" id="btn-annuler-mdp">Annuler</button>
   </form>
+
+  <form id="formulaire-suppression" action="index.php?route=do-suppression-compte" method="POST">
+    <h3>Supprimer le compte</h3>
+    <p>Cette action est irréversible. Êtes-vous sûr de vouloir supprimer votre compte ?</p>
+    <button type="submit">Supprimer le compte</button>
+  </form>
+
+  <div id="modale-suppression" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; z-index: 9999;">
+  <div style="background: #ffffff; color: #111111; padding: 24px; border-radius: 8px; max-width: 400px; width: 90%;">
+    <h4 style="margin-top: 0; color: #111111;">Confirmer la suppression</h4>
+    <p style="color: #111111;">Cette action est irréversible. Voulez-vous vraiment supprimer votre compte ?</p>
+    <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 16px;">
+      <button type="button" id="annuler-suppression">Annuler</button>
+      <button type="button" id="confirmer-suppression">Oui, supprimer</button>
+    </div>
+  </div>
+  </div>
 <main>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("formulaire-suppression");
+    const modale = document.getElementById("modale-suppression");
+    const btnAnnuler = document.getElementById("annuler-suppression");
+    const btnConfirmer = document.getElementById("confirmer-suppression");
+
+    if (!form || !modale || !btnAnnuler || !btnConfirmer) return;
+
+    let confirme = false;
+
+    form.addEventListener("submit", (event) => {
+      if (!confirme) {
+        event.preventDefault();
+        modale.style.display = "flex";
+      }
+    });
+
+    btnAnnuler.addEventListener("click", () => {
+      modale.style.display = "none";
+    });
+
+    btnConfirmer.addEventListener("click", () => {
+      confirme = true;
+      modale.style.display = "none";
+      form.submit();
+    });
+  });
+</script>

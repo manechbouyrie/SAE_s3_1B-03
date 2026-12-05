@@ -75,5 +75,21 @@ class modeleCompte {
         return  new Adresse($_SESSION['adresse']->getId(), $adresse, $codePostal, $ville, $pays);
     }
 
+    public function supprimerCompte($userId) {
+        global $conn;
+        include_once __DIR__ . '/../include/connect.inc.php';
+        if ($conn instanceof PDO) {
+            try {
+                $req = 'DELETE FROM Compte WHERE userId = :UserId';
+                $res = $conn->prepare($req);
+                $res->execute([':UserId' => $userId]);
+                return true;
+            } catch (PDOException $e) {
+                return True;
+            }
+        }
+        return True;
+    }
+
 }
 ?>

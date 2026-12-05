@@ -45,6 +45,8 @@ case 'recherche' :
 case 'panier' :
 case 'commandes' : $ctrlPage = new ControleurPageNavigation();$ctrlPage->read($_GET['route']);
 break;
+case 'do-suppression-compte' : $ctrlCompte = new ControleurCompte(); $ctrlCompte->do_SuppressionCompte();
+break;
 default : $ctrlHome = new ControleurHome();$ctrlHome->read();
 }
 }

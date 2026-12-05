@@ -167,5 +167,24 @@ class ControleurCompte {
         }
         exit;
     }
+
+    public function do_SuppressionCompte(): void {
+        if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
+            $_SESSION['changes_error'] = 'Méthode de requête invalide.';
+            header('Location: index.php?route=compte');
+            exit;
+        }
+
+        $success = $this->modeleCompte->supprimerCompte($_SESSION['user']->getId());
+        if ($success) {
+            session_destroy();
+            header('Location: index.php?route=home');
+            exit;
+        } else {
+            $_SESSION['changes_error'] = 'Une erreur est survenue lors de la suppression du compte.';
+            header('Location: index.php?route=compte');
+            exit;
+        }
+    }
 }
 ?>
