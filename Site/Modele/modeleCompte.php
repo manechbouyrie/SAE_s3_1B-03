@@ -1,6 +1,6 @@
 <?php
 class modeleCompte {
-    public function modifCompte($userId, $nom, $prenom, $email, $numeroTelephone, $mot_de_passe) {
+    public function modifCompte($userId, $nom, $prenom, $email, $numeroTelephone) {
         global $conn;
         include_once __DIR__ . '/../include/connect.inc.php';
         if ($conn instanceof PDO) {
@@ -10,7 +10,6 @@ class modeleCompte {
                     Prenom = :prenom,
                     Email = :email,
                     numeroTelephone = :numeroTelephone
-                    motDePasse = :mot_de_passe
                 WHERE userId = :UserId';
                 $res = $conn->prepare($req);
                 $res->execute([
@@ -18,7 +17,7 @@ class modeleCompte {
                     ':prenom' => $prenom,
                     ':email' => $email,
                     ':numeroTelephone' => $numeroTelephone,
-                    ':mot_de_passe' => password_hash($mot_de_passe, PASSWORD_DEFAULT)
+                    ':UserId' => $userId
                 ]);
                 return  new Compte($userId, $nom, $prenom, $email, $numeroTelephone, $_SESSION['user']->getPtsFidelite());
             } catch (PDOException $e) {
@@ -26,6 +25,27 @@ class modeleCompte {
             }
         }
         return  new Compte($userId, $nom, $prenom, $email, $numeroTelephone, $_SESSION['user']->getPtsFidelite());
+    }
+
+    public function modifMdp($userId, $mot_de_passe) {
+        global $conn;
+        include_once __DIR__ . '/../include/connect.inc.php';
+        if ($conn instanceof PDO) {
+            try {
+                $req = 'UPDATE Compte
+                SET mot_de_passe = :mot_de_passe
+                WHERE userId = :UserId';
+                $res = $conn->prepare($req);
+                $res->execute([
+                    ':mot_de_passe' => password_hash($mot_de_passe, PASSWORD_DEFAULT),
+                    ':UserId' => $userId
+                ]);
+                return  True;
+            } catch (PDOException $e) {
+                return  True;
+            }
+        }
+        return  True;
     }
 }
 ?>

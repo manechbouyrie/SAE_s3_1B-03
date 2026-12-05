@@ -35,6 +35,10 @@ case 'do-inscription' : $ctrlConn = new ControleurConnexion();$ctrlConn->doInscr
 break;
 case 'compte' : $ctrlCompte = new ControleurCompte(); $ctrlCompte->read();
 break;
+case 'do-modif-compte' : $ctrlCompte = new ControleurCompte(); $ctrlCompte->do_ModifCompte();
+break;
+case 'do-modif-mdp' : $ctrlCompte = new ControleurCompte(); $ctrlCompte->do_ModifMdp();
+break;
 case 'recherche' :
 case 'panier' :
 case 'commandes' : $ctrlPage = new ControleurPageNavigation();$ctrlPage->read($_GET['route']);

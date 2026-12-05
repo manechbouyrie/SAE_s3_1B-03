@@ -1,0 +1,8 @@
+.changes-error {
+    box-sizing: border-box;
+    margin: 0 0 1rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid rgba(244, 100, 36, 0.55);
+    border-radius: var(--spinova-radius-sm);
+    background-color: rgba(244, 100, 36, 0.12);
+}

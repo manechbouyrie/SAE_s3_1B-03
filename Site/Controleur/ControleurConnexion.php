@@ -48,7 +48,7 @@ class ControleurConnexion {
                     'samesite' => 'Lax',
                 ]);
             }
-
+            $_SESSION['changes_ok'] = 'Connexion réussie.';
             header('Location: index.php?route=home');
             exit;
             
@@ -76,6 +76,8 @@ class ControleurConnexion {
         }
 
         session_destroy();
+        $_SESSION['acces'] = 'no';
+        $_SESSION['changes_ok'] = 'Vous avez été déconnecté avec succès.';
         header('Location: index.php?route=home');
         exit;
     }
@@ -154,6 +156,7 @@ class ControleurConnexion {
         }
 
         if ($success) {
+            $_SESSION['changes_ok'] = 'Inscription réussie. Vous pouvez maintenant vous connecter.';
             header('Location: index.php?route=connexion');
         } else {
             $_SESSION['login_error'] = 'Une erreur est survenue lors de l\'inscription.';

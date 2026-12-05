@@ -1,5 +1,8 @@
 <link rel="stylesheet" href="CSS/home.css">
 <main id="contenu-principal">
+  <?php if (!empty($_SESSION['changes_ok'])): ?>
+        <p class="changes-ok" role="alert"><?= htmlspecialchars($_SESSION['changes_ok'], ENT_QUOTES, 'UTF-8') ?></p>
+    <?php endif; ?>
   <div class="background-particles" aria-hidden="true">
     <span></span><span></span><span></span><span></span><span></span>
     <span></span><span></span><span></span><span></span><span></span>

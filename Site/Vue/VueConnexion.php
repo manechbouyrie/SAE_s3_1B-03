@@ -1,5 +1,8 @@
 <link rel="stylesheet" href="/CSS/connexion.css">
 <main id="connexion" aria-labelledby="connexion-title">
+    <?php if (!empty($_SESSION['changes_ok'])): ?>
+        <p class="changes-ok" role="alert"><?= htmlspecialchars($_SESSION['changes_ok'], ENT_QUOTES, 'UTF-8') ?></p>
+    <?php endif; ?>
     <?php if (!empty($error)): ?>
         <p class="login-error" role="alert"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p>
     <?php endif; ?>
