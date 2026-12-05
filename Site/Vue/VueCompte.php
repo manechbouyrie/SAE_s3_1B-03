@@ -31,8 +31,7 @@
     <label>E-mail <input type="email" id="input-email" name="input-email" required /></label>
     <label>Téléphone <input type="tel" id="input-telephone" name="input-telephone" required /></label>
     <br />
-    <button type="submit">Enregistrer</button>
-    <button type="button" id="btn-annuler">Annuler</button>
+    <button type="submit">Modifier</button>
   </form>
 
   <form id="fomulaire-modif-adresse" action="index.php?route=do-modif-adresse" method="POST">
@@ -42,8 +41,7 @@
     <label>Ville <input type="text" id="input-ville" name="input-ville" required /></label>
     <label>Pays <input type="text" id="input-pays" name="input-pays" required /></label>
     <br />
-    <button type="submit">Enregistrer</button>
-    <button type="button" id="btn-annuler-adresse">Annuler</button>
+    <button type="submit">Modifier</button>
   </form>
 
   <form id='formulaire-modif-mdp' action="index.php?route=do-modif-mdp" method="POST">
@@ -51,8 +49,7 @@
     <label>Mot de passe <input type="password" id="input-mdp" name="input-mdp" required /></label>
     <label>Confirmer le mot de passe <input type="password" id="input-confirm-mdp" name="input-confirm-mdp" required /></label>
     <br />
-    <button type="submit">Enregistrer</button>
-    <button type="button" id="btn-annuler-mdp">Annuler</button>
+    <button type="submit">Modifier</button>
   </form>
 
   <form id="formulaire-suppression" action="index.php?route=do-suppression-compte" method="POST">
