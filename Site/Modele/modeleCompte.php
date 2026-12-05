@@ -48,7 +48,7 @@ class modeleCompte {
         return  True;
     }
 
-    public function modifAdresse($userId, $adresse, $ville, $codePostal, $pays) {
+    public function modifAdresse($userId, $adresse, $codePostal, $ville,  $pays) {
         global $conn;
         include_once __DIR__ . '/../include/connect.inc.php';
         if ($conn instanceof PDO) {

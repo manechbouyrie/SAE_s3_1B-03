@@ -73,12 +73,12 @@ class modeleConnexion {
                 $res->execute([':idCompte' => $idCompte]);
                 $item = $res->fetch(PDO::FETCH_ASSOC);
                 if ($item) {
-                    return new Adresse($item['IdAdresse'] ?? 0, $item['Adresse'] ?? 'Adresse inconnue', $item['Ville'] ?? 'Ville inconnue', $item['CodePostal'] ?? '00000', $item['Pays'] ?? 'Pays inconnu');
+                    return new Adresse($item['IdAdresse'] ?? 0, $item['Adresse'] ?? 'Adresse inconnue', $item['CodePostal'] ?? '00000', $item['Ville'] ?? 'Ville inconnue', $item['Pays'] ?? 'Pays inconnu');
                 }
             } catch (PDOException $e) {
-                return new Adresse(0, 'Adresse inconnue', 'Ville inconnue', '00000', 'Pays inconnu');
+                return new Adresse(0, 'Adresse inconnue', '00000', 'Ville inconnue', 'Pays inconnu');
             }
         }
-        return new Adresse(0, 'Adresse inconnue', 'Ville inconnue', '00000', 'Pays inconnu');
+        return new Adresse(0, 'Adresse inconnue', '00000', 'Ville inconnue', 'Pays inconnu');
     }
 }
