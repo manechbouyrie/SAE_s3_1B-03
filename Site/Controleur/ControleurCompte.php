@@ -135,6 +135,24 @@ class ControleurCompte {
             exit;
         }
 
+        if (!preg_match('/^\d{5}$/', $codePostal)) {
+            $_SESSION['changes_error'] = 'Le code postal doit contenir exactement 5 chiffres.';
+            header('Location: index.php?route=compte');
+            exit;
+        }
+        
+        if (!preg_match('/^[a-zA-Z\s\-]+$/', $ville)) {
+            $_SESSION['changes_error'] = 'Le nom de la ville ne doit contenir que des lettres, des espaces et des tirets.';
+            header('Location: index.php?route=compte');
+            exit;
+        }
+
+        if (!preg_match('/^[a-zA-Z\s\-]+$/', $pays)) {
+            $_SESSION['changes_error'] = 'Le nom du pays ne doit contenir que des lettres, des espaces et des tirets.';
+            header('Location: index.php?route=compte');
+            exit;
+        }
+
         $modelConnexion = new modeleConnexion();
         $adresseModifiee = $this->modeleCompte->modifAdresse($_SESSION['user']->getId(), $adresse, $codePostal, $ville, $pays);
         if ($adresseModifiee) {
