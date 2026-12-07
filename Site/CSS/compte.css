@@ -1,3 +1,327 @@
+/* ==========================================================================
+   Charte graphique Spinova — Page Mon compte (VueCompte.php)
+   Variables (couleurs, rayons, polices) définies dans header.css
+   ========================================================================== */
+
+/* Conteneur principal : grille de cartes */
+#compte {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  align-items: start;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+  box-sizing: border-box;
+}
+
+/* Éléments qui occupent toute la largeur */
+#compte > h1,
+#compte > .changes-error,
+#compte > .infos-compte,
+#compte > .actions,
+#compte > .compte-card--danger {
+  grid-column: 1 / -1;
+}
+
+#compte h1 {
+  margin: 0;
+  font-family: var(--spinova-font-display);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.01em;
+  color: var(--spinova-blanc);
+}
+
+#compte > .changes-error {
+  margin: 0;
+}
+
+/* Carte générique */
+.compte-card {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 1.5rem;
+  background-color: var(--spinova-nuit-elevated);
+  border: 1px solid var(--spinova-border);
+  border-radius: var(--spinova-radius-md);
+}
+
+.compte-card-title {
+  margin: 0 0 0.25rem;
+  font-family: var(--spinova-font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  font-style: italic;
+  color: var(--spinova-blanc);
+}
+
+/* Informations du compte */
+.infos-compte {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1.25rem 1.5rem;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.info-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--spinova-gris-bleu);
+}
+
+.info-value {
+  min-height: 1.5em;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--spinova-blanc);
+  overflow-wrap: anywhere;
+}
+
+.info-value:empty::before {
+  content: "—";
+  color: var(--spinova-gris-bleu);
+}
+
+.info-item--highlight .info-value {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--spinova-cyan);
+}
+
+/* Boutons (liens et boutons) */
+.compte-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 0.7rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--spinova-radius-pill);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    color 0.15s ease, transform 0.15s ease;
+}
+
+.compte-btn:focus-visible {
+  outline: 2px solid var(--spinova-focus);
+  outline-offset: 3px;
+}
+
+/* Action principale : cyan (comme connexion / inscription) */
+.compte-btn--primary {
+  background-color: var(--spinova-cyan);
+  color: var(--spinova-nuit);
+}
+
+.compte-btn--primary:hover {
+  background-color: var(--spinova-cyan-hover);
+  transform: translateY(-1px);
+}
+
+/* Action secondaire : contour */
+.compte-btn--secondary {
+  background-color: transparent;
+  color: var(--spinova-blanc);
+  border-color: var(--spinova-border);
+}
+
+.compte-btn--secondary:hover {
+  border-color: var(--spinova-cyan);
+  color: var(--spinova-cyan);
+}
+
+/* Action destructive : orange */
+.compte-btn--danger {
+  background-color: transparent;
+  color: var(--spinova-orange);
+  border-color: rgba(244, 100, 36, 0.55);
+}
+
+.compte-btn--danger:hover {
+  background-color: var(--spinova-orange);
+  border-color: var(--spinova-orange);
+  color: var(--spinova-blanc);
+}
+
+.compte-btn--danger-solid {
+  background-color: var(--spinova-orange);
+  color: var(--spinova-blanc);
+}
+
+.compte-btn--danger-solid:hover {
+  background-color: var(--spinova-orange-hover);
+}
+
+/* Raccourcis (panier, historique) */
+#compte .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Formulaires */
+.compte-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.compte-form .compte-btn--primary {
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+.compte-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.compte-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid var(--spinova-border);
+  border-radius: var(--spinova-radius-sm);
+  background-color: var(--spinova-nuit);
+  color: var(--spinova-blanc);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  transition: border-color 0.15s ease;
+}
+
+.compte-input:hover {
+  border-color: var(--spinova-cyan);
+}
+
+.compte-input:focus-visible {
+  border-color: var(--spinova-focus);
+  outline: 2px solid var(--spinova-focus);
+  outline-offset: 2px;
+}
+
+/* Zone de suppression du compte */
+.compte-card--danger {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  border-color: rgba(244, 100, 36, 0.55);
+  background-color: rgba(244, 100, 36, 0.08);
+}
+
+.compte-danger-texte {
+  flex: 1 1 18rem;
+}
+
+.compte-danger-texte .compte-card-title {
+  margin: 0;
+}
+
+.compte-danger-texte p {
+  margin: 0.35rem 0 0;
+  color: var(--spinova-gris-bleu);
+}
+
+/* Fenêtre de confirmation */
+.modale {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: rgba(7, 9, 19, 0.78);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.modale.is-open {
+  display: flex;
+}
+
+.modale-contenu {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 26rem;
+  padding: 1.5rem;
+  background-color: var(--spinova-nuit-elevated);
+  border: 1px solid var(--spinova-border);
+  border-radius: var(--spinova-radius-md);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
+.modale-titre {
+  margin: 0 0 0.75rem;
+  font-family: var(--spinova-font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  font-style: italic;
+  color: var(--spinova-blanc);
+}
+
+.modale-texte {
+  margin: 0;
+  color: var(--spinova-gris-bleu);
+}
+
+.modale-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+/* Mobile */
+@media (max-width: 520px) {
+  .compte-card,
+  .modale-contenu {
+    padding: 1.25rem;
+  }
+
+  #compte .actions .compte-btn,
+  .compte-card--danger .compte-btn,
+  .modale-actions .compte-btn {
+    width: 100%;
+  }
+
+  .modale-actions {
+    flex-direction: column-reverse;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .compte-btn,
+  .compte-input {
+    transition: none;
+  }
+
+  .compte-btn--primary:hover {
+    transform: none;
+  }
+}
+
+
 .changes-error {
     box-sizing: border-box;
     margin: 0 0 1rem;
