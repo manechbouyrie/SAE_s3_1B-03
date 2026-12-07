@@ -1,6 +1,6 @@
 <?php
 class modeleCompte {
-    public function modifCompte($userId, $nom, $prenom, $email, $numeroTelephone, $mot_de_passe) {
+    public function modifCompte($userId, $nom, $prenom, $email, $numeroTelephone) {
         global $conn;
         include_once __DIR__ . '/../include/connect.inc.php';
         if ($conn instanceof PDO) {
@@ -10,7 +10,6 @@ class modeleCompte {
                     Prenom = :prenom,
                     Email = :email,
                     numeroTelephone = :numeroTelephone
-                    motDePasse = :mot_de_passe
                 WHERE userId = :UserId';
                 $res = $conn->prepare($req);
                 $res->execute([
@@ -18,14 +17,79 @@ class modeleCompte {
                     ':prenom' => $prenom,
                     ':email' => $email,
                     ':numeroTelephone' => $numeroTelephone,
-                    ':mot_de_passe' => password_hash($mot_de_passe, PASSWORD_DEFAULT)
+                    ':UserId' => $userId
                 ]);
-                return true;
+                return  new Compte($userId, $nom, $prenom, $email, $numeroTelephone, $_SESSION['user']->getPtsFidelite());
             } catch (PDOException $e) {
-                return false;
+                return  new Compte($userId, $nom, $prenom, $email, $numeroTelephone, $_SESSION['user']->getPtsFidelite());
             }
         }
-        return true;
+        return  new Compte($userId, $nom, $prenom, $email, $numeroTelephone, $_SESSION['user']->getPtsFidelite());
     }
+
+    public function modifMdp($userId, $mot_de_passe) {
+        global $conn;
+        include_once __DIR__ . '/../include/connect.inc.php';
+        if ($conn instanceof PDO) {
+            try {
+                $req = 'UPDATE Compte
+                SET mot_de_passe = :mot_de_passe
+                WHERE userId = :UserId';
+                $res = $conn->prepare($req);
+                $res->execute([
+                    ':mot_de_passe' => password_hash($mot_de_passe, PASSWORD_DEFAULT),
+                    ':UserId' => $userId
+                ]);
+                return  True;
+            } catch (PDOException $e) {
+                return  True;
+            }
+        }
+        return  True;
+    }
+
+    public function modifAdresse($userId, $adresse, $codePostal, $ville,  $pays) {
+        global $conn;
+        include_once __DIR__ . '/../include/connect.inc.php';
+        if ($conn instanceof PDO) {
+            try {
+                $req = 'UPDATE Adresse
+                SET Adresse = :adresse,
+                    Ville = :ville,
+                    CodePostal = :codePostal,
+                    Pays = :pays
+                WHERE userId = :UserId';
+                $res = $conn->prepare($req);
+                $res->execute([
+                    ':adresse' => $adresse,
+                    ':ville' => $ville,
+                    ':codePostal' => $codePostal,
+                    ':pays' => $pays,
+                    ':UserId' => $userId
+                ]);
+                return  new Adresse($_SESSION['adresse']->getId(), $adresse, $codePostal, $ville, $pays);
+            } catch (PDOException $e) {
+                return  new Adresse($_SESSION['adresse']->getId(), $adresse, $codePostal, $ville, $pays);
+            }
+        }
+        return  new Adresse($_SESSION['adresse']->getId(), $adresse, $codePostal, $ville, $pays);
+    }
+
+    public function supprimerCompte($userId) {
+        global $conn;
+        include_once __DIR__ . '/../include/connect.inc.php';
+        if ($conn instanceof PDO) {
+            try {
+                $req = 'DELETE FROM Compte WHERE userId = :UserId';
+                $res = $conn->prepare($req);
+                $res->execute([':UserId' => $userId]);
+                return true;
+            } catch (PDOException $e) {
+                return True;
+            }
+        }
+        return True;
+    }
+
 }
 ?>

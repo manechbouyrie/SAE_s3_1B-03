@@ -32,12 +32,13 @@ class ControleurConnexion {
         $hash = password_hash($mot_de_passe, PASSWORD_DEFAULT);
         $modelConnexion = new modeleConnexion();
         $compte = $modelConnexion->getCompteByEmail($identifiant, $hash);
-
+        
         if ($compte !== null) {
             
-       
+            $adresse = $modelConnexion->getAdresseByCompteId($compte->getId());
             session_regenerate_id(true);
             $_SESSION['user'] = $compte;
+            $_SESSION['adresse'] = $adresse;
             $_SESSION['acces'] = 'yes';
 
             if ($souvenir) {
@@ -48,7 +49,7 @@ class ControleurConnexion {
                     'samesite' => 'Lax',
                 ]);
             }
-
+            $_SESSION['changes_ok'] = 'Connexion réussie.';
             header('Location: index.php?route=home');
             exit;
             
@@ -74,7 +75,7 @@ class ControleurConnexion {
                 'samesite' => $params['samesite'] ?: 'Lax',
             ]);
         }
-
+        $_SESSION['acces'] = 'no';
         session_destroy();
         header('Location: index.php?route=home');
         exit;
@@ -154,6 +155,7 @@ class ControleurConnexion {
         }
 
         if ($success) {
+            $_SESSION['changes_ok'] = 'Inscription réussie. Vous pouvez maintenant vous connecter.';
             header('Location: index.php?route=connexion');
         } else {
             $_SESSION['login_error'] = 'Une erreur est survenue lors de l\'inscription.';

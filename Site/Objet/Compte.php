@@ -11,7 +11,7 @@ class Compte {
     // Constructeur
     public function __construct($Id, $nom, $prenom, $email, $numeroTelephone, $PtsFidelite) {
         $this->Id = $Id;
-        $this->nom = $nom;
+        $this->Nom = $nom;
         $this->Prenom = $prenom;
         $this->Email = $email;
         $this->numeroTelephone = $numeroTelephone;
@@ -20,7 +20,7 @@ class Compte {
 
     // Getters
     public function getId() { return $this->Id; }
-    public function getNom() { return $this->nom; }
+    public function getNom() { return $this->Nom; }
     public function getPrenom() { return $this->Prenom; }
     public function getEmail() { return $this->Email; }
     public function getNumeroTelephone() { return $this->numeroTelephone; }
