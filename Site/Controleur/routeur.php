@@ -8,6 +8,8 @@ require_once 'Controleur/ControleurConnexion.php';
 require_once 'Controleur/ControleurPageNavigation.php';
 require_once 'Controleur/ControleurCompte.php';
 require_once 'Controleur/ControleurPanier.php';
+require_once 'Controleur/ControleurCommande.php';
+require_once 'Controleur/ControleurLivraison.php';
 Class Routeur {
 public function RouterRequete() {
 if(isset($_SESSION['acces']) && $_SESSION['acces'] == 'yes'){
@@ -18,6 +20,7 @@ else{
 }
 
 if (!empty($_GET['route'])) {
+
 switch ($_GET['route']) {
 case 'catalogue' : $ctrlCata = new ControleurCatalogue();$ctrlCata->read();
 break;
@@ -111,6 +114,30 @@ else {
 break;
 case 'do-vider-panier' : if ($session) {
     $ctrlPanier = new ControleurPanier(); $ctrlPanier->do_ViderPanier();
+}
+else {
+    header('Location: index.php?route=connexion');
+    exit;
+}
+break;
+case 'commander' : if ($session) {
+    $ctrlCommande = new ControleurCommande(); $ctrlCommande->read();
+}
+else {
+    header('Location: index.php?route=connexion');
+    exit;
+}
+break;
+case 'do-valider-commande' : if ($session) {
+    $ctrlCommande = new ControleurCommande(); $ctrlCommande->do_ValiderCommande();
+}
+else {
+    header('Location: index.php?route=connexion');
+    exit;
+}
+break;
+case 'confirmation-commande' : if ($session) {
+    $ctrlLivraison = new ControleurLivraison(); $ctrlLivraison->read();
 }
 else {
     header('Location: index.php?route=connexion');

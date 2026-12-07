@@ -73,7 +73,7 @@ class ControleurPanier {
                 $_SESSION['changes_error'] = 'Erreur lors de la suppression des articles du panier.';
             }
         }
-        header('Location: index.php?route=panier');
+        header('Location: index.php?route=home');
         exit;
     }
 }
