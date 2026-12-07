@@ -10,9 +10,7 @@ class ControleurPanier {
     }
 
     public function read(): void {
-
         $panier = $this->modelePanier->getArticles($_SESSION['user']->getId());
-        $message = null;
         $totalGeneral = 0.0;
         $articles = $panier->getArticles();
         
@@ -20,6 +18,50 @@ class ControleurPanier {
         include __DIR__ . '/../include/header.php';
         include __DIR__ . '/../Vue/VuePanier.php';
         include __DIR__ . '/../include/footer.php';
+    }
+
+    public function do_ModifierQuantite(): void {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $idProduit = $_POST['id_produit'] ?? null;
+            $nouvelleQuantite = $_POST['quantite'] ?? null;
+
+            if ($idProduit !== null && $nouvelleQuantite !== null) {
+                $panier = $this->modelePanier->getArticles($_SESSION['user']->getId());
+                $articles = $panier->getArticles();
+                $quantites = $panier->getQuantites();
+
+                if (isset($articles[$idProduit])) {
+                    if ($nouvelleQuantite > 0) {
+                        $ok = $this->modelePanier->updateQuantite($_SESSION['user']->getId(), $idProduit, $nouvelleQuantite);
+                    } else {
+                        $ok = $this->modelePanier->removeArticle($_SESSION['user']->getId(), $idProduit);
+                    }
+                    if ($ok) {
+                        $_SESSION['changes_ok'] = 'Quantité mise à jour avec succès.';
+                    } else {
+                        $_SESSION['changes_nok'] = 'Erreur lors de la mise à jour de la quantité.';
+                    }
+                }
+            }
+        }
+        header('Location: index.php?route=panier');
+        exit;
+    }
+    function do_SupprimerArticle(): void {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $idProduit = $_POST['id_produit'] ?? null;
+
+            if ($idProduit !== null) {
+                $ok = $this->modelePanier->removeArticle($_SESSION['user']->getId(), $idProduit);
+                if ($ok) {
+                    $_SESSION['changes_ok'] = 'Article supprimé avec succès.';
+                } else {
+                    $_SESSION['changes_nok'] = 'Erreur lors de la suppression de l\'article.';
+                }
+            }
+        }
+        header('Location: index.php?route=panier');
+        exit;
     }
 }
 ?>

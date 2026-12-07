@@ -55,4 +55,44 @@ class modelePanier {
             new Produit(5, 'Housse de transport', 14.90, 'Accessoires', 'Noir', 'Housse pratique pour transporter vos accessoires.', '2026-03-10', 'Polyester', 7, 4.4, 10),
         ];
     }
+
+    function updateQuantite($userId, $idProduit, $nouvelleQuantite) {
+        global $conn;
+        include_once __DIR__ . '/../include/connect.inc.php';
+
+        if ($conn instanceof PDO) {
+            try {
+                if ($nouvelleQuantite > 0) {
+                    $req = 'UPDATE LignePanier SET quantite = :quantite WHERE IdPanier = (SELECT IdPanier FROM Panier WHERE IdUser = :IdUser) AND IdProduit = :IdProduit;';
+                    $res = $conn->prepare($req);
+                    $res->execute([':quantite' => $nouvelleQuantite, ':IdUser' => $userId, ':IdProduit' => $idProduit]);
+                } else {
+                    $req = 'DELETE FROM LignePanier WHERE IdPanier = (SELECT IdPanier FROM Panier WHERE IdUser = :IdUser) AND IdProduit = :IdProduit;';
+                    $res = $conn->prepare($req);
+                    $res->execute([':IdUser' => $userId, ':IdProduit' => $idProduit]);
+                }
+                return true;
+            } catch (PDOException $e) {
+                return true;
+            }
+        }
+        return true;
+    }
+
+    function removeArticle($userId, $idProduit) {
+        global $conn;
+        include_once __DIR__ . '/../include/connect.inc.php';
+
+        if ($conn instanceof PDO) {
+            try {
+                $req = 'DELETE FROM LignePanier WHERE IdPanier = (SELECT IdPanier FROM Panier WHERE IdUser = :IdUser) AND IdProduit = :IdProduit;';
+                $res = $conn->prepare($req);
+                $res->execute([':IdUser' => $userId, ':IdProduit' => $idProduit]);
+                return true;
+            } catch (PDOException $e) {
+                return true;
+            }
+        }
+        return true;
+    }
 }

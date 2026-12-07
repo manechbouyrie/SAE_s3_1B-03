@@ -87,6 +87,16 @@ else {
     exit;
 }
 break;
+case 'do-modifier-quantite-panier' : if ($session) {
+    $ctrlPanier = new ControleurPanier(); $ctrlPanier->do_ModifierQuantite();
+}
+case 'do-supprimer-panier' : if ($session) {
+    $ctrlPanier = new ControleurPanier(); $ctrlPanier->do_SupprimerArticle();
+}
+else {
+    header('Location: index.php?route=connexion');
+    exit;
+}
 default : $ctrlHome = new ControleurHome();$ctrlHome->read();
 }
 }
