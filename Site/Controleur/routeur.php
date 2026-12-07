@@ -7,9 +7,15 @@ require_once 'Controleur/ControleurAccessoire.php';
 require_once 'Controleur/ControleurConnexion.php';
 require_once 'Controleur/ControleurPageNavigation.php';
 require_once 'Controleur/ControleurCompte.php';
+require_once 'Controleur/ControleurPanier.php';
 Class Routeur {
 public function RouterRequete() {
-
+if(isset($_SESSION['acces']) && $_SESSION['acces'] == 'yes'){
+    $session = True;
+}
+else{
+    $session = False;
+}
 
 if (!empty($_GET['route'])) {
 switch ($_GET['route']) {
@@ -25,7 +31,13 @@ case 'connexion' : $ctrlConn = new ControleurConnexion();$ctrlConn->read();
 break;
 case 'do-login' : $ctrlConn = new ControleurConnexion();$ctrlConn->login();
 break;
-case 'deconnexion' : $ctrlConn = new ControleurConnexion();$ctrlConn->deconnexion();
+case 'deconnexion' : if ($session) {
+    $ctrlConn = new ControleurConnexion();$ctrlConn->deconnexion();
+}
+else {
+    header('Location: index.php?route=home');
+    exit;
+}
 break;
 case 'home' : $ctrlHome = new ControleurHome();$ctrlHome->read();
 break;
@@ -33,19 +45,47 @@ case 'inscription' : $ctrlConn = new ControleurConnexion();$ctrlConn->Inscriptio
 break;
 case 'do-inscription' : $ctrlConn = new ControleurConnexion();$ctrlConn->doInscription();
 break;
-case 'compte' : $ctrlCompte = new ControleurCompte(); $ctrlCompte->read();
+case 'compte' : if ($session) {
+    $ctrlCompte = new ControleurCompte(); $ctrlCompte->read();
+}
+else {
+    header('Location: index.php?route=home');
+    exit;
+}
 break;
-case 'do-modif-compte' : $ctrlCompte = new ControleurCompte(); $ctrlCompte->do_ModifCompte();
+case 'do-modif-mdp' : if ($session) {
+    $ctrlCompte = new ControleurCompte(); $ctrlCompte->do_ModifMdp();
+}
+else {
+    header('Location: index.php?route=home');
+    exit;
+}
 break;
-case 'do-modif-mdp' : $ctrlCompte = new ControleurCompte(); $ctrlCompte->do_ModifMdp();
-break;
-case 'do-modif-adresse' : $ctrlCompte = new ControleurCompte(); $ctrlCompte->do_ModifAdresse();
+case 'do-modif-adresse' : if ($session) {
+    $ctrlCompte = new ControleurCompte(); $ctrlCompte->do_ModifAdresse();
+}
+else {
+    header('Location: index.php?route=home');
+    exit;
+}
 break;
 case 'recherche' :
-case 'panier' :
+case 'panier' : if ($session) {
+    $ctrlPanier = new ControleurPanier(); $ctrlPanier->read();
+}
+else {
+    header('Location: index.php?route=connexion');
+    exit;
+}
 case 'commandes' : $ctrlPage = new ControleurPageNavigation();$ctrlPage->read($_GET['route']);
 break;
-case 'do-suppression-compte' : $ctrlCompte = new ControleurCompte(); $ctrlCompte->do_SuppressionCompte();
+case 'do-suppression-compte' : if ($session) {
+    $ctrlCompte = new ControleurCompte(); $ctrlCompte->do_SuppressionCompte();
+}
+else {
+    header('Location: index.php?route=home');
+    exit;
+}
 break;
 default : $ctrlHome = new ControleurHome();$ctrlHome->read();
 }

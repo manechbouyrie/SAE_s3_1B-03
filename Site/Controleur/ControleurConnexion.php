@@ -75,7 +75,7 @@ class ControleurConnexion {
                 'samesite' => $params['samesite'] ?: 'Lax',
             ]);
         }
-
+        $_SESSION['acces'] = 'no';
         session_destroy();
         header('Location: index.php?route=home');
         exit;
