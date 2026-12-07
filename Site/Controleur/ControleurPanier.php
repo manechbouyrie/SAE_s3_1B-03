@@ -56,7 +56,7 @@ class ControleurPanier {
                 if ($ok) {
                     $_SESSION['changes_ok'] = 'Article supprimé avec succès.';
                 } else {
-                    $_SESSION['changes_nok'] = 'Erreur lors de la suppression de l\'article.';
+                    $_SESSION['changes_error'] = 'Erreur lors de la suppression de l\'article.';
                 }
             }
         }

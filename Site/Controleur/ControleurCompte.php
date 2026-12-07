@@ -66,7 +66,7 @@ class ControleurCompte {
         else {
             $success = true;
         }
-
+        
         if ($success) {
             $_SESSION['user'] = $compte;
             $_SESSION['changes_ok'] = 'Les modifications ont été enregistrées avec succès.';

@@ -53,6 +53,14 @@ else {
     exit;
 }
 break;
+case 'do-modif-compte' : if ($session) {
+    $ctrlCompte = new ControleurCompte(); $ctrlCompte->do_ModifCompte();
+}
+else {
+    header('Location: index.php?route=home');
+    exit;
+}
+break;
 case 'do-modif-mdp' : if ($session) {
     $ctrlCompte = new ControleurCompte(); $ctrlCompte->do_ModifMdp();
 }
