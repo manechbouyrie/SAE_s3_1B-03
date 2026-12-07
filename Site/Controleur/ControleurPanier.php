@@ -63,5 +63,18 @@ class ControleurPanier {
         header('Location: index.php?route=panier');
         exit;
     }
+
+    function do_ViderPanier(): void {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $ok = $this->modelePanier->viderPanier($_SESSION['user']->getId());
+            if ($ok) {
+                $_SESSION['changes_ok'] = 'Panier vidé avec succès.';
+            } else {
+                $_SESSION['changes_error'] = 'Erreur lors de la suppression des articles du panier.';
+            }
+        }
+        header('Location: index.php?route=panier');
+        exit;
+    }
 }
 ?>

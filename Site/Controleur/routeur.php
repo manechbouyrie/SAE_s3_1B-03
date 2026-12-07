@@ -77,7 +77,6 @@ else {
     exit;
 }
 break;
-case 'recherche' :
 case 'panier' : if ($session) {
     $ctrlPanier = new ControleurPanier(); $ctrlPanier->read();
 }
@@ -85,7 +84,6 @@ else {
     header('Location: index.php?route=connexion');
     exit;
 }
-case 'commandes' : $ctrlPage = new ControleurPageNavigation();$ctrlPage->read($_GET['route']);
 break;
 case 'do-suppression-compte' : if ($session) {
     $ctrlCompte = new ControleurCompte(); $ctrlCompte->do_SuppressionCompte();
@@ -98,6 +96,11 @@ break;
 case 'do-modifier-quantite-panier' : if ($session) {
     $ctrlPanier = new ControleurPanier(); $ctrlPanier->do_ModifierQuantite();
 }
+else {
+    header('Location: index.php?route=connexion');
+    exit;
+}
+break;
 case 'do-supprimer-panier' : if ($session) {
     $ctrlPanier = new ControleurPanier(); $ctrlPanier->do_SupprimerArticle();
 }
@@ -105,6 +108,15 @@ else {
     header('Location: index.php?route=connexion');
     exit;
 }
+break;
+case 'do-vider-panier' : if ($session) {
+    $ctrlPanier = new ControleurPanier(); $ctrlPanier->do_ViderPanier();
+}
+else {
+    header('Location: index.php?route=connexion');
+    exit;
+}
+break;
 default : $ctrlHome = new ControleurHome();$ctrlHome->read();
 }
 }

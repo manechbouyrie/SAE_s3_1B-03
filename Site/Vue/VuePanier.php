@@ -72,7 +72,14 @@
                 <div>
                     <p><strong>Total :</strong> <?= number_format($totalGeneral, 2, ',', ' ') ?> €</p>
                     <a href="index.php?route=catalogue">Continuer mes achats</a>
-                    <a href="index.php?route=commander">Valider la commande</a>
+                    <?php if ($articles): 
+                        echo '<form action="index.php?route=do-vider-panier" method="POST">';
+                        echo '<button type="submit">Vider le panier</button>';
+                        echo '</form>';
+                        echo '<a href="index.php?route=commander">Valider la commande</a>';
+                        else:
+                        echo '<p>Votre panier est vide.</p>';
+                    endif; ?>
                 </div>
             <?php endif; ?>
         </main>

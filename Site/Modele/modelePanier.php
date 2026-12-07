@@ -95,4 +95,21 @@ class modelePanier {
         }
         return true;
     }
+
+    public function viderPanier($userId) {
+        global $conn;
+        include_once __DIR__ . '/../include/connect.inc.php';
+
+        if ($conn instanceof PDO) {
+            try {
+                $req = 'DELETE FROM LignePanier WHERE IdPanier = (SELECT IdPanier FROM Panier WHERE IdUser = :IdUser);';
+                $res = $conn->prepare($req);
+                $res->execute([':IdUser' => $userId]);
+                return true;
+            } catch (PDOException $e) {
+                return true;
+            }
+        }
+        return true;
+    }
 }
