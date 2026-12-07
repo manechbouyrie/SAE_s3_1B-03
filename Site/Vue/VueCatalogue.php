@@ -24,14 +24,13 @@ $categorieActive = $_GET['categorie'] ?? '';
 
     <!-- Barre de catégories : changement immédiat au clic -->
     <nav class="category-bar" aria-label="Catégories du catalogue">
-      <button
-        type="button"
-        class="category-pill <?= $categorieActive === '' ? 'active' : '' ?>"
-        data-categorie=""
-        aria-pressed="<?= $categorieActive === '' ? 'true' : 'false' ?>"
-      >
-        Tout
-      </button>
+      <a
+  href="index.php?route=catalogue"
+  class="category-pill <?= $categorieActive === '' ? 'active' : '' ?>"
+  <?= $categorieActive === '' ? 'aria-current="page"' : '' ?>
+>
+  Tout
+</a>
       <button
         type="button"
         class="category-pill <?= $categorieActive === 'initiation' ? 'active' : '' ?>"
