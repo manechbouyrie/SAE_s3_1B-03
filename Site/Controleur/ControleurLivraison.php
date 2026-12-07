@@ -23,7 +23,7 @@ class ControleurLivraison {
     }
 
     public function do_livraison(){
-        if ($_SERVER['REQUEST_METHOD'] === 'POST'){
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_SESSION['commande_validee']) && $_SESSION['commande_validee'] == 'true'){
             $adresseLivraison = "";
             $adresseFacturation = "";
 
@@ -116,6 +116,8 @@ class ControleurLivraison {
                 exit;
             }
         }
+        header('Location: index.php?route=home');
+        exit;
     }
 }
 ?>

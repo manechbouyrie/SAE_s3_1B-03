@@ -151,6 +151,7 @@ else {
     header('Location: index.php?route=connexion');
     exit;
 }
+break;
 default : $ctrlHome = new ControleurHome();$ctrlHome->read();
 }
 }

@@ -11,6 +11,10 @@ class ControleurCommande {
     public function read(): void {
         $panier = $this->modeleCommande->getArticles($_SESSION['user']->getId());
         $totalGeneral = 0.0;
+        if($panier->isEmpty()){
+            header('Location: index.php?route=panier');
+            exit;
+        }
         $articles = $panier->getArticles();
 
         include __DIR__ . '/../include/head.php';
@@ -27,8 +31,11 @@ class ControleurCommande {
             // - Vider le panier après validation
 
             // Pour l'instant, nous allons simplement vider le panier et rediriger vers une page de confirmation.
-
             $panier = $this->modeleCommande->getArticles($_SESSION['user']->getId());
+            if($panier->isEmpty()){
+            header('Location: index.php?route=panier');
+            exit;
+            }
             $totalGeneral = 0.0;
             $articles = $panier->getArticles();
 
