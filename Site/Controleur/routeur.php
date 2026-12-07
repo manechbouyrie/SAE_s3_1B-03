@@ -144,6 +144,13 @@ else {
     exit;
 }
 break;
+case 'do-livraison' : if ($session) {
+    $ctrlLivraison = new ControleurLivraison(); $ctrlLivraison->do_livraison();
+}
+else {
+    header('Location: index.php?route=connexion');
+    exit;
+}
 default : $ctrlHome = new ControleurHome();$ctrlHome->read();
 }
 }

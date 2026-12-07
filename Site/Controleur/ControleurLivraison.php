@@ -15,12 +15,107 @@ class ControleurLivraison {
         $ville = $_SESSION['adresse']->getVille() ?? '';
         $codePostal = $_SESSION['adresse']->getCodePostal() ?? '';
         $pays = $_SESSION['adresse']->getPays() ?? '';
-        
 
         include __DIR__ . '/../include/head.php';
         include __DIR__ . '/../include/header.php';
         include __DIR__ . '/../Vue/VueLivraison.php';
         include __DIR__ . '/../include/footer.php';
+    }
+
+    public function do_livraison(){
+        if ($_SERVER['REQUEST_METHOD'] === 'POST'){
+            $adresseLivraison = "";
+            $adresseFacturation = "";
+
+            
+            if(isset($_POST['livraison_nom']) 
+            && isset($_POST['livraison_adresse'])
+            && isset($_POST['livraison_code_postal']) 
+            && isset($_POST['livraison_pays'])
+            && isset($_POST['livraison_ville'])
+            && $_POST['livraison_nom'] != ""
+            && $_POST['livraison_adresse'] != ""
+            && $_POST['livraison_code_postal'] != ""
+            && $_POST['livraison_pays'] != ""
+            && $_POST['livraison_ville'] != ""){
+                $codePostal = $_POST['livraison_code_postal'];
+                $ville = $_POST['livraison_ville'];
+                $pays = $_POST['livraison_pays'];
+                $adresse = $_POST['livraison_adresse'];
+
+                if (!preg_match('/^\d{5}$/', $codePostal)) {
+            $_SESSION['changes_error'] = 'Le code postal de livraison doit contenir exactement 5 chiffres.';
+            header('Location: index.php?route=confirmation-commande');
+            exit;
+        }
+        
+        if (!preg_match('/^[a-zA-Z\s\-]+$/', $ville)) {
+            $_SESSION['changes_error'] = 'Le nom de la ville de livraison ne doit contenir que des lettres, des espaces et des tirets.';
+            header('Location: index.php?route=confirmation-commande');
+            exit;
+        }
+
+        if (!preg_match('/^[a-zA-Z\s\-]+$/', $pays)) {
+            $_SESSION['changes_error'] = 'Le nom du pays de livraison ne doit contenir que des lettres, des espaces et des tirets.';
+            header('Location: index.php?route=confirmation-commande');
+            exit;
+        }
+
+        $adresseLivraison = $_POST['livraison_nom']." ".$adresse." ".$codePostal." ".$ville." ".$pays;
+
+
+            if($_POST['facturation_differente'] == 1){
+                if(isset($_POST['facturation_nom']) 
+            && isset($_POST['facturation_adresse'])
+            && isset($_POST['facturation_code_postal']) 
+            && isset($_POST['facturation_pays'])
+            && isset($_POST['facturation_ville'])
+            && $_POST['facturation_nom'] != ""
+            && $_POST['facturation_adresse'] != ""
+            && $_POST['facturation_code_postal'] != ""
+            && $_POST['facturation_pays'] != ""
+            && $_POST['facturation_ville'] != ""){
+                $codePostal = $_POST['facturation_code_postal'];
+                $ville = $_POST['facturation_ville'];
+                $pays = $_POST['facturation_pays'];
+                $adresse = $_POST['facturation_adresse'];
+
+                if (!preg_match('/^\d{5}$/', $codePostal)) {
+            $_SESSION['changes_error'] = 'Le code postal de facturation doit contenir exactement 5 chiffres.';
+            header('Location: index.php?route=confirmation-commande');
+            exit;
+        }
+        
+        if (!preg_match('/^[a-zA-Z\s\-]+$/', $ville)) {
+            $_SESSION['changes_error'] = 'Le nom de la ville de facturation ne doit contenir que des lettres, des espaces et des tirets.';
+            header('Location: index.php?route=confirmation-commande');
+            exit;
+        }
+
+        if (!preg_match('/^[a-zA-Z\s\-]+$/', $pays)) {
+            $_SESSION['changes_error'] = 'Le nom du pays de facturation ne doit contenir que des lettres, des espaces et des tirets.';
+            header('Location: index.php?route=confirmation-commande');
+            exit;
+        }
+
+
+                $adresseFacturation = $_POST['facturation_nom']." ".$adresse." ".$codePostal." ".$ville." ".$pays;
+            }
+                else{
+                    $_SESSION['changes_error'] = 'Adresse de facturation non valide';
+                    header('Location: index.php?route=confirmation-commande');
+                    exit;
+                }
+            }
+            else {
+                $adresseFacturation = $adresseLivraison;
+            }
+                $_SESSION['adresseLivraison'] = $adresseLivraison;
+                $_SESSION['adresseFacturation'] = $adresseFacturation;
+                header('Location: index.php?route=paiment');
+                exit;
+            }
+        }
     }
 }
 ?>

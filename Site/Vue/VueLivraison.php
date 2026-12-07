@@ -53,6 +53,17 @@
                     </div>
 
                     <div>
+                        <label for="livraison_ville">Ville *</label>
+                        <input
+                            type="text"
+                            id="livraison_ville"
+                            name="livraison_ville"
+                            value="<?= htmlspecialchars((string) ($ville ?? ''), ENT_QUOTES, 'UTF-8') ?>"
+                            required
+                        >
+                    </div>
+
+                    <div>
                         <label for="livraison_pays">Pays *</label>
                         <input
                             type="text"
@@ -111,6 +122,16 @@
                             type="text"
                             id="facturation_code_postal"
                             name="facturation_code_postal"
+                            <?= $facturationDifferente ? 'required' : '' ?>
+                        >
+                    </div>
+
+                    <div>
+                        <label for="facturation_ville">Ville *</label>
+                        <input
+                            type="text"
+                            id="facturation_ville"
+                            name="facturation_ville"
                             <?= $facturationDifferente ? 'required' : '' ?>
                         >
                     </div>
