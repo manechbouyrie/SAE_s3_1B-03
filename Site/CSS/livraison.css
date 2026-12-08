@@ -1,0 +1,240 @@
+/* ==========================================================================
+   Charte graphique Spinova — Page Livraison (VueLivraison.php)
+   Variables (couleurs, rayons, polices) définies dans header.css
+   ========================================================================== */
+
+/* Conteneur principal : colonne centrée */
+#livraison {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+  box-sizing: border-box;
+}
+
+#livraison > * {
+  width: min(100%, 40rem);
+  box-sizing: border-box;
+}
+
+#livraison h1 {
+  margin: 0;
+  font-family: var(--spinova-font-display);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.01em;
+  color: var(--spinova-blanc);
+}
+
+/* Messages */
+.changes-ok,
+.changes-error {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: var(--spinova-radius-sm);
+}
+
+.changes-ok {
+  border: 1px solid rgba(36, 244, 81, 0.55);
+  background-color: rgba(42, 86, 16, 0.12);
+}
+
+.changes-error {
+  border: 1px solid rgba(244, 100, 36, 0.55);
+  background-color: rgba(244, 100, 36, 0.12);
+}
+
+/* Formulaire */
+.livraison-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.livraison-note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--spinova-gris-bleu);
+}
+
+/* Blocs d'adresse (livraison et facturation) */
+.livraison-fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  background-color: var(--spinova-nuit-elevated);
+  border: 1px solid var(--spinova-border);
+  border-radius: var(--spinova-radius-md);
+}
+
+.livraison-fieldset[hidden] {
+  display: none;
+}
+
+.livraison-fieldset legend {
+  padding: 0 0.5rem;
+  font-family: var(--spinova-font-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  font-style: italic;
+  color: var(--spinova-blanc);
+}
+
+.livraison-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.livraison-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.livraison-field--wide {
+  grid-column: 1 / -1;
+}
+
+.livraison-field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.livraison-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid var(--spinova-border);
+  border-radius: var(--spinova-radius-sm);
+  background-color: var(--spinova-nuit);
+  color: var(--spinova-blanc);
+  font: inherit;
+  transition: border-color 0.15s ease;
+}
+
+.livraison-input:hover {
+  border-color: var(--spinova-cyan);
+}
+
+.livraison-input:focus-visible {
+  border-color: var(--spinova-focus);
+  outline: 2px solid var(--spinova-focus);
+  outline-offset: 2px;
+}
+
+.livraison-input:user-invalid {
+  border-color: var(--spinova-orange);
+}
+
+/* Bouton d'affichage de l'adresse de facturation */
+.livraison-toggle {
+  display: flex;
+}
+
+#toggle-facturation::before {
+  content: "+";
+  margin-right: 0.5rem;
+  font-weight: 800;
+}
+
+#toggle-facturation[aria-expanded="true"]::before {
+  content: "−";
+}
+
+/* Boutons (liens et boutons) */
+.livraison-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 0.7rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--spinova-radius-pill);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.livraison-btn:focus-visible {
+  outline: 2px solid var(--spinova-focus);
+  outline-offset: 3px;
+}
+
+/* Action principale : orange (comme « Ajouter au panier ») */
+.livraison-btn--primary {
+  background-color: var(--spinova-orange);
+  color: var(--spinova-blanc);
+  font-family: var(--spinova-font-display);
+  font-style: italic;
+}
+
+.livraison-btn--primary:hover {
+  background-color: var(--spinova-orange-hover);
+}
+
+/* Action secondaire : contour */
+.livraison-btn--secondary {
+  background-color: transparent;
+  color: var(--spinova-blanc);
+  border-color: var(--spinova-border);
+}
+
+.livraison-btn--secondary:hover {
+  border-color: var(--spinova-cyan);
+  color: var(--spinova-cyan);
+}
+
+/* Retour à gauche, validation à droite */
+.livraison-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* Mobile */
+@media (max-width: 520px) {
+  .livraison-fieldset {
+    padding: 1.25rem;
+  }
+
+  .livraison-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .livraison-field--wide {
+    grid-column: auto;
+  }
+
+  .livraison-toggle .livraison-btn,
+  .livraison-actions .livraison-btn {
+    width: 100%;
+  }
+
+  /* « Valider les adresses » apparaît en premier */
+  .livraison-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .livraison-btn,
+  .livraison-input {
+    transition: none;
+  }
+}

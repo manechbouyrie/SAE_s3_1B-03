@@ -60,9 +60,9 @@ class ControleurLivraison {
             header('Location: index.php?route=confirmation-commande');
             exit;
         }
-
-        $adresseLivraison = $_POST['livraison_nom']." ".$adresse." ".$codePostal." ".$ville." ".$pays;
-
+            $nom = $_POST['livraison_nom'];
+            $_SESSION['adresseLivraison'] = new Adresse(1, $adresse, $codePostal, $ville, $pays);
+            $_SESSION['adresseLivraisonNom'] = $nom;
 
             if($_POST['facturation_differente'] == 1){
                 if(isset($_POST['facturation_nom']) 
@@ -98,8 +98,9 @@ class ControleurLivraison {
             exit;
         }
 
-
-                $adresseFacturation = $_POST['facturation_nom']." ".$adresse." ".$codePostal." ".$ville." ".$pays;
+                $_SESSION['adresseFacturation'] = new Adresse(1, $adresse, $codePostal, $ville, $pays);
+                $nom = $_POST['facturation_nom'];
+                $_SESSION['adresseFacturationNom'] = $nom;
             }
                 else{
                     $_SESSION['changes_error'] = 'Adresse de facturation non valide';
@@ -108,11 +109,10 @@ class ControleurLivraison {
                 }
             }
             else {
-                $adresseFacturation = $adresseLivraison;
+                $_SESSION['adresseFacturation'] = $_SESSION['adresseLivraison'];
+                $_SESSION['adresseFacturationNom'] = $nom;
             }
-                $_SESSION['adresseLivraison'] = $adresseLivraison;
-                $_SESSION['adresseFacturation'] = $adresseFacturation;
-                header('Location: index.php?route=paiment');
+                header('Location: index.php?route=modePaiment');
                 exit;
             }
         }

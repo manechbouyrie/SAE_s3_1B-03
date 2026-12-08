@@ -10,6 +10,7 @@ require_once 'Controleur/ControleurCompte.php';
 require_once 'Controleur/ControleurPanier.php';
 require_once 'Controleur/ControleurCommande.php';
 require_once 'Controleur/ControleurLivraison.php';
+require_once 'Controleur/ControleurModePaiment.php';
 Class Routeur {
 public function RouterRequete() {
 if(isset($_SESSION['acces']) && $_SESSION['acces'] == 'yes'){
@@ -146,6 +147,22 @@ else {
 break;
 case 'do-livraison' : if ($session) {
     $ctrlLivraison = new ControleurLivraison(); $ctrlLivraison->do_livraison();
+}
+else {
+    header('Location: index.php?route=connexion');
+    exit;
+}
+break;
+case 'modePaiment' : if ($session) {
+    $ctrlModePaiment = new ControleurModePaiment(); $ctrlModePaiment->read();
+}
+else {
+    header('Location: index.php?route=connexion');
+    exit;
+}
+break;
+case 'do-paiement' : if ($session) {
+    $ctrlModePaiment = new ControleurModePaiment(); $ctrlModePaiment->do_Paiment();
 }
 else {
     header('Location: index.php?route=connexion');
