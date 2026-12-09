@@ -5,7 +5,7 @@ class modeleConnexion {
         global $conn;
         include_once __DIR__ . '/../include/connect.inc.php';
         if (!($conn instanceof PDO)) {
-            return new Compte(0, 'Test', 'test', 'test.test@exemple.com', '0000000000', 0);;
+            return new Compte(0, 'Test', 'test', 'test.test@exemple.com', '0000000000', 0);
         }
         try {
             $res = $conn->prepare('SELECT * FROM Compte WHERE Email = :email;');
