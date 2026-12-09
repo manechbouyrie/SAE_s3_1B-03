@@ -1,0 +1,374 @@
+/* ==========================================================================
+   Charte graphique Spinova — Page Panier (VuePanier.php)
+   Variables (couleurs, rayons, polices) définies dans header.css
+   ========================================================================== */
+
+/* Conteneur principal */
+#panier {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+  box-sizing: border-box;
+}
+
+#panier h1 {
+  margin: 0;
+  font-family: var(--spinova-font-display);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.01em;
+  color: var(--spinova-blanc);
+}
+
+/* Messages */
+.changes-ok,
+.changes-error {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: var(--spinova-radius-sm);
+}
+
+.changes-ok {
+  border: 1px solid rgba(36, 244, 81, 0.55);
+  background-color: rgba(42, 86, 16, 0.12);
+}
+
+.changes-error {
+  border: 1px solid rgba(244, 100, 36, 0.55);
+  background-color: rgba(244, 100, 36, 0.12);
+}
+
+/* Boutons (liens et boutons) */
+.panier-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 0.7rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--spinova-radius-pill);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.panier-btn:focus-visible {
+  outline: 2px solid var(--spinova-focus);
+  outline-offset: 3px;
+}
+
+/* Action principale : orange (comme « Ajouter au panier ») */
+.panier-btn--primary {
+  background-color: var(--spinova-orange);
+  color: var(--spinova-blanc);
+  font-family: var(--spinova-font-display);
+  font-style: italic;
+}
+
+.panier-btn--primary:hover {
+  background-color: var(--spinova-orange-hover);
+}
+
+/* Action secondaire : contour */
+.panier-btn--secondary {
+  background-color: transparent;
+  color: var(--spinova-blanc);
+  border-color: var(--spinova-border);
+}
+
+.panier-btn--secondary:hover {
+  border-color: var(--spinova-cyan);
+  color: var(--spinova-cyan);
+}
+
+/* Action destructive : contour orange */
+.panier-btn--danger {
+  background-color: transparent;
+  color: var(--spinova-orange);
+  border-color: rgba(244, 100, 36, 0.55);
+}
+
+.panier-btn--danger:hover {
+  background-color: var(--spinova-orange);
+  border-color: var(--spinova-orange);
+  color: var(--spinova-blanc);
+}
+
+.panier-btn--small {
+  padding: 0.4rem 0.85rem;
+  font-size: 0.85rem;
+}
+
+/* Panier vide */
+.panier-vide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem;
+  text-align: center;
+  background-color: var(--spinova-nuit-card);
+  border: 1px solid var(--spinova-border);
+  border-radius: var(--spinova-radius-md);
+  color: var(--spinova-gris-bleu);
+}
+
+.panier-vide p {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+/* Tableau des articles */
+.panier-table-wrap {
+  overflow-x: auto;
+  background-color: var(--spinova-nuit-card);
+  border: 1px solid var(--spinova-border);
+  border-radius: var(--spinova-radius-md);
+}
+
+.panier-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.panier-table th {
+  padding: 0.85rem 1rem;
+  background-color: var(--spinova-nuit-elevated);
+  border-bottom: 1px solid var(--spinova-border);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--spinova-gris-bleu);
+}
+
+.panier-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--spinova-border);
+  vertical-align: middle;
+  color: var(--spinova-blanc);
+}
+
+.panier-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.panier-table tbody tr:hover {
+  background-color: var(--spinova-nuit-hover);
+}
+
+.panier-table .cell-produit {
+  font-family: var(--spinova-font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  font-style: italic;
+}
+
+.panier-table .cell-meta {
+  color: var(--spinova-gris-bleu);
+}
+
+.panier-table th.cell-montant,
+.panier-table td.cell-montant {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.panier-table td.cell-montant {
+  font-weight: 700;
+}
+
+/* Formulaires dans le tableau */
+.panier-qte-form,
+.panier-retirer-form {
+  margin: 0;
+}
+
+.panier-qte-form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.panier-qte-input {
+  box-sizing: border-box;
+  width: 4.5rem;
+  padding: 0.45rem 0.5rem;
+  border: 1px solid var(--spinova-border);
+  border-radius: var(--spinova-radius-sm);
+  background-color: var(--spinova-nuit);
+  color: var(--spinova-blanc);
+  font: inherit;
+  text-align: center;
+  transition: border-color 0.15s ease;
+}
+
+.panier-qte-input:hover {
+  border-color: var(--spinova-cyan);
+}
+
+.panier-qte-input:focus-visible {
+  border-color: var(--spinova-focus);
+  outline: 2px solid var(--spinova-focus);
+  outline-offset: 2px;
+}
+
+/* Récapitulatif et actions */
+.panier-recap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding: 1.25rem 1.5rem;
+  background-color: var(--spinova-nuit-elevated);
+  border: 1px solid var(--spinova-border);
+  border-radius: var(--spinova-radius-md);
+}
+
+.panier-total {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.panier-total-label {
+  font-weight: 600;
+  color: var(--spinova-gris-bleu);
+}
+
+.panier-total-montant {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--spinova-blanc);
+}
+
+.panier-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.panier-actions form {
+  margin: 0;
+}
+
+/* Tablette / mobile : chaque ligne devient une carte */
+@media (max-width: 960px) {
+  .panier-table-wrap {
+    overflow: visible;
+    background: none;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .panier-table,
+  .panier-table tbody,
+  .panier-table tr,
+  .panier-table td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* En-têtes masqués visuellement, remplacés par data-label */
+  .panier-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .panier-table tbody tr,
+  .panier-table tbody tr:hover {
+    margin-bottom: 1rem;
+    padding: 0.5rem 0;
+    background-color: var(--spinova-nuit-card);
+    border: 1px solid var(--spinova-border);
+    border-radius: var(--spinova-radius-md);
+  }
+
+  .panier-table td,
+  .panier-table td.cell-montant {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem 1rem;
+    border-bottom: 0;
+    text-align: right;
+  }
+
+  .panier-table td::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: left;
+    color: var(--spinova-gris-bleu);
+  }
+
+  .panier-table .cell-produit {
+    justify-content: flex-start;
+    font-size: 1.1rem;
+    text-align: left;
+  }
+
+  .panier-table .cell-produit::before,
+  .panier-table .cell-actions::before {
+    display: none;
+  }
+
+  .panier-table .cell-actions {
+    justify-content: flex-end;
+  }
+}
+
+/* Mobile */
+@media (max-width: 520px) {
+  .panier-vide {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .panier-recap {
+    padding: 1.25rem;
+  }
+
+  .panier-total {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .panier-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .panier-actions .panier-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panier-btn,
+  .panier-qte-input {
+    transition: none;
+  }
+}

@@ -18,6 +18,10 @@ class Panier {
         }
     }
 
+    public function isEmpty(): bool {
+        return empty($this->articles);
+    }
+
     public function getArticles(): array {
         return $this->articles;
     }

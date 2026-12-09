@@ -8,6 +8,9 @@ require_once 'Controleur/ControleurConnexion.php';
 require_once 'Controleur/ControleurPageNavigation.php';
 require_once 'Controleur/ControleurCompte.php';
 require_once 'Controleur/ControleurPanier.php';
+require_once 'Controleur/ControleurCommande.php';
+require_once 'Controleur/ControleurLivraison.php';
+require_once 'Controleur/ControleurModePaiment.php';
 Class Routeur {
 public function RouterRequete() {
 if(isset($_SESSION['acces']) && $_SESSION['acces'] == 'yes'){
@@ -18,6 +21,7 @@ else{
 }
 
 if (!empty($_GET['route'])) {
+
 switch ($_GET['route']) {
 case 'catalogue' : $ctrlCata = new ControleurCatalogue();$ctrlCata->read();
 break;
@@ -111,6 +115,54 @@ else {
 break;
 case 'do-vider-panier' : if ($session) {
     $ctrlPanier = new ControleurPanier(); $ctrlPanier->do_ViderPanier();
+}
+else {
+    header('Location: index.php?route=connexion');
+    exit;
+}
+break;
+case 'commander' : if ($session) {
+    $ctrlCommande = new ControleurCommande(); $ctrlCommande->read();
+}
+else {
+    header('Location: index.php?route=connexion');
+    exit;
+}
+break;
+case 'do-valider-commande' : if ($session) {
+    $ctrlCommande = new ControleurCommande(); $ctrlCommande->do_ValiderCommande();
+}
+else {
+    header('Location: index.php?route=connexion');
+    exit;
+}
+break;
+case 'confirmation-commande' : if ($session) {
+    $ctrlLivraison = new ControleurLivraison(); $ctrlLivraison->read();
+}
+else {
+    header('Location: index.php?route=connexion');
+    exit;
+}
+break;
+case 'do-livraison' : if ($session) {
+    $ctrlLivraison = new ControleurLivraison(); $ctrlLivraison->do_livraison();
+}
+else {
+    header('Location: index.php?route=connexion');
+    exit;
+}
+break;
+case 'modePaiment' : if ($session) {
+    $ctrlModePaiment = new ControleurModePaiment(); $ctrlModePaiment->read();
+}
+else {
+    header('Location: index.php?route=connexion');
+    exit;
+}
+break;
+case 'do-paiement' : if ($session) {
+    $ctrlModePaiment = new ControleurModePaiment(); $ctrlModePaiment->do_Paiment();
 }
 else {
     header('Location: index.php?route=connexion');

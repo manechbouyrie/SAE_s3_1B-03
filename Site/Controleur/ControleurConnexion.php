@@ -29,9 +29,9 @@ class ControleurConnexion {
             header('Location: index.php?route=home');
             exit;
         }
-        $hash = password_hash($mot_de_passe, PASSWORD_DEFAULT);
+
         $modelConnexion = new modeleConnexion();
-        $compte = $modelConnexion->getCompteByEmail($identifiant, $hash);
+        $compte = $modelConnexion->getCompteByEmail($identifiant, $mot_de_passe);
         
         if ($compte !== null) {
             

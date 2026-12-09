@@ -1,0 +1,333 @@
+/* ==========================================================================
+   Charte graphique Spinova — Page Commande (VueCommande.php)
+   Variables (couleurs, rayons, polices) définies dans header.css
+   ========================================================================== */
+
+/* Conteneur principal */
+#commande {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+  box-sizing: border-box;
+}
+
+#commande h1 {
+  margin: 0;
+  font-family: var(--spinova-font-display);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.01em;
+  color: var(--spinova-blanc);
+}
+
+/* Messages */
+.changes-ok,
+.changes-error {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: var(--spinova-radius-sm);
+}
+
+.changes-ok {
+  border: 1px solid rgba(36, 244, 81, 0.55);
+  background-color: rgba(42, 86, 16, 0.12);
+}
+
+.changes-error {
+  border: 1px solid rgba(244, 100, 36, 0.55);
+  background-color: rgba(244, 100, 36, 0.12);
+}
+
+/* Boutons (liens et boutons) */
+.commande-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 0.7rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--spinova-radius-pill);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.commande-btn:focus-visible {
+  outline: 2px solid var(--spinova-focus);
+  outline-offset: 3px;
+}
+
+/* Action principale : orange (comme « Ajouter au panier ») */
+.commande-btn--primary {
+  background-color: var(--spinova-orange);
+  color: var(--spinova-blanc);
+  font-family: var(--spinova-font-display);
+  font-style: italic;
+}
+
+.commande-btn--primary:hover {
+  background-color: var(--spinova-orange-hover);
+}
+
+/* Navigation : contour */
+.commande-btn--secondary {
+  background-color: transparent;
+  color: var(--spinova-blanc);
+  border-color: var(--spinova-border);
+}
+
+.commande-btn--secondary:hover {
+  border-color: var(--spinova-cyan);
+  color: var(--spinova-cyan);
+}
+
+/* Action destructive : contour orange */
+.commande-btn--danger {
+  background-color: transparent;
+  color: var(--spinova-orange);
+  border-color: rgba(244, 100, 36, 0.55);
+}
+
+.commande-btn--danger:hover {
+  background-color: var(--spinova-orange);
+  border-color: var(--spinova-orange);
+  color: var(--spinova-blanc);
+}
+
+/* Panier vide */
+.commande-vide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem;
+  text-align: center;
+  background-color: var(--spinova-nuit-card);
+  border: 1px solid var(--spinova-border);
+  border-radius: var(--spinova-radius-md);
+  color: var(--spinova-gris-bleu);
+}
+
+.commande-vide p {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+/* Tableau récapitulatif */
+.commande-table-wrap {
+  overflow-x: auto;
+  background-color: var(--spinova-nuit-card);
+  border: 1px solid var(--spinova-border);
+  border-radius: var(--spinova-radius-md);
+}
+
+.commande-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.commande-table th {
+  padding: 0.85rem 1rem;
+  background-color: var(--spinova-nuit-elevated);
+  border-bottom: 1px solid var(--spinova-border);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--spinova-gris-bleu);
+}
+
+.commande-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--spinova-border);
+  vertical-align: middle;
+  color: var(--spinova-blanc);
+}
+
+.commande-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.commande-table tbody tr:hover {
+  background-color: var(--spinova-nuit-hover);
+}
+
+.commande-table .cell-produit {
+  font-family: var(--spinova-font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  font-style: italic;
+}
+
+.commande-table .cell-meta {
+  color: var(--spinova-gris-bleu);
+}
+
+.commande-table th.cell-montant,
+.commande-table td.cell-montant {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.commande-table td.cell-total {
+  font-weight: 700;
+}
+
+/* Récapitulatif et actions */
+.commande-recap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  background-color: var(--spinova-nuit-elevated);
+  border: 1px solid var(--spinova-border);
+  border-radius: var(--spinova-radius-md);
+}
+
+.commande-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--spinova-border);
+}
+
+.commande-total-label {
+  font-weight: 600;
+  color: var(--spinova-gris-bleu);
+}
+
+.commande-total-montant {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--spinova-blanc);
+}
+
+.commande-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.commande-actions form {
+  margin: 0;
+}
+
+/* Les actions de décision (abandonner, valider) passent à droite */
+.commande-actions .commande-form-abandon {
+  margin-left: auto;
+}
+
+/* Tablette / mobile : chaque ligne devient une carte */
+@media (max-width: 860px) {
+  .commande-table-wrap {
+    overflow: visible;
+    background: none;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .commande-table,
+  .commande-table tbody,
+  .commande-table tr,
+  .commande-table td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* En-têtes masqués visuellement, remplacés par data-label */
+  .commande-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .commande-table tbody tr,
+  .commande-table tbody tr:hover {
+    margin-bottom: 1rem;
+    padding: 0.5rem 0;
+    background-color: var(--spinova-nuit-card);
+    border: 1px solid var(--spinova-border);
+    border-radius: var(--spinova-radius-md);
+  }
+
+  .commande-table td,
+  .commande-table td.cell-montant {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem 1rem;
+    border-bottom: 0;
+    text-align: right;
+  }
+
+  .commande-table td::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: left;
+    color: var(--spinova-gris-bleu);
+  }
+
+  .commande-table .cell-produit {
+    justify-content: flex-start;
+    font-size: 1.1rem;
+    text-align: left;
+  }
+
+  .commande-table .cell-produit::before {
+    display: none;
+  }
+}
+
+/* Mobile */
+@media (max-width: 520px) {
+  .commande-vide {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .commande-recap {
+    padding: 1.25rem;
+  }
+
+  /* Ordre inversé : « Valider la commande » apparaît en premier */
+  .commande-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .commande-actions .commande-form-abandon {
+    margin-left: 0;
+  }
+
+  .commande-actions .commande-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .commande-btn {
+    transition: none;
+  }
+}

@@ -39,7 +39,7 @@ class ControleurPanier {
                     if ($ok) {
                         $_SESSION['changes_ok'] = 'Quantité mise à jour avec succès.';
                     } else {
-                        $_SESSION['changes_nok'] = 'Erreur lors de la mise à jour de la quantité.';
+                        $_SESSION['changes_error'] = 'Erreur lors de la mise à jour de la quantité.';
                     }
                 }
             }
@@ -73,7 +73,7 @@ class ControleurPanier {
                 $_SESSION['changes_error'] = 'Erreur lors de la suppression des articles du panier.';
             }
         }
-        header('Location: index.php?route=panier');
+        header('Location: index.php?route=home');
         exit;
     }
 }
