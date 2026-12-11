@@ -1,9 +1,5 @@
 <link rel="stylesheet" href="/CSS/compte.css">
 <main id="compte" aria-labelledby="compte-title">
-  <?php if (!empty($_SESSION['changes_error'])): ?>
-    <p class="changes-error" role="alert"><?= htmlspecialchars($_SESSION['changes_error'], ENT_QUOTES, 'UTF-8') ?></p>
-    <?php $_SESSION['changes_error'] = null; ?>
-  <?php endif; ?>
 
   <h1 id="compte-title">Mon compte</h1>
 

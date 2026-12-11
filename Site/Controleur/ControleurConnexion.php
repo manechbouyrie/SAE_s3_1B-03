@@ -2,8 +2,8 @@
 class ControleurConnexion {
     public function read(): void
     {
-        $error = $_SESSION['login_error'] ?? null;
-        unset($_SESSION['login_error']);
+        $error = $_SESSION['changes_error'] ?? null;
+        unset($_SESSION['changes_error']);
 
         $rememberedUser = $_COOKIE['identifiant_souvenu'] ?? '';
 
@@ -25,7 +25,7 @@ class ControleurConnexion {
         $souvenir = isset($_POST['souvenir']);
 
         if ($identifiant === '' || $mot_de_passe === '') {
-            $_SESSION['login_error'] = 'Veuillez remplir tous les champs.';
+            $_SESSION['changes_error'] = 'Veuillez remplir tous les champs.';
             header('Location: index.php?route=home');
             exit;
         }
@@ -38,7 +38,6 @@ class ControleurConnexion {
             $adresse = $modelConnexion->getAdresseByCompteId($compte->getId());
             session_regenerate_id(true);
             $_SESSION['user'] = $compte;
-            $_SESSION['adresse'] = $adresse;
             $_SESSION['acces'] = 'yes';
 
             if ($souvenir) {
@@ -55,7 +54,7 @@ class ControleurConnexion {
             
         }
 
-        $_SESSION['login_error'] = 'Identifiant ou mot de passe incorrect.';
+        $_SESSION['changes_error'] = 'Identifiant ou mot de passe incorrect.';
         header('Location: index.php?route=connexion');
         exit;
     }
@@ -83,8 +82,8 @@ class ControleurConnexion {
 
     public function inscription(): void
     {
-        $error = $_SESSION['login_error'] ?? null;
-        unset($_SESSION['login_error']);
+        $error = $_SESSION['changes_error'] ?? null;
+        unset($_SESSION['changes_error']);
 
         include 'include/head.php';
         include 'include/header.php';
@@ -107,25 +106,25 @@ class ControleurConnexion {
         $confirmation_mot_de_passe = $_POST['confirmation_mot_de_passe'] ?? '';
 
         if ($nom === '' || $prenom === '' || $email === '' || $mot_de_passe === '' || $confirmation_mot_de_passe === '') {
-            $_SESSION['login_error'] = 'Veuillez remplir tous les champs obligatoires.';
+            $_SESSION['changes_error'] = 'Veuillez remplir tous les champs obligatoires.';
             header('Location: index.php?route=inscription');
             exit;
         }
 
         if ($mot_de_passe !== $confirmation_mot_de_passe) {
-            $_SESSION['login_error'] = 'Les mots de passe ne correspondent pas.';
+            $_SESSION['changes_error'] = 'Les mots de passe ne correspondent pas.';
             header('Location: index.php?route=inscription');
             exit;
         }
 
         if (isset($_POST['numTelephone']) && !preg_match('/^\d{10}$/', $numTelephone)) {
-            $_SESSION['login_error'] = 'Le numéro de téléphone doit contenir exactement 10 chiffres.';
+            $_SESSION['changes_error'] = 'Le numéro de téléphone doit contenir exactement 10 chiffres.';
             header('Location: index.php?route=inscription');
             exit;
         }
 
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            $_SESSION['login_error'] = 'Adresse e-mail invalide.';
+            $_SESSION['changes_error'] = 'Adresse e-mail invalide.';
             header('Location: index.php?route=inscription');
             exit;
         }
@@ -158,7 +157,7 @@ class ControleurConnexion {
             $_SESSION['changes_ok'] = 'Inscription réussie. Vous pouvez maintenant vous connecter.';
             header('Location: index.php?route=connexion');
         } else {
-            $_SESSION['login_error'] = 'Une erreur est survenue lors de l\'inscription.';
+            $_SESSION['changes_error'] = 'Une erreur est survenue lors de l\'inscription.';
             header('Location: index.php?route=inscription');
         }
         exit;

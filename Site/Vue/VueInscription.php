@@ -1,8 +1,5 @@
 <link rel="stylesheet" href="CSS/inscription.css">
 <main id="inscription" aria-labelledby="inscription-title">
-    <?php if (!empty($error)): ?>
-        <p class="registration-error" role="alert"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p>
-    <?php endif; ?>
     <form action="index.php?route=do-inscription" method="post">
         <fieldset class="registration-card">
             <legend class="registration-title" id="inscription-title">Inscription</legend>
