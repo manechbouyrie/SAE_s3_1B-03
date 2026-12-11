@@ -1,4 +1,4 @@
-<?
+<?php
 
 class Panier {
     private array $articles, $quantites;
