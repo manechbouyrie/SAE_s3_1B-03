@@ -7,7 +7,7 @@
 <main id="paiement">
     <h1>Paiement</h1>
 
-    <form class="paiement-form" action="index.php?route=do-paiement" method="POST">
+    <form class="paiement-form" action="index.php?route=paiement" method="POST">
         <input type="hidden" name="mode_paiement" value="<?= htmlspecialchars((string) $modePaiement, ENT_QUOTES, 'UTF-8') ?>">
         <?php if ($montantTotal !== null): ?>
             <p class="paiement-montant">

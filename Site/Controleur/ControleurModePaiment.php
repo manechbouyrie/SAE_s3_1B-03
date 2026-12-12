@@ -58,31 +58,31 @@ class ControleurModePaiment {
     }
     
     function traiterPaiement() {
-    $modePaiement = $post['modePaiement'];
+    $modePaiement = $_POST['mode_paiement'];
 
     switch ($modePaiement) {
         case 'carte_bancaire':
-            $titulaire  = trim((string) ($post['carte_titulaire'] ?? ''));
-            $numeroRaw  = trim((string) ($post['carte_numero'] ?? ''));
+            $titulaire  = trim((string) ( $_POST['carte_titulaire'] ?? ''));
+            $numeroRaw  = trim((string) ( $_POST['carte_numero'] ?? ''));
             $numero     = preg_replace('/\s+/', '', $numeroRaw) ?? '';
-            $expiration = trim((string) ($post['carte_expiration'] ?? ''));
-            $cvv        = trim((string) ($post['carte_cvv'] ?? ''));
+            $expiration = trim((string) ( $_POST['carte_expiration'] ?? ''));
+            $cvv        = trim((string) ( $_POST['carte_cvv'] ?? ''));
 
             if ($titulaire === '') {
                 $_SESSION['changes_error'] = "Le titulaire de la carte est obligatoire.";
-                header('Location: index.php?route=confirmation-commande');
+                header('Location: index.php?route=do-paiement');
                     exit;
             }
 
             if (!preg_match('/^\d{13,19}$/', $numero)) {
                 $_SESSION['changes_error'] = "Le numéro de carte doit contenir entre 13 et 19 chiffres.";
-                header('Location: index.php?route=confirmation-commande');
+                header('Location: index.php?route=do-paiement');
                     exit;
             }
 
             if (!preg_match('/^(0[1-9]|1[0-2])\/\d{2}$/', $expiration, $matches)) {
                 $_SESSION['changes_error'] = "La date d'expiration doit être au format MM/AA.";
-                header('Location: index.php?route=confirmation-commande');
+                header('Location: index.php?route=do-paiement');
                     exit;
             } else {
                 $mois  = (int) $matches[1];
@@ -98,30 +98,30 @@ class ControleurModePaiment {
 
                 if (!$dateExpiration || $dateExpiration < $aujourdHui) {
                     $_SESSION['changes_error'] = "La carte bancaire est expirée.";
-                    header('Location: index.php?route=confirmation-commande');
+                    header('Location: index.php?route=do-paiement');
                     exit;
                 }
             }
 
             if (!preg_match('/^\d{3,4}$/', $cvv)) {
                 $_SESSION['changes_error'] = "Le cryptogramme (CVV) doit contenir 3 ou 4 chiffres.";
-                header('Location: index.php?route=confirmation-commande');
+                header('Location: index.php?route=do-paiement');
                     exit;
             }
 
             break;
 
         case 'paypal':
-            $email = trim((string) ($post['paypal_email'] ?? ''));
+            $email = $_POST['paypal_email'] ?? '';
 
             if ($email === '') {
                 $_SESSION['changes_error'] = "L'adresse e-mail PayPal est obligatoire.";
-                header('Location: index.php?route=confirmation-commande');
-                    exit;
+                header('Location: index.php?route=home');
+                exit;
             } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
                 $_SESSION['changes_error'] = "L'adresse e-mail PayPal n'est pas valide.";
-                header('Location: index.php?route=confirmation-commande');
-                    exit;
+                header('Location: index.php?route=do-paiement');
+                exit;
             }
 
             break;
@@ -136,13 +136,13 @@ class ControleurModePaiment {
             // Validation souple de format IBAN / BIC (à adapter si certains champs sont optionnels)
             if ($iban !== '' && !preg_match('/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/', $iban)) {
                 $_SESSION['changes_error'] = "Le format de l'IBAN semble invalide.";
-                header('Location: index.php?route=confirmation-commande');
+                header('Location: index.php?route=do-paiement');
                     exit;
             }
 
             if ($bic !== '' && !preg_match('/^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$/', $bic)) {
                 $_SESSION['changes_error'] = "Le format du BIC est invalide.";
-                header('Location: index.php?route=confirmation-commande');
+                header('Location: index.php?route=do-paiement');
                 exit;
             }
 
@@ -150,13 +150,32 @@ class ControleurModePaiment {
 
         default:
             $_SESSION['changes_error'] = "Mode de paiement non reconnu.";
+            header('Location: index.php?route=do-paiement');
+            exit;
             break;
     }
     $adresseLivraison = $_SESSION['adresseLivraison']->getAdresse()." ".$_SESSION['adresseLivraison']->getCodePostal()." ".$_SESSION['adresseLivraison']->getVille()." ".$_SESSION['adresseLivraison']->getPays()." ".$_SESSION['adresseLivraisonNom'];
     $adresseFacturation = $_SESSION['adresseFacturation']->getAdresse()." ".$_SESSION['adresseFacturation']->getCodePostal()." ".$_SESSION['adresseFacturation']->getVille()." ".$_SESSION['adresseFacturation']->getPays()." ".$_SESSION['adresseFacturationNom'];
 
     $commande = $this->modeleModePaiement->creerCommande($_SESSION['user']->getId(), $adresseLivraison, $adresseFacturation, $_SESSION['user']->getNumeroTelephone(), $_SESSION['commande']);
-}
+    if ($commande != null){
+        unset($_SESSION['adresseLivraison']);
+        unset($_SESSION['adresseLivraisonNom']);
+        unset($_SESSION['adresseFacturation']);
+        unset($_SESSION['adresseFacturationNom']);
+        unset($_SESSION['total_commande']);
+        unset($_SESSION['commande']);
+        unset($_SESSION['commande_validee']);
+        $_SESSION['changes_ok'] = "Commande validé, numéro de commande : ".$commande;
+        header('Location: index.php?route=home');
+        exit;
+    }
+    else {
+        $_SESSION['changes_error'] = "Problème dans la commande (commande annulé).";
+        header('Location: index.php?route=modePaiment');
+        exit;
+    }
+    }
     
 }
 ?>

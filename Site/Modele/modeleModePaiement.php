@@ -56,18 +56,29 @@ class modeleModePaiement {
             $numeroCommande = $conn>lastInsertId();
 
             // 2. Insertion de chaque produit dans LigneCommande
-            $sqlLigne = "INSERT INTO LigneCommande (numeroCommande, IdProduit, qte, prixUnitaire)
+            $req = "INSERT INTO LigneCommande (numeroCommande, IdProduit, qte, prixUnitaire)
                          VALUES (:numeroCommande, :idProduit, :qte, :prixUnitaire)";
-            $stmtLigne = $this->bdd->prepare($sqlLigne);
+            $res = $conn->prepare($sqlLigne);
 
-            foreach ($lignes as $ligne) {
-                $stmtLigne->execute([
-                    ':numeroCommande' => $numeroCommande,
-                    ':idProduit'      => (int) $ligne['idProduit'],
-                    ':qte'            => (int) $ligne['qte'],
-                    ':prixUnitaire'   => (float) $ligne['prixUnitaire'],
-                ]);
-            }
+            $articles  = $panier->getArticles();   // [idProduit => Produit]
+$quantites = $panier->getQuantites();  // [idProduit => int]
+
+foreach ($articles as $idProduit => $produit) {
+    $qte = (int) ($quantites[$idProduit] ?? 0);
+    if ($qte <= 0) {
+        continue;
+    }
+
+    // Adaptez getPrix() / getPrixUnitaire() selon le nom exact du getter dans votre classe Produit
+    $prixUnitaire = (float) $produit->getPrix();
+
+    $res>execute([
+        ':numeroCommande' => $numeroCommande,
+        ':idProduit'      => (int) $idProduit, // ou (int) $produit->getId()
+        ':qte'            => $qte,
+        ':prixUnitaire'   => $prixUnitaire,
+    ]);
+}
 
             $conn->commit();
             return $numeroCommande;
@@ -75,7 +86,7 @@ class modeleModePaiement {
             if ($conn->inTransaction()) {
                 $conn->rollBack();
             }
-            return null;
+            return 0;
         }
     }
 }
