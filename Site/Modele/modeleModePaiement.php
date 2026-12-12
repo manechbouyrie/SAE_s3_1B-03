@@ -34,7 +34,7 @@ class modeleModePaiement {
             return null;
         }
         if (!($conn instanceof PDO)) {
-            return null;
+            return "0";
         }
 
         try {
@@ -86,7 +86,7 @@ foreach ($articles as $idProduit => $produit) {
             if ($conn->inTransaction()) {
                 $conn->rollBack();
             }
-            return 0;
+            return null;
         }
     }
 }
