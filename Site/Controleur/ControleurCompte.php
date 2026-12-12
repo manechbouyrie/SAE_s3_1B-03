@@ -10,16 +10,19 @@ class ControleurCompte {
 
     public function read(): void {
         $user = ($_SESSION['user'] instanceof Compte) ? $_SESSION['user'] : null;
+        $adresse = ($user instanceof Compte)
+        ? $this->modeleCompte->getAdresseByCompteId($user->getId())
+        : null;
 
         $prenom = ($user instanceof Compte) ? $user->getPrenom() : 'N';
         $nom = ($user instanceof Compte) ? $user->getNom() : '';
         $email = ($user instanceof Compte) ? $user->getEmail() : '';
         $telephone = ($user instanceof Compte) ? $user->getNumeroTelephone() : '';
         $ptsFidelite = ($user instanceof Compte) ? $user->getPtsFidelite() : 0;
-        $adresse = ($_SESSION['adresse'] instanceof Adresse) ? $_SESSION['adresse']->getAdresse() : '';
-        $codePostal = ($_SESSION['adresse'] instanceof Adresse) ? $_SESSION['adresse']->getCodePostal() : '';
-        $ville = ($_SESSION['adresse'] instanceof Adresse) ? $_SESSION['adresse']->getVille() : '';
-        $pays = ($_SESSION['adresse'] instanceof Adresse) ? $_SESSION['adresse']->getPays() : '';
+        $adresse = ($adresse instanceof Adresse) ? $adresse->getAdresse() : '';
+        $codePostal = ($adresse instanceof Adresse) ? $adresse->getCodePostal() : '';
+        $ville = ($adresse instanceof Adresse) ? $adresse->getVille() : '';
+        $pays = ($adresse instanceof Adresse) ? $adresse->getPays() : '';
 
 
         include __DIR__ . '/../include/head.php';
@@ -156,7 +159,6 @@ class ControleurCompte {
         $modelConnexion = new modeleConnexion();
         $adresseModifiee = $this->modeleCompte->modifAdresse($_SESSION['user']->getId(), $adresse, $codePostal, $ville, $pays);
         if ($adresseModifiee) {
-            $_SESSION['adresse'] = $adresseModifiee;
             $_SESSION['changes_ok'] = 'L\'adresse a été modifiée avec succès.';
             header('Location: index.php?route=home');
             exit;

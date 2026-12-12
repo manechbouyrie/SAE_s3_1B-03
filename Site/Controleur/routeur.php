@@ -169,6 +169,14 @@ else {
     exit;
 }
 break;
+case 'paiement' : if ($session) {
+    $ctrlModePaiment = new ControleurModePaiment(); $ctrlModePaiment->traiterPaiement();
+}
+else {
+    header('Location: index.php?route=connexion');
+    exit;
+}
+break;
 default : $ctrlHome = new ControleurHome();$ctrlHome->read();
 }
 }

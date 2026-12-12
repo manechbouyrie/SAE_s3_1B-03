@@ -1,14 +1,6 @@
 <link rel="stylesheet" href="/CSS/commande.css">
 <main id="commande" aria-labelledby="commande-title">
     <h1 id="commande-title">Récapitulatif de ma commande</h1>
-    <?php if (!empty($_SESSION['changes_ok'])): ?>
-        <p class="changes-ok" role="alert"><?= htmlspecialchars($_SESSION['changes_ok'], ENT_QUOTES, 'UTF-8') ?></p>
-        <?php $_SESSION['changes_ok'] = null; ?>
-    <?php endif; ?>
-    <?php if (!empty($_SESSION['changes_error'])): ?>
-        <p class="changes-error" role="alert"><?= htmlspecialchars($_SESSION['changes_error'], ENT_QUOTES, 'UTF-8') ?></p>
-        <?php $_SESSION['changes_error'] = null; ?>
-    <?php endif; ?>
 
     <?php if (empty($articles)): ?>
         <div class="commande-vide">

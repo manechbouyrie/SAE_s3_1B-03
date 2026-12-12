@@ -10,11 +10,14 @@ class ControleurLivraison {
 
     public function read(): void {
 
+        $adresseModel = ($_SESSION['user'] instanceof Compte)
+        ? $this->modeleLivraison->getAdresseByCompteId($_SESSION['user']->getId())
+        : null;
         $nomComplet = $_SESSION['user']->getNom() . ' ' . $_SESSION['user']->getPrenom() ?? '';
-        $adresse = $_SESSION['adresse']->getAdresse() ?? '';
-        $ville = $_SESSION['adresse']->getVille() ?? '';
-        $codePostal = $_SESSION['adresse']->getCodePostal() ?? '';
-        $pays = $_SESSION['adresse']->getPays() ?? '';
+        $adresse = ($adresseModel instanceof Adresse) ? (string) $adresseModel->getAdresse() : '';
+        $codePostal = ($adresseModel instanceof Adresse) ? (string) $adresseModel->getCodePostal() : '';
+        $ville = ($adresseModel instanceof Adresse) ? (string) $adresseModel->getVille() : '';
+        $pays = ($adresseModel instanceof Adresse) ? (string) $adresseModel->getPays() : ''; 
 
         include __DIR__ . '/../include/head.php';
         include __DIR__ . '/../include/header.php';
