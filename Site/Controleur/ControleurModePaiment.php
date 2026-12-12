@@ -7,6 +7,10 @@ class ControleurModePaiment {
 
     public function __construct() {
         $this->modeleModePaiement = new modeleModePaiement();
+        if (!isset($_SESSION['commande_validee']) || $_SESSION['commande_validee'] != 'true'){
+            header('Location: index.php?route=home');
+            exit;
+        }
     }
 
     public function read(): void {
