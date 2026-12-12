@@ -1,0 +1,413 @@
+/* ==========================================================================
+   Charte graphique Spinova — Page Paiement (VueModePaiment.php)
+   Variables (couleurs, rayons, polices) définies dans header.css
+   ========================================================================== */
+
+/* Conteneur principal */
+#paiement {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+  box-sizing: border-box;
+}
+
+#paiement h1 {
+  margin: 0;
+  font-family: var(--spinova-font-display);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.01em;
+  color: var(--spinova-blanc);
+}
+
+/* Sections */
+.paiement-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.paiement-section-titre {
+  margin: 0;
+  font-family: var(--spinova-font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  font-style: italic;
+  color: var(--spinova-blanc);
+}
+
+/* Boutons (liens et boutons) */
+.paiement-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 0.7rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--spinova-radius-pill);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.paiement-btn:focus-visible {
+  outline: 2px solid var(--spinova-focus);
+  outline-offset: 3px;
+}
+
+/* Action principale : orange (comme « Ajouter au panier ») */
+.paiement-btn--primary {
+  background-color: var(--spinova-orange);
+  color: var(--spinova-blanc);
+  font-family: var(--spinova-font-display);
+  font-style: italic;
+}
+
+.paiement-btn--primary:hover {
+  background-color: var(--spinova-orange-hover);
+}
+
+/* Action secondaire : contour */
+.paiement-btn--secondary {
+  background-color: transparent;
+  color: var(--spinova-blanc);
+  border-color: var(--spinova-border);
+}
+
+.paiement-btn--secondary:hover {
+  border-color: var(--spinova-cyan);
+  color: var(--spinova-cyan);
+}
+
+/* Panier vide */
+.paiement-vide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem;
+  text-align: center;
+  background-color: var(--spinova-nuit-card);
+  border: 1px solid var(--spinova-border);
+  border-radius: var(--spinova-radius-md);
+  color: var(--spinova-gris-bleu);
+}
+
+.paiement-vide p {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+/* Tableau récapitulatif */
+.paiement-table-wrap {
+  overflow-x: auto;
+  background-color: var(--spinova-nuit-card);
+  border: 1px solid var(--spinova-border);
+  border-radius: var(--spinova-radius-md);
+}
+
+.paiement-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.paiement-table th {
+  padding: 0.85rem 1rem;
+  background-color: var(--spinova-nuit-elevated);
+  border-bottom: 1px solid var(--spinova-border);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--spinova-gris-bleu);
+}
+
+.paiement-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--spinova-border);
+  vertical-align: middle;
+  color: var(--spinova-blanc);
+}
+
+.paiement-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.paiement-table tbody tr:hover {
+  background-color: var(--spinova-nuit-hover);
+}
+
+.paiement-table .cell-produit {
+  font-family: var(--spinova-font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  font-style: italic;
+}
+
+.paiement-table .cell-meta {
+  color: var(--spinova-gris-bleu);
+}
+
+.paiement-table th.cell-montant,
+.paiement-table td.cell-montant {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.paiement-table td.cell-total {
+  font-weight: 700;
+}
+
+/* Total à payer */
+.paiement-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  background-color: var(--spinova-nuit-elevated);
+  border: 1px solid var(--spinova-border);
+  border-radius: var(--spinova-radius-md);
+}
+
+.paiement-total-label {
+  font-weight: 600;
+  color: var(--spinova-gris-bleu);
+}
+
+.paiement-total-montant {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--spinova-blanc);
+}
+
+/* Adresses */
+.paiement-adresses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.25rem;
+}
+
+.paiement-adresse {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 1.25rem 1.5rem;
+  background-color: var(--spinova-nuit-elevated);
+  border: 1px solid var(--spinova-border);
+  border-radius: var(--spinova-radius-md);
+}
+
+.paiement-adresse-titre {
+  margin: 0 0 0.75rem;
+  font-family: var(--spinova-font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  font-style: italic;
+  color: var(--spinova-blanc);
+}
+
+.paiement-adresse-note {
+  margin: 0 0 0.5rem;
+  font-size: 0.88rem;
+  color: var(--spinova-gris-bleu);
+}
+
+.paiement-adresse-texte {
+  margin: 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* Choix du mode de paiement */
+.paiement-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: min(100%, 40rem);
+}
+
+.paiement-fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.paiement-fieldset legend {
+  padding: 0;
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--spinova-gris-bleu);
+}
+
+.paiement-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.paiement-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 1rem;
+  background-color: var(--spinova-nuit-card);
+  border: 1px solid var(--spinova-border);
+  border-radius: var(--spinova-radius-md);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.paiement-option:hover {
+  border-color: var(--spinova-cyan);
+}
+
+.paiement-option:has(input:checked) {
+  border-color: var(--spinova-cyan);
+  background-color: var(--spinova-nuit-hover);
+}
+
+.paiement-option:has(input:focus-visible) {
+  outline: 2px solid var(--spinova-focus);
+  outline-offset: 2px;
+}
+
+.paiement-option input[type="radio"] {
+  flex: 0 0 auto;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: var(--spinova-cyan);
+}
+
+.paiement-option label {
+  flex: 1;
+  padding: 1rem 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Toute la carte est cliquable */
+.paiement-option label::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* Retour à gauche, validation à droite */
+.paiement-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* Tablette / mobile : chaque ligne devient une carte */
+@media (max-width: 860px) {
+  .paiement-table-wrap {
+    overflow: visible;
+    background: none;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .paiement-table,
+  .paiement-table tbody,
+  .paiement-table tr,
+  .paiement-table td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* En-têtes masqués visuellement, remplacés par data-label */
+  .paiement-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .paiement-table tbody tr,
+  .paiement-table tbody tr:hover {
+    margin-bottom: 1rem;
+    padding: 0.5rem 0;
+    background-color: var(--spinova-nuit-card);
+    border: 1px solid var(--spinova-border);
+    border-radius: var(--spinova-radius-md);
+  }
+
+  .paiement-table td,
+  .paiement-table td.cell-montant {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem 1rem;
+    border-bottom: 0;
+    text-align: right;
+  }
+
+  .paiement-table td::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: left;
+    color: var(--spinova-gris-bleu);
+  }
+
+  .paiement-table .cell-produit {
+    justify-content: flex-start;
+    font-size: 1.1rem;
+    text-align: left;
+  }
+
+  .paiement-table .cell-produit::before {
+    display: none;
+  }
+}
+
+/* Mobile */
+@media (max-width: 520px) {
+  .paiement-vide {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .paiement-total,
+  .paiement-adresse {
+    padding: 1.25rem;
+  }
+
+  .paiement-actions .paiement-btn {
+    width: 100%;
+  }
+
+  /* « Valider le mode de paiement » apparaît en premier */
+  .paiement-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paiement-btn,
+  .paiement-option {
+    transition: none;
+  }
+}

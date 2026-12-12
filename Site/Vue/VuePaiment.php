@@ -1,18 +1,13 @@
-
-
-<?php
-
-?>
-
-<main id="paiement">
-    <h1>Paiement</h1>
+<link rel="stylesheet" href="/CSS/paiement-details.css">
+<main id="paiement" aria-labelledby="paiement-title">
+    <h1 id="paiement-title">Paiement</h1>
 
     <form class="paiement-form" action="index.php?route=paiement" method="POST">
         <input type="hidden" name="mode_paiement" value="<?= htmlspecialchars((string) $modePaiement, ENT_QUOTES, 'UTF-8') ?>">
         <?php if ($montantTotal !== null): ?>
             <p class="paiement-montant">
-                Montant à régler :
-                <strong><?= htmlspecialchars((string) $montantTotal, ENT_QUOTES, 'UTF-8') ?></strong>
+                <span class="paiement-montant-label">Montant à régler :</span>
+                <strong class="paiement-montant-valeur"><?= htmlspecialchars((string) $montantTotal, ENT_QUOTES, 'UTF-8') ?>€</strong>
             </p>
         <?php endif; ?>
 
@@ -91,8 +86,9 @@
             </div>
         </fieldset>
         <?php endif; ?>
+
         <!-- Bloc 2 : PayPal -->
-         <?php if ($modePaiement == 'paypal'): ?>
+        <?php if ($modePaiement == 'paypal'): ?>
         <fieldset
             class="paiement-fieldset"
             id="bloc-paypal"
@@ -122,68 +118,69 @@
             </div>
         </fieldset>
         <?php endif; ?>
+
         <!-- Bloc 3 : Virement bancaire -->
-         <?php if ($modePaiement == 'virement'): ?>
-        <!-- Bloc 3 : Virement bancaire -->
-<fieldset
-    class="paiement-fieldset"
-    id="bloc-virement"
-    data-payment-panel="virement"
-    <?= $modePaiement === 'virement' ? '' : 'hidden' ?>
->
-    <legend>Paiement par virement bancaire</legend>
+        <?php if ($modePaiement == 'virement'): ?>
+        <fieldset
+            class="paiement-fieldset"
+            id="bloc-virement"
+            data-payment-panel="virement"
+            <?= $modePaiement === 'virement' ? '' : 'hidden' ?>
+        >
+            <legend>Paiement par virement bancaire</legend>
 
-    <div class="paiement-grid">
-        <p class="paiement-info paiement-field--wide">
-            Votre commande sera préparée dès réception du virement sur les coordonnées ci-dessous :
-        </p>
+            <div class="paiement-grid">
+                <p class="paiement-info paiement-field--wide">
+                    Votre commande sera préparée dès réception du virement sur les coordonnées ci-dessous :
+                </p>
 
-        <div class="paiement-field paiement-field--wide">
-            <label for="virement_beneficiaire">Bénéficiaire</label>
-            <input
-                class="paiement-input"
-                type="text"
-                id="virement_beneficiaire"
-                name="virement_beneficiaire"
-            >
-        </div>
+                <div class="paiement-field paiement-field--wide">
+                    <label for="virement_beneficiaire">Bénéficiaire</label>
+                    <input
+                        class="paiement-input"
+                        type="text"
+                        id="virement_beneficiaire"
+                        name="virement_beneficiaire"
+                    >
+                </div>
 
-        <div class="paiement-field paiement-field--wide">
-            <label for="virement_iban">IBAN</label>
-            <input
-                class="paiement-input"
-                type="text"
-                id="virement_iban"
-                name="virement_iban"
-                placeholder="FR76 3000 1007 9412 3456 7890 185"
-            >
-        </div>
+                <div class="paiement-field paiement-field--wide">
+                    <label for="virement_iban">IBAN</label>
+                    <input
+                        class="paiement-input"
+                        type="text"
+                        id="virement_iban"
+                        name="virement_iban"
+                        placeholder="FR76 3000 1007 9412 3456 7890 185"
+                    >
+                </div>
 
-        <div class="paiement-field">
-            <label for="virement_bic">BIC</label>
-            <input
-                class="paiement-input"
-                type="text"
-                id="virement_bic"
-                name="virement_bic"
-                placeholder="BDFEFRPPXXX"
-            >
-        </div>
+                <div class="paiement-field">
+                    <label for="virement_bic">BIC</label>
+                    <input
+                        class="paiement-input"
+                        type="text"
+                        id="virement_bic"
+                        name="virement_bic"
+                        placeholder="BDFEFRPPXXX"
+                    >
+                </div>
 
-        <div class="paiement-field">
-            <label for="virement_reference">Référence à indiquer</label>
-            <input
-                class="paiement-input"
-                type="text"
-                id="virement_reference"
-                name="virement_reference"
-            >
-        </div>
-    </div>
-</fieldset>
-        <?php endif; ?>        
+                <div class="paiement-field">
+                    <label for="virement_reference">Référence à indiquer</label>
+                    <input
+                        class="paiement-input"
+                        type="text"
+                        id="virement_reference"
+                        name="virement_reference"
+                    >
+                </div>
+            </div>
+        </fieldset>
+        <?php endif; ?>
+
         <div class="paiement-actions">
-            <a class="paiement-btn paiement-btn--secondary" href="index.php?route=modePaiment">Retour aux adresses</a>
+            <a class="paiement-btn paiement-btn--secondary" href="index.php?route=modePaiment">Retour au choix du paiement</a>
             <button class="paiement-btn paiement-btn--primary" type="submit">Confirmer le paiement</button>
         </div>
     </form>

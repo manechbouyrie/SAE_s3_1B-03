@@ -1,0 +1,257 @@
+/* ==========================================================================
+   Charte graphique Spinova — Page Paiement : saisie des informations
+   (VuePaiment.php — carte bancaire, PayPal, virement)
+   Variables (couleurs, rayons, polices) définies dans header.css
+   ========================================================================== */
+
+/* Conteneur principal : colonne centrée */
+#paiement {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+  box-sizing: border-box;
+}
+
+#paiement > * {
+  width: min(100%, 40rem);
+  box-sizing: border-box;
+}
+
+#paiement h1 {
+  margin: 0;
+  font-family: var(--spinova-font-display);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.01em;
+  color: var(--spinova-blanc);
+}
+
+/* Formulaire */
+.paiement-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Montant à régler */
+.paiement-montant {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  background-color: var(--spinova-nuit-elevated);
+  border: 1px solid var(--spinova-border);
+  border-radius: var(--spinova-radius-md);
+}
+
+.paiement-montant-label {
+  font-weight: 600;
+  color: var(--spinova-gris-bleu);
+}
+
+.paiement-montant-valeur {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--spinova-blanc);
+}
+
+/* Bloc de saisie (carte, PayPal ou virement) */
+.paiement-fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  background-color: var(--spinova-nuit-elevated);
+  border: 1px solid var(--spinova-border);
+  border-radius: var(--spinova-radius-md);
+}
+
+.paiement-fieldset[hidden] {
+  display: none;
+}
+
+.paiement-fieldset legend {
+  padding: 0 0.5rem;
+  font-family: var(--spinova-font-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  font-style: italic;
+  color: var(--spinova-blanc);
+}
+
+.paiement-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.paiement-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.paiement-field--wide {
+  grid-column: 1 / -1;
+}
+
+.paiement-field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.paiement-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid var(--spinova-border);
+  border-radius: var(--spinova-radius-sm);
+  background-color: var(--spinova-nuit);
+  color: var(--spinova-blanc);
+  font: inherit;
+  transition: border-color 0.15s ease;
+}
+
+.paiement-input::placeholder {
+  color: var(--spinova-gris-bleu);
+  opacity: 0.6;
+}
+
+.paiement-input[inputmode="numeric"] {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+}
+
+.paiement-input:hover {
+  border-color: var(--spinova-cyan);
+}
+
+.paiement-input:focus-visible {
+  border-color: var(--spinova-focus);
+  outline: 2px solid var(--spinova-focus);
+  outline-offset: 2px;
+}
+
+.paiement-input:user-invalid {
+  border-color: var(--spinova-orange);
+}
+
+/* Champ en lecture seule (ex. coordonnées bancaires affichées) */
+.paiement-input[readonly] {
+  background-color: var(--spinova-nuit-card);
+  color: var(--spinova-gris-bleu);
+  cursor: default;
+}
+
+.paiement-input[readonly]:hover {
+  border-color: var(--spinova-border);
+}
+
+/* Message d'information (PayPal, virement) */
+.paiement-info {
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  border-left: 3px solid var(--spinova-cyan);
+  border-radius: 0 var(--spinova-radius-sm) var(--spinova-radius-sm) 0;
+  background-color: var(--spinova-nuit);
+  color: var(--spinova-gris-bleu);
+  line-height: 1.5;
+}
+
+/* Boutons (liens et boutons) */
+.paiement-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 0.7rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--spinova-radius-pill);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.paiement-btn:focus-visible {
+  outline: 2px solid var(--spinova-focus);
+  outline-offset: 3px;
+}
+
+/* Action principale : orange (comme « Ajouter au panier ») */
+.paiement-btn--primary {
+  background-color: var(--spinova-orange);
+  color: var(--spinova-blanc);
+  font-family: var(--spinova-font-display);
+  font-style: italic;
+}
+
+.paiement-btn--primary:hover {
+  background-color: var(--spinova-orange-hover);
+}
+
+/* Action secondaire : contour */
+.paiement-btn--secondary {
+  background-color: transparent;
+  color: var(--spinova-blanc);
+  border-color: var(--spinova-border);
+}
+
+.paiement-btn--secondary:hover {
+  border-color: var(--spinova-cyan);
+  color: var(--spinova-cyan);
+}
+
+/* Retour à gauche, validation à droite */
+.paiement-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* Mobile */
+@media (max-width: 520px) {
+  .paiement-montant,
+  .paiement-fieldset {
+    padding: 1.25rem;
+  }
+
+  .paiement-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .paiement-field--wide {
+    grid-column: auto;
+  }
+
+  .paiement-actions .paiement-btn {
+    width: 100%;
+  }
+
+  /* « Confirmer le paiement » apparaît en premier */
+  .paiement-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paiement-btn,
+  .paiement-input {
+    transition: none;
+  }
+}
