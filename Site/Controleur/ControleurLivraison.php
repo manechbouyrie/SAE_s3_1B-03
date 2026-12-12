@@ -9,6 +9,10 @@ class ControleurLivraison {
     }
 
     public function read(): void {
+        if (!isset($_SESSION['commande_validee']) || $_SESSION['commande_validee'] != 'true'){
+            header('Location: index.php?route=home');
+            exit;
+        }
 
         $adresseModel = ($_SESSION['user'] instanceof Compte)
         ? $this->modeleLivraison->getAdresseByCompteId($_SESSION['user']->getId())
