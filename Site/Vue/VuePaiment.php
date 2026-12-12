@@ -8,6 +8,7 @@
     <h1>Paiement</h1>
 
     <form class="paiement-form" action="index.php?route=do-paiement" method="POST">
+        <input type="hidden" name="mode_paiement" value="<?= htmlspecialchars((string) $modePaiement, ENT_QUOTES, 'UTF-8') ?>">
         <?php if ($montantTotal !== null): ?>
             <p class="paiement-montant">
                 Montant à régler :
@@ -114,7 +115,6 @@
                         name="paypal_email"
                         autocomplete="email"
                         placeholder="nom@exemple.fr"
-                        value="<?= htmlspecialchars((string) $paypalEmail, ENT_QUOTES, 'UTF-8') ?>"
                         data-required-payment="true"
                         <?= $modePaiement === 'paypal' ? 'required' : '' ?>
                     >

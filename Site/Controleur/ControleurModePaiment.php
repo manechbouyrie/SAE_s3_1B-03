@@ -1,6 +1,9 @@
 <?php
+require_once __DIR__ . '/../Modele/modeleModePaiement.php';
 
 class ControleurModePaiment {
+
+    private modeleModePaiement $modeleModePaiement;
 
     public function __construct() {
         $this->modeleModePaiement = new modeleModePaiement();
@@ -46,21 +49,114 @@ class ControleurModePaiment {
         // Données pré-remplissables optionnelles pour la carte bancaire
         $carteTitulaire =$carteTitulaire ?? ($_POST['carte_titulaire'] ?? '');$carteNumero = $carteNumero ?? ($_POST['carte_numero'] ?? '');
         $carteExpiration =$carteExpiration ?? ($_POST['carte_expiration'] ?? '');$carteCvv = $carteCvv ?? ($_POST['carte_cvv'] ?? '');
-
-        // Informations optionnelles pour PayPal / virement
-        $paypalEmail = $paypalEmail ?? ($_POST['paypal_email'] ?? '');
-        $montantTotal =$montantTotal ?? null;
-        $referenceVirement =$referenceVirement ?? null;
-        $ibanVirement =$ibanVirement ?? null;
-        $bicVirement =$bicVirement ?? null;
-        $beneficiaireVirement =$beneficiaireVirement ?? null;
+        $montantTotal = $_SESSION['total_commande'];
 
         include __DIR__ . '/../include/head.php';
         include __DIR__ . '/../include/header.php';
         include __DIR__ . '/../Vue/VuePaiment.php';
         include __DIR__ . '/../include/footer.php';
     }
+    
+    function traiterPaiement() {
+    $modePaiement = $post['modePaiement'];
 
+    switch ($modePaiement) {
+        case 'carte_bancaire':
+            $titulaire  = trim((string) ($post['carte_titulaire'] ?? ''));
+            $numeroRaw  = trim((string) ($post['carte_numero'] ?? ''));
+            $numero     = preg_replace('/\s+/', '', $numeroRaw) ?? '';
+            $expiration = trim((string) ($post['carte_expiration'] ?? ''));
+            $cvv        = trim((string) ($post['carte_cvv'] ?? ''));
+
+            if ($titulaire === '') {
+                $_SESSION['changes_error'] = "Le titulaire de la carte est obligatoire.";
+                header('Location: index.php?route=confirmation-commande');
+                    exit;
+            }
+
+            if (!preg_match('/^\d{13,19}$/', $numero)) {
+                $_SESSION['changes_error'] = "Le numéro de carte doit contenir entre 13 et 19 chiffres.";
+                header('Location: index.php?route=confirmation-commande');
+                    exit;
+            }
+
+            if (!preg_match('/^(0[1-9]|1[0-2])\/\d{2}$/', $expiration, $matches)) {
+                $_SESSION['changes_error'] = "La date d'expiration doit être au format MM/AA.";
+                header('Location: index.php?route=confirmation-commande');
+                    exit;
+            } else {
+                $mois  = (int) $matches[1];
+                $annee = 2000 + (int) substr($expiration, 3, 2);
+
+                // Dernier jour du mois d'expiration
+                $dernierJourMois = (int) date('t', mktime(0, 0, 0, $mois, 1, $annee));
+                $dateExpiration = DateTime::createFromFormat(
+                    'Y-m-d',
+                    sprintf('%04d-%02d-%02d', $annee, $mois, $dernierJourMois)
+                );
+                $aujourdHui = new DateTime('today');
+
+                if (!$dateExpiration || $dateExpiration < $aujourdHui) {
+                    $_SESSION['changes_error'] = "La carte bancaire est expirée.";
+                    header('Location: index.php?route=confirmation-commande');
+                    exit;
+                }
+            }
+
+            if (!preg_match('/^\d{3,4}$/', $cvv)) {
+                $_SESSION['changes_error'] = "Le cryptogramme (CVV) doit contenir 3 ou 4 chiffres.";
+                header('Location: index.php?route=confirmation-commande');
+                    exit;
+            }
+
+            break;
+
+        case 'paypal':
+            $email = trim((string) ($post['paypal_email'] ?? ''));
+
+            if ($email === '') {
+                $_SESSION['changes_error'] = "L'adresse e-mail PayPal est obligatoire.";
+                header('Location: index.php?route=confirmation-commande');
+                    exit;
+            } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                $_SESSION['changes_error'] = "L'adresse e-mail PayPal n'est pas valide.";
+                header('Location: index.php?route=confirmation-commande');
+                    exit;
+            }
+
+            break;
+
+        case 'virement':
+            $beneficiaire = trim((string) ($post['virement_beneficiaire'] ?? ''));
+            $ibanRaw      = strtoupper(trim((string) ($post['virement_iban'] ?? '')));
+            $iban         = preg_replace('/\s+/', '', $ibanRaw) ?? '';
+            $bic          = strtoupper(preg_replace('/\s+/', '', trim((string) ($post['virement_bic'] ?? ''))) ?? '');
+            $reference    = trim((string) ($post['virement_reference'] ?? ''));
+
+            // Validation souple de format IBAN / BIC (à adapter si certains champs sont optionnels)
+            if ($iban !== '' && !preg_match('/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/', $iban)) {
+                $_SESSION['changes_error'] = "Le format de l'IBAN semble invalide.";
+                header('Location: index.php?route=confirmation-commande');
+                    exit;
+            }
+
+            if ($bic !== '' && !preg_match('/^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$/', $bic)) {
+                $_SESSION['changes_error'] = "Le format du BIC est invalide.";
+                header('Location: index.php?route=confirmation-commande');
+                exit;
+            }
+
+            break;
+
+        default:
+            $_SESSION['changes_error'] = "Mode de paiement non reconnu.";
+            break;
+    }
+    $adresseLivraison = $_SESSION['adresseLivraison']->getAdresse()." ".$_SESSION['adresseLivraison']->getCodePostal()." ".$_SESSION['adresseLivraison']->getVille()." ".$_SESSION['adresseLivraison']->getPays()." ".$_SESSION['adresseLivraisonNom'];
+    $adresseFacturation = $_SESSION['adresseFacturation']->getAdresse()." ".$_SESSION['adresseFacturation']->getCodePostal()." ".$_SESSION['adresseFacturation']->getVille()." ".$_SESSION['adresseFacturation']->getPays()." ".$_SESSION['adresseFacturationNom'];
+
+    $commande = $this->modeleModePaiement->creerCommande($_SESSION['user']->getId(), $adresseLivraison, $adresseFacturation, $_SESSION['user']->getNumeroTelephone(), $_SESSION['commande']);
+}
     
 }
 ?>

@@ -10,7 +10,7 @@ class ControleurLivraison {
 
     public function read(): void {
 
-        $adresse = ($_SESSION['user'] instanceof Compte)
+        $adresseModel = ($_SESSION['user'] instanceof Compte)
         ? $this->modeleLivraison->getAdresseByCompteId($_SESSION['user']->getId())
         : null;
         $nomComplet = $_SESSION['user']->getNom() . ' ' . $_SESSION['user']->getPrenom() ?? '';
