@@ -67,12 +67,12 @@ class modeleCompte {
                     ':pays' => $pays,
                     ':UserId' => $userId
                 ]);
-                return  new Adresse($_SESSION['adresse']->getId(), $adresse, $codePostal, $ville, $pays);
+                return  new Adresse($adresse, $codePostal, $ville, $pays);
             } catch (PDOException $e) {
-                return  new Adresse($_SESSION['adresse']->getId(), $adresse, $codePostal, $ville, $pays);
+                return  new Adresse($adresse, $codePostal, $ville, $pays);
             }
         }
-        return  new Adresse($_SESSION['adresse']->getId(), $adresse, $codePostal, $ville, $pays);
+        return  new Adresse($adresse, $codePostal, $ville, $pays);
     }
 
     public function supprimerCompte($userId) {
@@ -101,7 +101,7 @@ class modeleCompte {
                 $res->execute([':idCompte' => $idCompte]);
                 $item = $res->fetch(PDO::FETCH_ASSOC);
                 if ($item) {
-                    return new Adresse($item['IdAdresse'] ?? 0, $item['Adresse'] ?? 'Adresse inconnue', $item['CodePostal'] ?? '00000', $item['Ville'] ?? 'Ville inconnue', $item['Pays'] ?? 'Pays inconnu');
+                    return new Adresse( $item['Adresse'] ?? 'Adresse inconnue', $item['CodePostal'] ?? '00000', $item['Ville'] ?? 'Ville inconnue', $item['Pays'] ?? 'Pays inconnu');
                 }
             } catch (PDOException $e) {
                 return new Adresse(0, '', '', '', '');
