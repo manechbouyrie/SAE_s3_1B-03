@@ -1,0 +1,72 @@
+= Revue et rétrospective du sprint 2
+Spinova — SAÉ S3.01 — Groupe SAE_s3_1B-03
+:toc:
+
+Sprint 2 : du 30/11 au 13/12. Revue prévue le 14/12.
+
+== Ordre du jour
+
+. Rappel de l'objectif du sprint
+. Démonstration des user stories terminées
+. Bilan chiffré (points prévus et réalisés)
+. User stories reportées et raisons
+. Rétrospective : ce qui a bien marché, ce qui a moins bien marché, actions
+. Objectif et contenu du sprint 3
+
+== Objectif du sprint
+
+Permettre à un visiteur de parcourir et filtrer le catalogue, de créer un compte, de se connecter, de remplir son panier et de passer une commande.
+
+== Bilan chiffré
+
+[options="header"]
+|===
+|US |Titre |Points |État
+|US-01 |Découvrir Spinova depuis l'accueil |3 |Terminée
+|US-02 |Parcourir le catalogue par catégorie |5 |Terminée
+|US-03 |Consulter la fiche d'un produit |5 |Reportée au sprint 3
+|US-04 |Repérer les produits en rupture de stock |2 |Reportée au sprint 3
+|US-05 |Filtrer et trier les produits |8 |Terminée
+|US-06 |Créer un compte |5 |Terminée
+|US-07 |Se connecter et se déconnecter |3 |Terminée
+|US-08 |Ajouter un produit au panier |5 |Reportée au sprint 3
+|US-09 |Gérer mon panier |3 |Terminée
+|US-10 |Passer une commande |5 |Terminée
+|===
+
+Points prévus : 44. Points réalisés : 32. Points reportés : 12.
+
+== Démonstration (déroulé)
+
+. Accueil, puis catalogue : parcours par catégorie, filtres et tri.
+. Inscription d'un nouveau client, puis déconnexion.
+. Connexion, espace compte : modification des informations, du mot de passe et de l'adresse.
+. Panier : modification des quantités, suppression d'une ligne, vidage.
+. Commande : récapitulatif, livraison, paiement.
+
+== User stories reportées
+
+* US-03 et US-04 (fiche produit, ruptures de stock) : dépendent du script SQL et de la table des produits, qui n'était pas finalisé.
+* US-08 (ajout au panier) : demande le contrôle du stock côté serveur, prévu avec les procédures stockées.
+
+Les tâches associées passent au sprint 3.
+
+== Rétrospective
+
+Ce qui a bien marché ::
+* Répartition claire des rôles (Product Owner, Scrum Master, développeur).
+* Architecture MVC en place, ce qui permet de travailler en parallèle sur des pages différentes.
+
+Ce qui a moins bien marché ::
+* La base de données est arrivée trop tard, ce qui a bloqué la fiche produit.
+* Des commits trop peu décrits (« ok », « test ») et des branches longues.
+* Le suivi du board n'a pas toujours été mis à jour au fil de l'eau.
+
+Actions pour le sprint 3 ::
+* Livrer le script SQL en premier, avant les pages qui en dépendent.
+* Un message de commit par tâche, avec le numéro de l'issue.
+* Mettre à jour le board à chaque fin de tâche, et relire le board ensemble une fois par semaine.
+
+== Compte rendu de la revue
+
+_À compléter à l'issue de la réunion : remarques du Product Owner et du client, décisions prises._
