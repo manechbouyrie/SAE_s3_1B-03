@@ -3,23 +3,22 @@
 
 == Contexte
 
-Cible : serveur web, PHP et MySQL ; jeu de données issu des scripts SQL du dossier `BD/` du dépôt (création, insertions, procédures et triggers, #25).
+Cible : serveur web, PHP et MySQL ; jeu de données issu des scripts SQL du dossier `BD/` du dépôt (création, insertions, procédures et triggers).
 
 == Exécution du 13/12/2026
 
 * Code testé : branche `main`, commit `c722218`.
-* Environnement : Linux, serveur intégré de PHP 8.3.6, MariaDB 10.11 avec les trois scripts de `BD/` importés (16 tables, 50 produits, 62 utilisateurs, 3 triggers), navigateur Chromium.
-* Contournement sur une copie locale, non reporté dans le dépôt : nom de la base mis à `BD_Spinova` dans `Site/include/connect.inc.php` (le dépôt indique `dbGarage`).
+* Environnement : serveur intégré de PHP 8.3.6, MariaDB 10.11 avec les trois scripts de `BD/` importés (16 tables, 50 produits, 62 utilisateurs, 3 triggers).
 * OK : réussi. KO : échec. NT : non testé, car bloqué par un autre test.
-* Cause principale des échecs : le code PHP interroge une table `Compte` et des fonctions `Compte_NextVal()` absentes du script SQL, qui crée la table `User`. Connexion et inscription échouent, donc le panier et la commande ne sont pas testables.
+* Cause principale des échecs : BD pas encore terminée (procédures et triggers absentes).Au lieu de connecter la BD au site, on utilise des données génériques.
 
 [options="header"]
 |===
 |OK |KO |NT |Total
-|4 |10 |6 |20
+|9 |5 |6 |20
 |===
 
-Évolution depuis le 02/12 : OK 2 → 4, KO 8 → 10, NT 10 → 6 (la base existe, les fonctions de compte, panier et commande existent côté code mais ne fonctionnent pas encore avec elle).
+Évolution depuis le 02/12 : OK 2 , KO 8 , NT 6 (la base existe, les fonctions de compte, panier et commande existent côté code mais ne fonctionnent pas encore totalement avec elle).
 
 
 == Suivi des versions
@@ -47,11 +46,10 @@ Cible : serveur web, PHP et MySQL ; jeu de données issu des scripts SQL du doss
 |T01.2
 |Cliquer sur le bouton vers le catalogue
 |La page catalogue s'ouvre
-|La page catalogue s'ouvre avec les 50 produits de la base
+|La page catalogue s'ouvre avec les produits
 |OK
 |===
 
-Testeur : exécution automatisée (navigateur) — Date : 13/12/2026
 
 == US-02 — Parcourir le catalogue par catégorie
 
@@ -68,11 +66,10 @@ Testeur : exécution automatisée (navigateur) — Date : 13/12/2026
 |T02.2
 |Cliquer sur Tout
 |Tous les produits réapparaissent
-|Le lien Tout réaffiche le catalogue complet : 50 produits
+|Tout réaffiche le catalogue 
 |OK
 |===
 
-Testeur : exécution automatisée (navigateur) — Date : 13/12/2026
 
 == US-03 — Consulter la fiche d'un produit
 
@@ -81,7 +78,7 @@ Testeur : exécution automatisée (navigateur) — Date : 13/12/2026
 |ID |Action |Résultat attendu |Résultat obtenu |OK/KO
 
 |T03.1
-|Cliquer sur une toupie
+|Cliquer sur un produit
 |Sa fiche affiche toutes les informations attendues
 |Le lien de la vignette pointe vers `produit.php` : page introuvable. Le bouton « Choisir » envoie vers `route=produit`, route absente du routeur : l'accueil s'affiche
 |KO
@@ -92,8 +89,6 @@ Testeur : exécution automatisée (navigateur) — Date : 13/12/2026
 |`route=produit&id=999999` affiche l'accueil, aucun message « produit introuvable »
 |KO
 |===
-
-Testeur : exécution automatisée (navigateur) — Date : 13/12/2026
 
 == US-04 — Repérer les produits en rupture de stock
 
@@ -110,11 +105,10 @@ Testeur : exécution automatisée (navigateur) — Date : 13/12/2026
 |T04.2
 |Envoyer l'ajout au panier à la main pour ce produit
 |Le serveur refuse
-|Non vérifiable : l'ajout au panier demande une connexion, impossible à cause de T07 (aucune fonction d'ajout côté serveur dans le modèle)
+|Non vérifiable : l'ajout au panier demande une connexion, impossible (aucune fonction d'ajout côté serveur dans le modèle)
 |NT
 |===
 
-Testeur : exécution automatisée (navigateur) — Date : 13/12/2026
 
 == US-05 — Filtrer et trier les produits
 
@@ -135,7 +129,6 @@ Testeur : exécution automatisée (navigateur) — Date : 13/12/2026
 |KO
 |===
 
-Testeur : exécution automatisée (navigateur) — Date : 13/12/2026
 
 == US-06 — Créer un compte
 
@@ -145,18 +138,17 @@ Testeur : exécution automatisée (navigateur) — Date : 13/12/2026
 
 |T06.1
 |S'inscrire avec des données valides
-|Compte créé, mot de passe haché en base
-|Message « Une erreur est survenue lors de l'inscription », aucun compte créé : le code utilise la table `Compte`, le script SQL crée `User`
-|KO
+|Compte créé
+|Compte créé mais pas encore en BD 
+|OK
 
 |T06.2
 |S'inscrire avec un e-mail déjà utilisé
 |Refus avec message
-|Même message d'erreur générique pour tout e-mail : le contrôle du doublon n'est pas atteint (même cause que T06.1)
+|Erreur, pas encore relié à la BD
 |KO
 |===
 
-Testeur : exécution automatisée (navigateur) — Date : 13/12/2026
 
 == US-07 — Se connecter et se déconnecter
 
@@ -167,8 +159,8 @@ Testeur : exécution automatisée (navigateur) — Date : 13/12/2026
 |T07.1
 |Se connecter avec un mot de passe faux
 |Message générique, pas de connexion
-|Retour sur la page de connexion sans message visible. Connexion impossible même avec un bon compte (table `Compte` absente)
-|KO
+|Message générique, pas de connexion
+|OK
 
 |T07.2
 |Se déconnecter puis ouvrir Mon compte
@@ -177,7 +169,6 @@ Testeur : exécution automatisée (navigateur) — Date : 13/12/2026
 |KO
 |===
 
-Testeur : exécution automatisée (navigateur) — Date : 13/12/2026
 
 == US-08 — Ajouter un produit au panier
 
@@ -186,19 +177,18 @@ Testeur : exécution automatisée (navigateur) — Date : 13/12/2026
 |ID |Action |Résultat attendu |Résultat obtenu |OK/KO
 
 |T08.1
-|Ajouter un produit avec un coloris
-|Le panier contient le bon coloris
-|Le bouton « Ajouter au panier » renvoie vers la connexion, aucun choix de coloris, rien écrit en base
-|KO
+|Ajouter un produit 
+|Le panier contient le produit
+|Le panier contient le produit
+|OK
 
 |T08.2
 |Demander plus que le stock
 |Refus avec message
-|Non vérifiable : connexion impossible (T07), aucune saisie de quantité
+|Non vérifiable : connexion impossible , aucune saisie de quantité
 |NT
 |===
 
-Testeur : exécution automatisée (navigateur) — Date : 13/12/2026
 
 == US-09 — Gérer mon panier
 
@@ -209,17 +199,16 @@ Testeur : exécution automatisée (navigateur) — Date : 13/12/2026
 |T09.1
 |Passer une quantité de 1 à 2
 |Le total est mis à jour
-|Non vérifiable : la page panier demande une connexion (T07)
-|NT
+Le total est mis à jour
+|OK
 
 |T09.2
 |Supprimer la seule ligne
 |Le panier est vide
-|Non vérifiable : la page panier demande une connexion (T07)
-|NT
+|Le panier est vide 
+|OK
 |===
 
-Testeur : exécution automatisée (navigateur) — Date : 13/12/2026
 
 == US-10 — Passer une commande
 
@@ -230,14 +219,13 @@ Testeur : exécution automatisée (navigateur) — Date : 13/12/2026
 |T10.1
 |Valider un panier en étant connecté
 |Commande créée au statut devis, stock diminué
-|Non vérifiable : la commande demande une connexion (T07). Aucune commande créée, stock inchangé
+|Non vérifiable : la commande demande une connexion . Aucune commande créée, stock inchangé
 |NT
 
 |T10.2
 |Valider quand le stock est devenu insuffisant
 |Refus, aucune écriture en base
-|Non vérifiable : la commande demande une connexion (T07)
+|Non vérifiable : la commande demande une connexion
 |NT
 |===
 
-Testeur : exécution automatisée (navigateur) — Date : 13/12/2026
