@@ -7,17 +7,15 @@
 == Présentation
 
 Spinova est la boutique en ligne de toupies de combat à lévitation magnétique.
-Dans cette version, un visiteur peut consulter la page d'accueil et le catalogue (50 produits de la base). Les pages de connexion, d'inscription, de compte, de panier, de commande, de livraison et de paiement existent, mais la connexion ne fonctionne pas encore avec la base (voir les limites connues).
+Dans cette version, un visiteur peut consulter la page d'accueil et le catalogue. Les pages de connexion, d'inscription, de compte, de panier, de commande, de livraison et de paiement existent, mais la connexion ne fonctionne pas encore avec la base .
 
 == Installation
 
-. Installer un serveur web avec PHP (WampServer, XAMPP ou équivalent) et MySQL ou MariaDB.
+. Installer un serveur web avec PHP et MySQL ou MariaDB.
 . Créer la base en important dans l'ordre les trois scripts du dossier `BD/` : `spinova_creation.sql`, `spinova_insertions.sql`, `spinova_procedures_triggers.sql`.
 . Placer le *contenu* du dossier `Site/` à la racine du serveur web (les feuilles de style et les images utilisent des chemins commençant par `/`).
-. Renseigner le nom de la base (`BD_Spinova`), l'utilisateur et le mot de passe dans `include/connect.inc.php`. Sans base accessible, le catalogue affiche des produits provisoires.
 . Ouvrir `index.php` dans le navigateur.
 
-NOTE: Sur un serveur Linux, la casse des chemins doit respecter les noms du dépôt (`include/`, `Controleur/routeur.php`).
 
 == Se repérer sur le site
 
@@ -57,12 +55,9 @@ Les pages Initiation, Compétition et Accessoire s'ouvrent avec le menu.
 [options="header",cols="3,1"]
 |===
 |Limite |Suivi
-|La connexion et l'inscription échouent : le code interroge une table `Compte`, le script SQL crée `User`. Panier, commande, livraison et paiement ne sont donc pas utilisables. |US-06, US-07, US-08
-|Le nom de la base dans `include/connect.inc.php` est `dbGarage` et non `BD_Spinova` : il faut le corriger à l'installation. |#25
+|La BD n'étant pas terminée, le code n'est pas reliée à celle-ci |US-06, US-07, US-08
 |Les boutons de catégorie mènent à une page introuvable (`catalogue.php`). |#28, #34
 |Le tri, la recherche et les filtres de prix ne marchent pas : le site affiche 4 produits provisoires. |#30
-|La fiche produit n'existe pas : la vignette mène à une page introuvable, le bouton « Choisir » ramène à l'accueil. |#29
-|« Ajouter au panier » renvoie vers la connexion et il n'y a pas de choix de coloris. |#41
 |L'image du produit sur la page d'accueil est absente du dépôt. |US-01 (#14)
 |Le bouton « Découvrir Autan » ne fait rien. |US-01 (#14)
 |===
