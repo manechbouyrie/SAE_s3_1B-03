@@ -65,12 +65,6 @@ Les scripts du dossier `BD/` créent la base `BD_Spinova`.
 |`spinova_procedures_triggers.sql` |Fonctions `fn_total_commande`, `fn_impayes_client` ; procédures `sp_valider_stock`, `sp_valider_commande`, `sp_payer_commande` ; triggers `trg_commande_validee` (après mise à jour de Commande), `trg_reglement_points` (après ajout d'un Reglement), `trg_avis_note` (après ajout d'un Avis)
 |===
 
-*Écarts à corriger entre le code et la base* (constatés à la recette du 13/12/2026) :
-
-* les modèles PHP lisent et écrivent la table `Compte` et appellent `Compte_NextVal()` et `Adresse_NextVal()`, alors que le script crée la table `User` avec une clé automatique ;
-* `include/connect.inc.php` vise la base `dbGarage` ;
-* la requête de tri du catalogue (`getListItemsTrier`) est invalide ;
-* `modelePanier::getArticles` parcourt une variable non définie, et aucune fonction d'ajout au panier n'existe.
 
 Le dictionnaire de données et les diagrammes restent à déposer (#24).
 
@@ -97,8 +91,4 @@ Valeurs réellement utilisées dans `CSS/header.css`.
 
 Les valeurs des produits sont échappées avec `htmlspecialchars` dans le catalogue.
 
-== Reste à concevoir ou à déposer
 
-* Diagramme d'enchaînement des pages (SEP) et document de charte graphique (#58)
-* Diagramme de classes, dictionnaire de données, schéma relationnel (#24)
-* Alignement du code PHP sur le schéma `BD_Spinova`, puis appel des procédures stockées depuis les pages (sprint 3)
