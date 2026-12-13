@@ -29,7 +29,7 @@ Permettre à un visiteur de parcourir et filtrer le catalogue, de créer un comp
 |US-05 |Filtrer et trier les produits |8 |Terminée
 |US-06 |Créer un compte |5 |Terminée
 |US-07 |Se connecter et se déconnecter |3 |Terminée
-|US-08 |Ajouter un produit au panier |5 |Reportée au sprint 3
+|US-08 |Ajouter un produit au panier |5 |Terminée
 |US-09 |Gérer mon panier |3 |Terminée
 |US-10 |Passer une commande |5 |Terminée
 |===
