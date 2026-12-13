@@ -24,11 +24,10 @@ Fin du sprint 2 (13/12) : 7 US livrées sur 10 (32 points sur 44).
 
 Gabriel, Scrum Master au sprint 1, a quitté l'équipe.
 
-Répartition SAÉ Python (ordonnancement) : Manech (EDF), Timéo (FIFO), Arthur (priorité), Gabriel (Round Robin).
+
 
 == Stack technique
 
-* Serveur web : Apache
 * Back end : PHP
 * Base de données : MySQL / MariaDB, données générées avec PHP Faker
 * Front end : HTML5 et CSS3 mobile first (charte Spinova : nuit, orange, cyan, blanc, gris bleu)
