@@ -2,7 +2,7 @@
 :toc:
 :toc-title: Sommaire
 
-État décrit : branche `main` au 02/12/2026.
+État décrit : branche `main` au 13/12/2026 (commit `c722218`).
 
 == Technologies
 
@@ -26,7 +26,7 @@ Le routeur choisit un contrôleur selon le paramètre `route`. Le contrôleur in
 |`Vue/VueHome.php`, `VueCatalogue.php`, `VueInitiation.php` |Affichage des pages
 |`include/head.php`, `header.php`, `menu.php`, `footer.php` |Éléments communs et panneau de filtres
 |`include/connect.inc.php` |Connexion PDO
-|`CSS/` |Une feuille par partie : `header`, `footer`, `home`, `catalogue`, `menu`
+|`CSS/` |Une feuille par partie : `header`, `footer`, `home`, `catalogue`, `menu`, `inscription`, `connexion`, `compte`, `panier`, `commande`, `livraison`, `paiement`, `accessoire`, `competition`, `initiation`
 |===
 
 === Routes
@@ -35,10 +35,16 @@ Le routeur choisit un contrôleur selon le paramètre `route`. Le contrôleur in
 |===
 |Adresse |Page
 |`index.php` |Accueil
-|`index.php?route=catalogue` |Catalogue
-|`index.php?route=initiation` |Initiation (vide)
-|Toute autre route |Accueil
+|`catalogue`, `initiation`, `competition`, `accessoire` |Catalogue et pages par catégorie
+|`connexion`, `do-login`, `inscription`, `do-inscription`, `deconnexion` |Authentification
+|`compte`, `do-modif-compte`, `do-modif-mdp`, `do-modif-adresse`, `do-suppression-compte` |Compte (connecté)
+|`panier`, `do-modifier-quantite-panier`, `do-supprimer-panier`, `do-vider-panier` |Panier (connecté)
+|`commander`, `do-valider-commande`, `confirmation-commande` |Commande (connecté)
+|`do-livraison`, `modePaiment`, `do-paiement`, `paiement` |Livraison et paiement (connecté)
+|Toute autre route (par exemple `produit`) |Accueil
 |===
+
+Les routes réservées aux connectés renvoient vers `connexion` quand il n'y a pas de session, sauf `compte` qui renvoie vers l'accueil.
 
 == Données
 
@@ -47,7 +53,26 @@ Le modèle lit la table `Produit` avec les colonnes `IdProduit`, `nom`, `prix`, 
 
 Si la connexion ou la requête échoue, ou si la table est vide, cinq produits écrits dans le code sont affichés.
 
-Le script de création de la base n'est pas encore dans le dépôt (#25). Le dictionnaire de données et les diagrammes restent à déposer (#24).
+=== Base de données
+
+Les scripts du dossier `BD/` créent la base `BD_Spinova`.
+
+[options="header",cols="2,4"]
+|===
+|Script |Contenu
+|`spinova_creation.sql` |16 tables : Admin, `User`, Adresse, Carte, Categorie, Regroupement, Produit, Composition, ProduitRegroupement, ProduitApparente, Panier, LignePanier, Commande, LigneCommande, Reglement, Avis
+|`spinova_insertions.sql` |Jeu de données : 50 produits, 62 utilisateurs
+|`spinova_procedures_triggers.sql` |Fonctions `fn_total_commande`, `fn_impayes_client` ; procédures `sp_valider_stock`, `sp_valider_commande`, `sp_payer_commande` ; triggers `trg_commande_validee` (après mise à jour de Commande), `trg_reglement_points` (après ajout d'un Reglement), `trg_avis_note` (après ajout d'un Avis)
+|===
+
+*Écarts à corriger entre le code et la base* (constatés à la recette du 13/12/2026) :
+
+* les modèles PHP lisent et écrivent la table `Compte` et appellent `Compte_NextVal()` et `Adresse_NextVal()`, alors que le script crée la table `User` avec une clé automatique ;
+* `include/connect.inc.php` vise la base `dbGarage` ;
+* la requête de tri du catalogue (`getListItemsTrier`) est invalide ;
+* `modelePanier::getArticles` parcourt une variable non définie, et aucune fonction d'ajout au panier n'existe.
+
+Le dictionnaire de données et les diagrammes restent à déposer (#24).
 
 == Charte graphique
 
@@ -76,4 +101,4 @@ Les valeurs des produits sont échappées avec `htmlspecialchars` dans le catalo
 
 * Diagramme d'enchaînement des pages (SEP) et document de charte graphique (#58)
 * Diagramme de classes, dictionnaire de données, schéma relationnel (#24)
-* Authentification, rôles, panier et commande (sprint 2)
+* Alignement du code PHP sur le schéma `BD_Spinova`, puis appel des procédures stockées depuis les pages (sprint 3)
