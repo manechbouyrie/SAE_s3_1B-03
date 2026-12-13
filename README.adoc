@@ -9,8 +9,8 @@ Elle vise un front office et un back office en PHP 8 (MVC), une base MySQL (proc
 Fin du sprint 2 (13/12) : 7 US livrées sur 10 (32 points sur 44).
 
 * Fait au sprint 1 : page d'accueil, charte graphique, interface du catalogue.
-* Fait au sprint 2 : catalogue avec filtres et tri, inscription, connexion et déconnexion avec session, espace compte (informations, mot de passe, adresse, suppression), panier (quantités, suppression, vidage), récapitulatif de commande, livraison, paiement, pages du menu (initiation, compétition, accessoires).
-* Reporté au sprint 3 : fiche produit, repérage des ruptures de stock, ajout au panier avec contrôle du stock, script SQL (création, jeu de données, procédures stockées, triggers), gestion des rôles client et administrateur, appel des procédures depuis PHP.
+* Fait au sprint 2 : catalogue avec filtres et tri, inscription, connexion et déconnexion avec session, espace compte (informations, mot de passe, adresse, suppression), panier (quantités, suppression, vidage), récapitulatif de commande, livraison, paiement, pages du menu (initiation, compétition, accessoires), script SQL de la base (tables, jeu de données, fonctions, procédures stockées, triggers).
+* Reporté au sprint 3 : fiche produit, repérage des ruptures de stock, ajout au panier avec contrôle du stock, gestion des rôles client et administrateur, appel des procédures depuis PHP.
 
 == Équipe
 
@@ -76,7 +76,8 @@ Gabriel, Scrum Master au sprint 1, a quitté l'équipe.
 == Installation
 
 . Placer le contenu du dossier `Site/` à la racine du serveur web.
-. Créer la base MySQL et configurer `Site/include/connect.inc.php`.
+. Créer la base avec les scripts du dossier `BD/`, dans cet ordre : `spinova_creation.sql` (tables et contraintes), `spinova_insertions.sql` (jeu de données), puis `spinova_procedures_triggers.sql` (fonctions, procédures stockées et triggers).
+. Renseigner le nom de la base (`BD_Spinova`), l'utilisateur et le mot de passe dans `Site/include/connect.inc.php`.
 
 == Évaluation des sprints (cf. EP)
 
