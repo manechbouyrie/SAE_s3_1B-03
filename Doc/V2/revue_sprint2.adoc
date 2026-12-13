@@ -60,7 +60,7 @@ Ce qui a bien marché ::
 Ce qui a moins bien marché ::
 * La base de données est arrivée trop tard, ce qui a bloqué la fiche produit.
 * Des commits trop peu décrits (« ok », « test ») et des branches longues.
-* Le suivi du board n'a pas toujours été mis à jour au fil de l'eau.
+
 
 Actions pour le sprint 3 ::
 * Livrer le script SQL en premier, avant les pages qui en dépendent.
