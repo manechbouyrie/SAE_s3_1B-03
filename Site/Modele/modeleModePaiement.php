@@ -10,13 +10,13 @@ class modeleModePaiement {
                 $res->execute([':idCompte' => $idCompte]);
                 $item = $res->fetch(PDO::FETCH_ASSOC);
                 if ($item) {
-                    return new Carte($item['IdAdresse'] ?? 0, $item['Adresse'] ?? 'Adresse inconnue', $item['CodePostal'] ?? '00000', $item['Ville'] ?? 'Ville inconnue', $item['Pays'] ?? 'Pays inconnu');
+                    return new Carte($item['Adresse'] ?? 'Adresse inconnue', $item['CodePostal'] ?? '00000', $item['Ville'] ?? 'Ville inconnue', $item['Pays'] ?? 'Pays inconnu');
                 }
             } catch (PDOException $e) {
-                return new Adresse(0, '', '', '', '');
+                return new Adresse('', '', '', '');
             }
         }
-        return new Adresse(0, '', '', '', '');
+        return new Adresse('', '', '', '');
     }
 
     public function creerCommande(

@@ -68,7 +68,7 @@ class ControleurLivraison {
             exit;
         }
             $nom = $_POST['livraison_nom'];
-            $_SESSION['adresseLivraison'] = new Adresse(1, $adresse, $codePostal, $ville, $pays);
+            $_SESSION['adresseLivraison'] = new Adresse($adresse, $codePostal, $ville, $pays);
             $_SESSION['adresseLivraisonNom'] = $nom;
 
             if($_POST['facturation_differente'] == 1){
@@ -105,7 +105,7 @@ class ControleurLivraison {
             exit;
         }
 
-                $_SESSION['adresseFacturation'] = new Adresse(1, $adresse, $codePostal, $ville, $pays);
+                $_SESSION['adresseFacturation'] = new Adresse($adresse, $codePostal, $ville, $pays);
                 $nom = $_POST['facturation_nom'];
                 $_SESSION['adresseFacturationNom'] = $nom;
             }

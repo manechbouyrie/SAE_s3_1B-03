@@ -104,10 +104,10 @@ class modeleCompte {
                     return new Adresse( $item['Adresse'] ?? 'Adresse inconnue', $item['CodePostal'] ?? '00000', $item['Ville'] ?? 'Ville inconnue', $item['Pays'] ?? 'Pays inconnu');
                 }
             } catch (PDOException $e) {
-                return new Adresse(0, '', '', '', '');
+                return new Adresse('', '', '', '');
             }
         }
-        return new Adresse(0, '', '', '', '');
+        return new Adresse('', '', '', '');
     }
 
 }
