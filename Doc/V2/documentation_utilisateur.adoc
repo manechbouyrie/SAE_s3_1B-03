@@ -2,22 +2,20 @@
 :toc:
 :toc-title: Sommaire
 
-État décrit : branche `main` au 02/12/2026. Seul ce qui existe dans cette version est décrit.
+État décrit : branche `main` au 13/12/2026 (commit `c722218`). Seul ce qui existe dans cette version est décrit.
 
 == Présentation
 
 Spinova est la boutique en ligne de toupies de combat à lévitation magnétique.
-Dans cette version, un visiteur peut consulter la page d'accueil et une première interface de catalogue.
-Il n'y a pas encore de compte, de panier ni de commande.
+Dans cette version, un visiteur peut consulter la page d'accueil et le catalogue. Les pages de connexion, d'inscription, de compte, de panier, de commande, de livraison et de paiement existent, mais la connexion ne fonctionne pas encore avec la base .
 
 == Installation
 
-. Installer un serveur web avec PHP (WampServer, XAMPP ou équivalent).
+. Installer un serveur web avec PHP et MySQL ou MariaDB.
+. Créer la base en important dans l'ordre les trois scripts du dossier `BD/` : `spinova_creation.sql`, `spinova_insertions.sql`, `spinova_procedures_triggers.sql`.
 . Placer le *contenu* du dossier `Site/` à la racine du serveur web (les feuilles de style et les images utilisent des chemins commençant par `/`).
-. Renseigner la connexion à la base dans `include/connect.inc.php`. Sans base accessible, le catalogue affiche des produits provisoires.
 . Ouvrir `index.php` dans le navigateur.
 
-NOTE: Sur un serveur Linux, la casse de certains chemins (`Routeur.php`, `Include/`) doit être corrigée avant que le site démarre (tâche #22).
 
 == Se repérer sur le site
 
@@ -34,19 +32,32 @@ Un produit dont le stock est nul est signalé « Rupture de stock » et son bout
 
 La page propose aussi des boutons de catégorie et un panneau de tri et de filtres (tri, mot-clé, fourchette de prix, nouveautés, soldes).
 
+== Pages du compte et de la commande
+
+Ces pages sont réservées aux utilisateurs connectés. Sans connexion, le site renvoie vers la page de connexion (panier, commande, livraison, paiement) ou vers l'accueil (compte).
+
+[options="header",cols="2,3"]
+|===
+|Adresse |Rôle
+|`index.php?route=connexion` |Formulaire de connexion (identifiant, mot de passe, « se souvenir de moi »)
+|`index.php?route=inscription` |Formulaire de création de compte (identité, e-mail, téléphone, mot de passe, adresse)
+|`index.php?route=compte` |Modifier le compte, le mot de passe, l'adresse ; supprimer le compte
+|`index.php?route=panier` |Voir le panier, changer une quantité, retirer une ligne, vider le panier
+|`index.php?route=commander` |Valider le panier et créer la commande
+|`index.php?route=livraison` |Choisir la livraison
+|`index.php?route=paiement` |Payer la commande
+|===
+
+Les pages Initiation, Compétition et Accessoire s'ouvrent avec le menu.
+
 == Limites connues de cette version
 
 [options="header",cols="3,1"]
 |===
 |Limite |Suivi
-|Les boutons de catégorie et « Appliquer les filtres » mènent à une page introuvable (`catalogue.php`). |#28, #34
-|La recherche du bandeau ramène à l'accueil. |#35
-|Les produits affichés sans base sont provisoires et ne sont pas des toupies. |#27
-|La fiche produit et le choix du coloris n'existent pas. |#29
-|« Ajouter au panier » et l'icône du panier ne font pas encore de panier. |#41, #43
-|Connexion et inscription ne sont pas encore disponibles sur `main`. |#36, #39
-|La page Initiation est vide ; Compétition et Accessoire ramènent à l'accueil. |#23
+|La BD n'étant pas terminée, le code n'est pas reliée à celle-ci |US-06, US-07, US-08
+|Les boutons de catégorie mènent à une page introuvable (`catalogue.php`). |#28, #34
+|Le tri, la recherche et les filtres de prix ne marchent pas : le site affiche 4 produits provisoires. |#30
 |L'image du produit sur la page d'accueil est absente du dépôt. |US-01 (#14)
 |Le bouton « Découvrir Autan » ne fait rien. |US-01 (#14)
-|Le catalogue déborde en largeur sur un écran de 375 px. |#30
 |===
