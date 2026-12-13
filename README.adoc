@@ -6,8 +6,11 @@ Elle vise un front office et un back office en PHP 8 (MVC), une base MySQL (proc
 
 == État d'avancement
 
-* Fait : page d'accueil, charte graphique, interface du catalogue avec produits provisoires.
-* En cours (sprint 2) : base de données, filtres, fiche produit, comptes, panier.
+Fin du sprint 2 (13/12) : 7 US livrées sur 10 (32 points sur 44).
+
+* Fait au sprint 1 : page d'accueil, charte graphique, interface du catalogue.
+* Fait au sprint 2 : catalogue avec filtres et tri, inscription, connexion et déconnexion avec session, espace compte (informations, mot de passe, adresse, suppression), panier (quantités, suppression, vidage), récapitulatif de commande, livraison, paiement, pages du menu (initiation, compétition, accessoires).
+* Reporté au sprint 3 : fiche produit, repérage des ruptures de stock, ajout au panier avec contrôle du stock, script SQL (création, jeu de données, procédures stockées, triggers), gestion des rôles client et administrateur, appel des procédures depuis PHP.
 
 == Équipe
 
@@ -45,19 +48,31 @@ Répartition SAÉ Python (ordonnancement) : Manech (EDF), Timéo (FIFO), Arthur 
 * link:Doc/V2/cahier_recette.adoc[Cahier de recette]
 * link:Doc/V2/documentation_utilisateur.adoc[Documentation utilisateur]
 * link:Doc/V2/documentation_conception.adoc[Documentation de conception]
+* link:Doc/V2/revue_sprint2.adoc[Revue du sprint 2 (ordre du jour, bilan, rétrospective)]
 
 == Chiffrage du projet
 
 [options="header"]
 |===
 |Sprint |Dates |Points prévus |Points réalisés
-|2 |30/11 au 13/12 |44 |à compléter
-|3 |14/12 au 10/01 |56 |à compléter
+|2 |30/11 au 13/12 |44 |32 (US-01, 02, 05, 06, 07, 09, 10)
+|3 |14/12 au 10/01 |56 (+ 12 reportés du sprint 2) |à compléter
 |===
 
 == Planning télétravail
 
-_À compléter._
+[options="header"]
+|===
+|Date |Travail réalisé
+|17/11 |Relecture du cahier des charges et découpage du product backlog en user stories
+|19/11 |Maquettes des pages et choix de la charte graphique (couleurs, typographies)
+|27/11 |Finalisation de la page d'accueil et du catalogue provisoire, préparation du sprint 2
+|30/11 |Planification du sprint 2 : choix des US, chiffrage en points, répartition des rôles
+|02/12 |Organisation du dépôt GitHub (US, tâches, milestones), README, cahier de recette, documentation
+|04/12 |Connexion et inscription (mise en forme), espace compte, routage des pages du menu
+|08/12 |Panier, livraison et paiement : pages et mise en forme
+|09/12 |Correction du bug de mot de passe, essais manuels des parcours compte et commande
+|===
 
 == Installation
 
