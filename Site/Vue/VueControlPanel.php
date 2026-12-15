@@ -1,0 +1,315 @@
+<?php
+// VueControlPannel.php
+// Variables attendues optionnelles depuis le contrôleur :
+// $categories : tableau de catégories (ex. ['Chaussures', 'Vêtements'] ou objets/tableaux)
+// $produits : tableau d'instances de Produit (ou tableaux associatifs)
+// $regroupements : tableau de regroupements existants (ex. [['IdRegroupement' => 1, 'libelle' => 'Été']])
+// $utilisateurs : résultats de recherche d'utilisateurs
+// $message : message de confirmation (string)
+// $erreur : message d'erreur (string)
+
+$categories = $categories ?? [];
+$produits = $produits ?? [];
+$regroupements = $regroupements ?? [];
+$utilisateurs = $utilisateurs ?? [];
+$rechercheUtilisateur = htmlspecialchars($_GET['q_utilisateur'] ?? '', ENT_QUOTES, 'UTF-8');
+?>
+
+<body>
+<div class="container">
+    <h1>Panneau de contrôle</h1>
+
+    <?php if (!empty($message)): ?>
+        <div class="alert alert--success"><?= htmlspecialchars($message, ENT_QUOTES, 'UTF-8') ?></div>
+    <?php endif; ?>
+
+    <?php if (!empty($erreur)): ?>
+        <div class="alert alert--error"><?= htmlspecialchars($erreur, ENT_QUOTES, 'UTF-8') ?></div>
+    <?php endif; ?>
+
+    <div class="grid">
+        <!-- 1. FORMULAIRE AJOUTER UN PRODUIT -->
+        <section class="panel">
+            <h2>Ajouter un produit</h2>
+            <form action="index.php?route=control_pannel&action=ajouter_produit" method="post">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="prod-id">ID Produit</label>
+                        <input type="number" id="prod-id" name="Id" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-nom">Nom</label>
+                        <input type="text" id="prod-nom" name="nom" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="prod-prix">Prix (€)</label>
+                        <input type="number" step="0.01" min="0" id="prod-prix" name="prix" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-stock">Stock</label>
+                        <input type="number" min="0" id="prod-stock" name="Stock" value="0" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="prod-categorie">Catégorie</label>
+                        <select id="prod-categorie" name="NomCategorie" required>
+                            <option value="">-- Choisir --</option>
+                            <?php foreach ($categories as $cat): ?>
+                                <?php $nomCat = is_array($cat) ? ($cat['NomCategorie'] ?? $cat['nom'] ?? '') : (string)$cat; ?>
+                                <option value="<?= htmlspecialchars($nomCat, ENT_QUOTES, 'UTF-8') ?>">
+                                    <?= htmlspecialchars($nomCat, ENT_QUOTES, 'UTF-8') ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-coloris">Coloris</label>
+                        <input type="text" id="prod-coloris" name="Coloris">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="prod-matiere">Matière</label>
+                        <input type="text" id="prod-matiere" name="Matiere">
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-date">Date d'ajout</label>
+                        <input type="date" id="prod-date" name="DteAjout" value="<?= date('Y-m-d') ?>" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="prod-nbr-achat">Nombre d'achats</label>
+                        <input type="number" min="0" id="prod-nbr-achat" name="NbrAchat" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-note">Note (/5)</label>
+                        <input type="number" step="0.1" min="0" max="5" id="prod-note" name="Note">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="prod-commentaire">Commentaire</label>
+                    <textarea id="prod-commentaire" name="Commentaire"></textarea>
+                </div>
+
+                <button type="submit" class="btn">Enregistrer le produit</button>
+            </form>
+        </section>
+
+        <!-- COLONNE DROITE : CATÉGORIE + RECHERCHE UTILISATEUR -->
+        <div>
+            <!-- 2. FORMULAIRE AJOUTER UNE CATÉGORIE -->
+            <section class="panel" style="margin-bottom: 1.5rem;">
+                <h2>Ajouter une catégorie</h2>
+                <form action="index.php?route=control_pannel&action=ajouter_categorie" method="post">
+                    <div class="form-group">
+                        <label for="nom-categorie">Nom de la catégorie</label>
+                        <input type="text" id="nom-categorie" name="NomCategorie" placeholder="Ex. Électronique, Maison..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-categorie">Catégorie parente</label>
+                        <select id="prod-categorie" name="NomCategorie" required>
+                            <option value="">-- Choisir --</option>
+                            <?php foreach ($categories as $cat): ?>
+                                <?php $nomCat = is_array($cat) ? ($cat['NomCategorie'] ?? $cat['nom'] ?? '') : (string)$cat; ?>
+                                <option value="<?= htmlspecialchars($nomCat, ENT_QUOTES, 'UTF-8') ?>">
+                                    <?= htmlspecialchars($nomCat, ENT_QUOTES, 'UTF-8') ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                    <button type="submit" class="btn">Ajouter la catégorie</button>
+                </form>
+            </section>
+
+            <!-- 4. BARRE DE RECHERCHE UTILISATEUR -->
+            <section class="panel">
+                <h2>Rechercher un utilisateur</h2>
+                <form action="index.php" method="get" class="search-bar">
+                    <input type="hidden" name="route" value="control_pannel">
+                    <input
+                        type="search"
+                        name="q_utilisateur"
+                        value="<?= $rechercheUtilisateur ?>"
+                        placeholder="Nom, prénom, pseudo ou e-mail..."
+                        aria-label="Rechercher un utilisateur"
+                    >
+                    <button type="submit" class="btn">Rechercher</button>
+                </form>
+
+                <?php if ($rechercheUtilisateur !== ''): ?>
+                    <?php if (!empty($utilisateurs)): ?>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Utilisateur</th>
+                                    <th>E-mail</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach ($utilisateurs as $user): ?>
+                                    <tr>
+                                        <td><?= htmlspecialchars((string)($user['id'] ?? $user['Id'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                                        <td><?= htmlspecialchars((string)($user['nom'] ?? $user['pseudo'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                                        <td><?= htmlspecialchars((string)($user['email'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    <?php else: ?>
+                        <p class="muted" style="margin-top: 0.75rem;">Aucun utilisateur trouvé pour « <?= $rechercheUtilisateur ?> ».</p>
+                    <?php endif; ?>
+                <?php endif; ?>
+            </section>
+        </div>
+
+        <!-- 3. FORMULAIRE REGROUPEMENTS DE PRODUITS -->
+        <section class="panel panel--wide">
+            <h2>Regroupements de produits</h2>
+            <p class="muted">Gérez les regroupements, compositions de packs, associations produit/regroupement et produits apparentés.</p>
+
+            <div class="grid">
+                <!-- Regroupement (IdRegroupement, libelle) -->
+                <div class="sub-box">
+                    <h3>Créer un regroupement (Regroupement)</h3>
+                    <form action="index.php?route=control_pannel&action=creer_regroupement" method="post">
+                        <div class="form-group">
+                            <label for="id-regroupement">ID Regroupement</label>
+                            <input type="number" id="id-regroupement" name="IdRegroupement" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="libelle-regroupement">Libellé</label>
+                            <input type="text" id="libelle-regroupement" name="libelle" placeholder="Ex. Pack Découverte, Collection Hiver" required>
+                        </div>
+                        <button type="submit" class="btn">Créer le regroupement</button>
+                    </form>
+                </div>
+
+                <!-- ProduitRegroupement (#IdProduit, #IdRegroupement) -->
+                <div class="sub-box">
+                    <h3>Associer un produit à un regroupement (ProduitRegroupement)</h3>
+                    <form action="index.php?route=control_pannel&action=lier_produit_regroupement" method="post">
+                        <div class="form-group">
+                            <label for="pr-id-produit">Produit (#IdProduit)</label>
+                            <select id="pr-id-produit" name="IdProduit" required>
+                                <option value="">-- Choisir un produit --</option>
+                                <?php foreach ($produits as $prod): ?>
+                                    <?php
+                                    $pid = is_object($prod) ? $prod->getId() : ($prod['Id'] ?? '');
+                                    $pnom = is_object($prod) ? $prod->getNom() : ($prod['nom'] ?? '');
+                                    ?>
+                                    <option value="<?= htmlspecialchars((string)$pid, ENT_QUOTES, 'UTF-8') ?>">
+                                        #<?= htmlspecialchars((string)$pid, ENT_QUOTES, 'UTF-8') ?> — <?= htmlspecialchars((string)$pnom, ENT_QUOTES, 'UTF-8') ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="pr-id-regroupement">Regroupement (#IdRegroupement)</label>
+                            <select id="pr-id-regroupement" name="IdRegroupement" required>
+                                <option value="">-- Choisir un regroupement --</option>
+                                <?php foreach ($regroupements as $reg): ?>
+                                    <option value="<?= htmlspecialchars((string)($reg['IdRegroupement'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+                                        #<?= htmlspecialchars((string)($reg['IdRegroupement'] ?? ''), ENT_QUOTES, 'UTF-8') ?> — <?= htmlspecialchars((string)($reg['libelle'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn">Associer au regroupement</button>
+                    </form>
+                </div>
+
+                <!-- Composition (#IdPack, #IdProduit, qte) -->
+                <div class="sub-box">
+                    <h3>Composer un pack (Composition)</h3>
+                    <form action="index.php?route=control_pannel&action=ajouter_composition" method="post">
+                        <div class="form-group">
+                            <label for="comp-id-pack">Pack (#IdPack)</label>
+                            <select id="comp-id-pack" name="IdPack" required>
+                                <option value="">-- Choisir un pack / produit --</option>
+                                <?php foreach ($produits as $prod): ?>
+                                    <?php
+                                    $pid = is_object($prod) ? $prod->getId() : ($prod['Id'] ?? '');
+                                    $pnom = is_object($prod) ? $prod->getNom() : ($prod['nom'] ?? '');
+                                    ?>
+                                    <option value="<?= htmlspecialchars((string)$pid, ENT_QUOTES, 'UTF-8') ?>">
+                                        #<?= htmlspecialchars((string)$pid, ENT_QUOTES, 'UTF-8') ?> — <?= htmlspecialchars((string)$pnom, ENT_QUOTES, 'UTF-8') ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="comp-id-produit">Produit inclus (#IdProduit)</label>
+                            <select id="comp-id-produit" name="IdProduit" required>
+                                <option value="">-- Choisir un produit --</option>
+                                <?php foreach ($produits as $prod): ?>
+                                    <?php
+                                    $pid = is_object($prod) ? $prod->getId() : ($prod['Id'] ?? '');
+                                    $pnom = is_object($prod) ? $prod->getNom() : ($prod['nom'] ?? '');
+                                    ?>
+                                    <option value="<?= htmlspecialchars((string)$pid, ENT_QUOTES, 'UTF-8') ?>">
+                                        #<?= htmlspecialchars((string)$pid, ENT_QUOTES, 'UTF-8') ?> — <?= htmlspecialchars((string)$pnom, ENT_QUOTES, 'UTF-8') ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="comp-qte">Quantité (qte)</label>
+                            <input type="number" min="1" id="comp-qte" name="qte" value="1" required>
+                        </div>
+                        <button type="submit" class="btn">Ajouter à la composition</button>
+                    </form>
+                </div>
+
+                <!-- ProduitApparente (#IdProduit1, #IdProduit2) -->
+                <div class="sub-box">
+                    <h3>Lier deux produits apparentés (ProduitApparente)</h3>
+                    <form action="index.php?route=control_pannel&action=lier_produits_apparentes" method="post">
+                        <div class="form-group">
+                            <label for="app-id-produit1">Produit 1 (#IdProduit1)</label>
+                            <select id="app-id-produit1" name="IdProduit1" required>
+                                <option value="">-- Choisir le premier produit --</option>
+                                <?php foreach ($produits as $prod): ?>
+                                    <?php
+                                    $pid = is_object($prod) ? $prod->getId() : ($prod['Id'] ?? '');
+                                    $pnom = is_object($prod) ? $prod->getNom() : ($prod['nom'] ?? '');
+                                    ?>
+                                    <option value="<?= htmlspecialchars((string)$pid, ENT_QUOTES, 'UTF-8') ?>">
+                                        #<?= htmlspecialchars((string)$pid, ENT_QUOTES, 'UTF-8') ?> — <?= htmlspecialchars((string)$pnom, ENT_QUOTES, 'UTF-8') ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="app-id-produit2">Produit 2 (#IdProduit2)</label>
+                            <select id="app-id-produit2" name="IdProduit2" required>
+                                <option value="">-- Choisir le second produit --</option>
+                                <?php foreach ($produits as $prod): ?>
+                                    <?php
+                                    $pid = is_object($prod) ? $prod->getId() : ($prod['Id'] ?? '');
+                                    $pnom = is_object($prod) ? $prod->getNom() : ($prod['nom'] ?? '');
+                                    ?>
+                                    <option value="<?= htmlspecialchars((string)$pid, ENT_QUOTES, 'UTF-8') ?>">
+                                        #<?= htmlspecialchars((string)$pid, ENT_QUOTES, 'UTF-8') ?> — <?= htmlspecialchars((string)$pnom, ENT_QUOTES, 'UTF-8') ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn">Lier les produits</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+</body>
