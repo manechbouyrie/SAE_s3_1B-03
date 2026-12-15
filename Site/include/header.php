@@ -1,4 +1,15 @@
-<?php $currentRoute = $_GET['route'] ?? 'home'; ?>
+<?php $currentRoute = $_GET['route'] ?? 'home';
+
+if (!empty($_SESSION['changes_ok'])){
+    echo'<p class="changes-ok" role="alert">'.htmlspecialchars($_SESSION['changes_ok'], ENT_QUOTES, 'UTF-8').'</p>';
+    $_SESSION['changes_ok'] = null;
+}
+
+if (!empty($_SESSION['changes_error'])){
+                echo'<p class="changes-error" role="alert">'.htmlspecialchars($_SESSION['changes_error'], ENT_QUOTES, 'UTF-8').'</p>';
+                $_SESSION['changes_error'] = null;
+}
+?>
 <link rel="stylesheet" href="/CSS/header.css"/>
 <body class="body">
     <header class="spinova-header">
