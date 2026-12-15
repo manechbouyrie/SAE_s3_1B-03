@@ -5,64 +5,68 @@ class modeleConnexion {
         global $conn;
         include_once __DIR__ . '/../include/connect.inc.php';
         if (!($conn instanceof PDO)) {
-            return new Compte(0, 'Test', 'test', 'test.test@exemple.com', '0000000000', 0);
+            return null;
         }
         try {
-            $res = $conn->prepare('SELECT * FROM Compte WHERE Email = :email;');
+            $res = $conn->prepare('SELECT * FROM `User` WHERE mail = :email;');
             $res->execute([':email' => $email]);
             $item = $res->fetch(PDO::FETCH_ASSOC);
 
-            if ($item && password_verify($mot_de_passe, $item['MotDePasse'])) {
-                return new Compte($item['IdCompte'], $item['Nom'], $item['Prenom'], $item['Email'], $item['numeroTelephone'], $item['PtsFidelite']);
+            if ($item && password_verify($mot_de_passe, $item['mdp'])) {
+                return new Compte($item['IdUser'], $item['nom'], $item['prenom'], $item['mail'], $item['num'], $item['PtsFidelite']);
             }
-            else{return null;}
+            return null;
         } catch (PDOException $e) {
-            return new Compte(0, 'Test', 'test', 'test.test@exemple.com', '0000000000', 0);
+            error_log('Erreur connexion : ' . $e->getMessage());
+            return null;
         }
-        return null;
     }
 
     public function addCompte($nom, $prenom, $email, $numeroTelephone, $mot_de_passe) {
         global $conn;
         include_once __DIR__ . '/../include/connect.inc.php';
-        if ($conn instanceof PDO) {
-            try {
-                $req = 'INSERT INTO Compte (IdCompte, Nom, Prenom, Email, numeroTelephone, MotDePasse) VALUES (Compte_NextVal(), :nom, :prenom, :email, :numeroTelephone, :mot_de_passe);';
-                $res = $conn->prepare($req);
-                $res->execute([
-                    ':nom' => $nom,
-                    ':prenom' => $prenom,
-                    ':email' => $email,
-                    ':numeroTelephone' => $numeroTelephone,
-                    ':mot_de_passe' => password_hash($mot_de_passe, PASSWORD_DEFAULT)
-                ]);
-                return true;
-            } catch (PDOException $e) {
-                return false;
-            }
+        if (!($conn instanceof PDO)) {
+            return false;
         }
-        return true;
+        try {
+            $req = 'INSERT INTO `User` (nom, prenom, mail, num, mdp) VALUES (:nom, :prenom, :email, :num, :mdp);';
+            $res = $conn->prepare($req);
+            $res->execute([
+                ':nom' => $nom,
+                ':prenom' => $prenom,
+                ':email' => $email,
+                ':num' => $numeroTelephone,
+                ':mdp' => password_hash($mot_de_passe, PASSWORD_DEFAULT)
+            ]);
+            return (int) $conn->lastInsertId();
+        } catch (PDOException $e) {
+            error_log('Erreur inscription : ' . $e->getMessage());
+            return false;
+        }
     }
 
-    public function addAdresse($idCompte, $adresse, $ville, $codePostal) {
+    public function addAdresse($idUser, $rue, $ville, $codePostal, $pays) {
         global $conn;
         include_once __DIR__ . '/../include/connect.inc.php';
-        if ($conn instanceof PDO) {
-            try {
-                $req = 'INSERT INTO Adresse (IdAdresse, IdCompte, Adresse, Ville, CodePostal) VALUES (Adresse_NextVal(), :idCompte, :adresse, :ville, :codePostal);';
-                $res = $conn->prepare($req);
-                $res->execute([
-                    ':idCompte' => $idCompte,
-                    ':adresse' => $adresse,
-                    ':ville' => $ville,
-                    ':codePostal' => $codePostal
-                ]);
-                return true;
-            } catch (PDOException $e) {
-                return false;
-            }
+        if (!($conn instanceof PDO)) {
+            return false;
         }
-        return true;
+        try {
+            $req = 'INSERT INTO Adresse (IdUser, libelle, rue, codePostal, ville, pays) VALUES (:idUser, :libelle, :rue, :codePostal, :ville, :pays);';
+            $res = $conn->prepare($req);
+            $res->execute([
+                ':idUser' => $idUser,
+                ':libelle' => 'Domicile',
+                ':rue' => $rue,
+                ':codePostal' => $codePostal,
+                ':ville' => $ville,
+                ':pays' => $pays !== '' ? $pays : 'France'
+            ]);
+            return true;
+        } catch (PDOException $e) {
+            error_log('Erreur adresse : ' . $e->getMessage());
+            return false;
+        }
     }
     
     public function getAdresseByCompteId($idCompte) {

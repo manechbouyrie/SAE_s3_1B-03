@@ -5,7 +5,7 @@ $user = 'root';
 
     try {
         $conn = new PDO(
-            'mysql:host=localhost;dbname=dbGarage',
+            'mysql:host=localhost;dbname=BD_Spinova;charset=utf8mb4',
             $user,
             $pass,
             [
@@ -14,6 +14,7 @@ $user = 'root';
             ]
         );
     } catch (PDOException $e) {
+        
         $conn = null;
     }
 
