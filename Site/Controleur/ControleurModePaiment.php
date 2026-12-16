@@ -161,7 +161,11 @@ class ControleurModePaiment {
     $adresseLivraison = $_SESSION['adresseLivraison']->getAdresse()." ".$_SESSION['adresseLivraison']->getCodePostal()." ".$_SESSION['adresseLivraison']->getVille()." ".$_SESSION['adresseLivraison']->getPays()." ".$_SESSION['adresseLivraisonNom'];
     $adresseFacturation = $_SESSION['adresseFacturation']->getAdresse()." ".$_SESSION['adresseFacturation']->getCodePostal()." ".$_SESSION['adresseFacturation']->getVille()." ".$_SESSION['adresseFacturation']->getPays()." ".$_SESSION['adresseFacturationNom'];
 
-    $commande = $this->modeleModePaiement->creerCommande($_SESSION['user']->getId(), $adresseLivraison, $adresseFacturation, $_SESSION['user']->getNumeroTelephone(), $_SESSION['commande']);
+    $commande = $this->modeleModePaiement->creerCommande(
+        $_SESSION['user']->getId(), $adresseLivraison, $adresseFacturation,
+        (string) $_SESSION['user']->getNumeroTelephone(), $_SESSION['commande'],
+        strtoupper($modePaiement));
+
     if ($commande != null){
         unset($_SESSION['adresseLivraison']);
         unset($_SESSION['adresseLivraisonNom']);
@@ -175,7 +179,9 @@ class ControleurModePaiment {
         exit;
     }
     else {
-        $_SESSION['changes_error'] = "Problème dans la commande (commande annulé).";
+        $_SESSION['changes_error'] = $this->modeleModePaiement->erreur !== ''
+            ? $this->modeleModePaiement->erreur
+            : "Problème dans la commande (commande annulée).";
         header('Location: index.php?route=modePaiment');
         exit;
     }
