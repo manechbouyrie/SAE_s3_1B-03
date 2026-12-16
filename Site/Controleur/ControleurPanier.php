@@ -76,5 +76,24 @@ class ControleurPanier {
         header('Location: index.php?route=home');
         exit;
     }
+
+    public function do_Ajouter(): void {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $idProduit = (int) ($_POST['id_produit'] ?? 0);
+            $resultat = $this->modelePanier->ajouterArticle($_SESSION['user']->getId(), $idProduit, 1);
+
+            if ($resultat === 'ok') {
+                $_SESSION['changes_ok'] = 'Produit ajouté au panier.';
+            } elseif ($resultat === 'stock') {
+                $_SESSION['changes_error'] = 'Stock insuffisant pour ajouter ce produit.';
+            } elseif ($resultat === 'introuvable') {
+                $_SESSION['changes_error'] = 'Produit introuvable.';
+            } else {
+                $_SESSION['changes_error'] = 'Erreur lors de l\'ajout au panier.';
+            }
+        }
+        header('Location: index.php?route=panier');
+        exit;
+    }
 }
 ?>

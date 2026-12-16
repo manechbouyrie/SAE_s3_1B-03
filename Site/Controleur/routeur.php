@@ -113,6 +113,14 @@ else {
     exit;
 }
 break;
+case 'do-ajouter-panier' : if ($session) {
+    $ctrlPanier = new ControleurPanier(); $ctrlPanier->do_Ajouter();
+}
+else {
+    header('Location: index.php?route=connexion');
+    exit;
+}
+break;
 case 'do-vider-panier' : if ($session) {
     $ctrlPanier = new ControleurPanier(); $ctrlPanier->do_ViderPanier();
 }
