@@ -1,7 +1,7 @@
 <?php
 
 $user = 'root';
-    $pass = 'root';
+    $pass = '252283';
 
     try {
         $conn = new PDO(

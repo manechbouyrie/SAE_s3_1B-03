@@ -2,8 +2,6 @@
 class ControleurConnexion {
     public function read(): void
     {
-        $error = $_SESSION['changes_error'] ?? null;
-        unset($_SESSION['changes_error']);
 
         $rememberedUser = $_COOKIE['identifiant_souvenu'] ?? '';
 
@@ -35,7 +33,6 @@ class ControleurConnexion {
         
         if ($compte !== null) {
             
-            $adresse = $modelConnexion->getAdresseByCompteId($compte->getId());
             session_regenerate_id(true);
             $_SESSION['user'] = $compte;
             $_SESSION['acces'] = 'yes';
@@ -76,14 +73,12 @@ class ControleurConnexion {
         }
         $_SESSION['acces'] = 'no';
         session_destroy();
-        header('Location: index.php?route=home');
+        header('Location: index.php?route=home&msg=Déconnecté avec succès');
         exit;
     }
 
     public function inscription(): void
     {
-        $error = $_SESSION['changes_error'] ?? null;
-        unset($_SESSION['changes_error']);
 
         include 'include/head.php';
         include 'include/header.php';
@@ -150,7 +145,7 @@ class ControleurConnexion {
             $_SESSION['changes_ok'] = 'Inscription réussie. Vous pouvez maintenant vous connecter.';
             header('Location: index.php?route=connexion');
         } else {
-            $_SESSION['changes_error'] = 'Une erreur est survenue lors de l\'inscription.';
+            $_GET['changes_error'] = 'Une erreur est survenue lors de l\'inscription.';
             header('Location: index.php?route=inscription');
         }
         exit;
