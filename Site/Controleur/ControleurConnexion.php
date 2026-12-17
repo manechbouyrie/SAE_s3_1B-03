@@ -73,7 +73,7 @@ class ControleurConnexion {
         }
         $_SESSION['acces'] = 'no';
         session_destroy();
-        header('Location: index.php?route=home&msg=Déconnecté avec succès');
+        header('Location: index.php?route=home&msg=Déconnéter avec succès.');
         exit;
     }
 
@@ -145,7 +145,7 @@ class ControleurConnexion {
             $_SESSION['changes_ok'] = 'Inscription réussie. Vous pouvez maintenant vous connecter.';
             header('Location: index.php?route=connexion');
         } else {
-            $_GET['changes_error'] = 'Une erreur est survenue lors de l\'inscription.';
+            $_SESSION['changes_error'] = 'Une erreur est survenue lors de l\'inscription.';
             header('Location: index.php?route=inscription');
         }
         exit;
