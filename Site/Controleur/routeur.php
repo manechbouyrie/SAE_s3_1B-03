@@ -25,6 +25,8 @@ if (!empty($_GET['route'])) {
 switch ($_GET['route']) {
 case 'catalogue' : $ctrlCata = new ControleurCatalogue();$ctrlCata->read();
 break;
+case 'produit' : $ctrlCata = new ControleurCatalogue();$ctrlCata->readProduit();
+break;
 case 'initiation' : $ctrlInit = new ControleurInitiation();$ctrlInit->read();
 break;
 case 'competition' : $ctrlCompetition = new ControleurCompetition();$ctrlCompetition->read();

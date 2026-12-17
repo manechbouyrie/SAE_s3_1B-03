@@ -1,0 +1,62 @@
+#fiche-produit {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+.retour-catalogue {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  color: var(--spinova-gris-bleu);
+  text-decoration: none;
+}
+
+.retour-catalogue:hover {
+  color: var(--spinova-cyan);
+}
+
+.fiche {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  background-color: var(--spinova-nuit-card);
+  border: 1px solid var(--spinova-border);
+  border-radius: var(--spinova-radius-md);
+  padding: 1.5rem;
+}
+
+.fiche-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  background-color: var(--spinova-nuit-elevated);
+  border-radius: var(--spinova-radius-md);
+  color: var(--spinova-gris-bleu);
+}
+
+.fiche-image img {
+  max-width: 100%;
+  border-radius: var(--spinova-radius-md);
+}
+
+.fiche-infos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.fiche-description {
+  margin: 0;
+  color: var(--spinova-blanc);
+}
+
+.fiche-details {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--spinova-gris-bleu);
+}
+
+@media (max-width: 700px) {
+  .fiche { grid-template-columns: 1fr; }
+}
