@@ -99,7 +99,11 @@ $categorieActive = $_GET['categorie'] ?? '';
                 <?php endif; ?>
               </div>
 
-              <a href="produit.php?id=<?= $id ?>" class="product-link">
+              <a href="index.php?route=produit&id=<?= $id ?>" class="product-image-link">
+                <img class="product-image" src="images/produits/<?= $id ?>.png" alt="<?= $nom ?>" loading="lazy">
+              </a>
+
+              <a href="index.php?route=produit&id=<?= $id ?>" class="product-link">
                 <h2 class="product-title"><?= $nom ?></h2>
               </a>
 

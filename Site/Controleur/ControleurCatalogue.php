@@ -16,5 +16,13 @@ public function read() {
     include __DIR__ . '/../Vue/VueCatalogue.php';
     include __DIR__ . '/../include/footer.php';
 }
+
+public function readProduit() {
+    $idProduit = (int) ($_GET['id'] ?? 0);
+    $produit = $this->modeleCatalogue->getProduitById($idProduit);
+    include __DIR__ . '/../include/header.php';
+    include __DIR__ . '/../Vue/VueProduit.php';
+    include __DIR__ . '/../include/footer.php';
+}
 }
 ?>

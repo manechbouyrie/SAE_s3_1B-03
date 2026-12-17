@@ -23,6 +23,21 @@ class modeleCatalogue {
         return empty($ListProduits) ? $this->getPlaceholderItems() : $ListProduits;
     }
 
+    public function getProduitById($id) {
+        global $conn;
+        include_once __DIR__ . '/../include/connect.inc.php';
+        if (!($conn instanceof PDO)) { return null; }
+        try {
+            $res = $conn->prepare('SELECT * FROM Produit WHERE IdProduit = :id;');
+            $res->execute([':id' => $id]);
+            $item = $res->fetch(PDO::FETCH_ASSOC);
+            if ($item === false) { return null; }
+            return new Produit($item['IdProduit'], $item['nom'], $item['prix'], $item['NomCategorie'], $item['Coloris'], $item['Commentaire'], $item['DteAjout'], $item['Matiere'], $item['NbrAchat'], $item['Note'], $item['Stock']);
+        } catch (PDOException $e) {
+            return null;
+        }
+    }
+
     public function getListItemsTrier(){
         global $conn;
         include_once __DIR__ . '/../include/connect.inc.php';

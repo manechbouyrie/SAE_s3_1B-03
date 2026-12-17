@@ -260,3 +260,14 @@
 }
 
 
+.product-image-link {
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.product-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
