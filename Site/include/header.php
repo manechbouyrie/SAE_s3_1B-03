@@ -90,10 +90,13 @@ if (!empty($_SESSION['changes_error'])){
                                 echo '<a class="spinova-dropdown-item" href="index.php?route=inscription" role="menuitem">Inscription</a>';
                             }
                             else {
-                            
+
                                 echo '<a class="spinova-dropdown-item" href="index.php?route=compte" role="menuitem">Mon compte</a>';
                                 echo '<a class="spinova-dropdown-item" href="index.php?route=commandes" role="menuitem">Mes commandes</a>';
                                 echo '<div class="spinova-dropdown-divider"></div>';
+                                if(isset($_SESSION['admin']) && $_SESSION['admin'] == 'yes'){
+                                    echo '<a class="spinova-dropdown-item" href="index.php?route=control-panel" role="menuitem">Control Panel</a>';
+                                }
                                 echo '<a class="spinova-dropdown-item danger" href="index.php?route=deconnexion" role="menuitem">Déconnexion</a>';
                             }
                             ?>
