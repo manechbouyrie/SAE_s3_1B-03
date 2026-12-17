@@ -120,6 +120,7 @@
       </div>
     </div>
   </div>
+  <a href="index.php?route=connexion-admin" class="compte-btn compte-btn--secondary" id="connexion-admin">Se connecter en tant qu'admin</a>
 </main>
 
 <script>

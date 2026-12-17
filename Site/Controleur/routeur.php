@@ -5,12 +5,14 @@ require_once 'Controleur/ControleurInitiation.php';
 require_once 'Controleur/ControleurCompetition.php';
 require_once 'Controleur/ControleurAccessoire.php';
 require_once 'Controleur/ControleurConnexion.php';
+require_once 'Controleur/ControleurConnexionAdmin.php';
 require_once 'Controleur/ControleurPageNavigation.php';
 require_once 'Controleur/ControleurCompte.php';
 require_once 'Controleur/ControleurPanier.php';
 require_once 'Controleur/ControleurCommande.php';
 require_once 'Controleur/ControleurLivraison.php';
 require_once 'Controleur/ControleurModePaiment.php';
+require_once 'Controleur/ControleurControlPanel.php';
 Class Routeur {
 public function RouterRequete() {
 if(isset($_SESSION['acces']) && $_SESSION['acces'] == 'yes'){
@@ -187,6 +189,29 @@ else {
     exit;
 }
 break;
+case 'connexion-admin' : if ($session) {
+    $ctrlConnexionAdmin = new ControleurConnexionAdmin(); $ctrlConnexionAdmin->read();
+}
+else {
+    header('Location: index.php?route=home');
+    exit;
+}
+break;
+case 'do-login-admin' : if ($session) {
+    $ctrlConnexionAdmin = new ControleurConnexionAdmin(); $ctrlConnexionAdmin->login();
+}
+else {
+    header('Location: index.php?route=home');
+    exit;
+}
+break;
+case 'control-panel' : if ($session && isset($_SESSION['admin']) && $_SESSION['admin']=='yes') {
+    $ctrlControlPanel = new ControleurControlPanel(); $ctrlControlPanel->read();
+}
+else {
+    header('Location: index.php?route=home');
+    exit;
+}
 default : $ctrlHome = new ControleurHome();$ctrlHome->read();
 }
 }
