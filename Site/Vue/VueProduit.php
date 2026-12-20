@@ -1,5 +1,6 @@
 <link rel="stylesheet" href="/CSS/catalogue.css">
 <link rel="stylesheet" href="/CSS/produit.css">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 <main id="fiche-produit">
   <a class="retour-catalogue" href="index.php?route=catalogue">← Retour au catalogue</a>
 
@@ -19,8 +20,19 @@
     ?>
     <article class="fiche">
       <div class="fiche-image">
-        <img src="images/produits/<?= (int) $produit->getId() ?>.png" alt="<?= $nom ?>">
-        </div>
+        <figure class="figure-image" aria-label="Modèle 3D de <?= $nom ?>">
+          <model-viewer
+            src="modeles3d/<?= (int) $produit->getId() ?>.glb"
+            poster="images/produits/<?= (int) $produit->getId() ?>.png"
+            alt="Modèle 3D de <?= $nom ?>"
+            camera-controls
+            auto-rotate
+            rotation-per-second="20deg"
+            shadow-intensity="1"
+          ></model-viewer>
+          <figcaption>Faites glisser le modèle pour l'observer sous tous les angles.</figcaption>
+        </figure>
+      </div>
 
       <div class="fiche-infos">
         <p class="product-meta"><?= $categorie ?></p>
