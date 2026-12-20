@@ -236,11 +236,35 @@
   align-items: center;
 }
 
-.hero-visuel img {
+.hero-visuel model-viewer {
   display: block;
-  max-width: 100%;
-  height: auto;
+  width: 100%;
+  height: clamp(300px, 42vw, 460px);
+  border: 1px solid var(--spinova-border);
   border-radius: 12px;
+  background: radial-gradient(ellipse at center, var(--spinova-nuit-elevated), var(--spinova-nuit) 72%);
+}
+
+.hero-visuel .model-placeholder {
+  display: none;
+  position: absolute;
+  inset: 0 0 3.8rem;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 2rem;
+  color: var(--spinova-gris-bleu);
+  text-align: center;
+  pointer-events: none;
+}
+
+.hero-visuel model-viewer[src="modeles3d/1.glb"] + .model-placeholder {
+  display: flex;
+}
+
+.hero-visuel .model-placeholder code {
+  margin: 0 0.25rem;
+  color: var(--spinova-cyan);
 }
 
 .hero-visuel figcaption {

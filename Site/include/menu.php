@@ -1,15 +1,29 @@
+<?php
+$orderby = $_GET['orderby'] ?? 'popularite';
+$recherche = htmlspecialchars($_GET['recherche'] ?? '', ENT_QUOTES, 'UTF-8');
+$prixMin = (int) ($_GET['prix_min'] ?? 0);
+$prixMax = (int) ($_GET['prix_max'] ?? 60);
+$nouveauteCochee = isset($_GET['nouveaute']);
+$soldesCoche = isset($_GET['soldes']);
+$categorie = htmlspecialchars($_GET['categorie'] ?? '', ENT_QUOTES, 'UTF-8');
+?>
+
+
 <link rel="stylesheet" href="CSS/menu.css">
 <aside id="catalogue-sidebar" aria-label="Tri et filtres du catalogue">
   <form id="catalogue-filters-form" action="index.php" method="get">
   <input type="hidden" name="route" value="catalogue" />
+  <?php if ($categorie !== '') : ?>
+    <input type="hidden" name="categorie" value="<?= $categorie ?>" />
+  <?php endif; ?>
     <div class="filter-group">
       <label for="sort-by">Trier par</label>
       <select id="sort-by" name="orderby">
-        <option value="popularite">Popularité</option>
-        <option value="prix_asc">Prix croissant</option>
-        <option value="prix_desc">Prix décroissant</option>
-        <option value="note_desc">Meilleures notes</option>
-        <option value="nouveaute">Nouveautés</option>
+        <option value="popularite" <?= $orderby === 'popularite' ? 'selected' : '' ?>>Popularité</option>
+        <option value="prix_asc" <?= $orderby === 'prix_asc' ? 'selected' : '' ?>>Prix croissant</option>
+        <option value="prix_desc" <?= $orderby === 'prix_desc' ? 'selected' : '' ?>>Prix décroissant</option>
+        <option value="note_desc" <?= $orderby === 'note_desc' ? 'selected' : '' ?>>Meilleures notes</option>
+        <option value="nouveaute" <?= $orderby === 'nouveaute' ? 'selected' : '' ?>>Nouveautés</option>
       </select>
     </div>
 
@@ -21,6 +35,7 @@
         id="filter-recherche"
         name="recherche"
         placeholder="Nom, gamme, couleur.."
+        value="<?= $recherche ?>"
       />
     </div>
 
@@ -37,7 +52,7 @@
       min="0"
       max="100"
       step="1"
-      value="0"
+      value="<?= $prixMin ?>"
       aria-label="Prix minimum en euros"
     />
     <input
@@ -47,7 +62,7 @@
       min="0"
       max="100"
       step="1"
-      value="60"
+      value="<?= $prixMax ?>"
       aria-label="Prix maximum en euros"
     />
   </div>
@@ -61,11 +76,11 @@
     <fieldset class="filter-group">
       <legend>Sélections</legend>
       <label>
-        <input type="checkbox" name="nouveaute" value="nouveautes" />
+        <input type="checkbox" name="nouveaute" value="nouveautes" <?= $nouveauteCochee ? 'checked' : '' ?> />
         Nouveautés
       </label>
       <label>
-        <input type="checkbox" name="soldes" value="soldes" />
+        <input type="checkbox" name="soldes" value="soldes" <?= $soldesCoche ? 'checked' : '' ?> />
         Soldes
       </label>
     </fieldset>
@@ -151,13 +166,6 @@ document.addEventListener("DOMContentLoaded", () => {
     syncPriceSlider("reset");
     emitFilterChange();
   });
-  if (params.has("prix_min") && prixMinInput) {
-    prixMinInput.value = params.get("prix_min");
-  }
-  if (params.has("prix_max") && prixMaxInput) {
-    prixMaxInput.value = params.get("prix_max");
-  }
-
   syncPriceSlider("init");
 });
 </script>

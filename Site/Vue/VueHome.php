@@ -1,4 +1,5 @@
 <link rel="stylesheet" href="CSS/home.css">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 <main id="contenu-principal">
 
   <div class="background-particles" aria-hidden="true">
@@ -22,14 +23,17 @@
     </div>
 
     <div class="hero-visuel">
-      <figure>
-        <img 
-          src="images/toupie-autan-levitation.png" 
-          alt="Toupie de combat Spinova Autan en lévitation magnétique à 12 millimètres au-dessus de son socle"
-        >
-        <figcaption>
-          <strong>12 mm</strong> de vide sous la pointe
-        </figcaption>
+      <figure aria-label="Modèle 3D de la toupie Autan">
+        <model-viewer
+          id="modele-autan"
+          src="modeles3d/1.glb"
+          alt="Modèle 3D de la toupie de combat Spinova Autan"
+          camera-controls
+          auto-rotate
+          rotation-per-second="20deg"
+          shadow-intensity="1"
+        ></model-viewer>
+        <figcaption>Faites glisser le modèle pour l’observer sous tous les angles.</figcaption>
       </figure>
     </div>
   </section>
