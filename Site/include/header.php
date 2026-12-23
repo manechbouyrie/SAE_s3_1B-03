@@ -50,12 +50,16 @@ if (!empty($_GET['msg'])){
                     <input
                         type="search"
                         id="search-input"
-                        name="q"
-                        placeholder="Rechercher une toupie..."
+                        name="recherche"
+                        value="<?= htmlspecialchars($_GET['recherche'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                        placeholder="Rechercher un produit..."
                         aria-label="Rechercher"
+                        aria-autocomplete="list"
+                        aria-controls="search-suggestions"
+                        aria-expanded="false"
                         required
                     >
-                    
+                    <div id="search-suggestions" class="search-suggestions" role="listbox" aria-label="Suggestions de produits" aria-live="polite" hidden></div>
                 </form>
                 <?php   
                     if (!isset($_SESSION['acces']) || $_SESSION['acces'] !== 'yes') {
@@ -139,4 +143,122 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
+</script>
+<script>
+(() => {
+    const form = document.querySelector('.spinova-search');
+    const input = document.getElementById('search-input');
+    const panel = document.getElementById('search-suggestions');
+    if (!form || !input || !panel) return;
+
+    let debounceTimer;
+    let latestRequest = 0;
+
+    const closeSuggestions = () => {
+        window.clearTimeout(debounceTimer);
+        latestRequest++;
+        panel.replaceChildren();
+        panel.hidden = true;
+        input.setAttribute('aria-expanded', 'false');
+    };
+
+    const showMessage = (message) => {
+        panel.replaceChildren();
+        const status = document.createElement('p');
+        status.className = 'search-suggestion-message';
+        status.textContent = message;
+        panel.append(status);
+        panel.hidden = false;
+        input.setAttribute('aria-expanded', 'true');
+    };
+
+    const renderSuggestions = (suggestions) => {
+        panel.replaceChildren();
+        if (!suggestions.length) {
+            showMessage('Aucun produit trouvé.');
+            return;
+        }
+
+        suggestions.forEach((product) => {
+            const link = document.createElement('a');
+            link.className = 'search-suggestion-item';
+            link.href = `index.php?route=produit&id=${encodeURIComponent(product.id)}`;
+            link.setAttribute('role', 'option');
+
+            const name = document.createElement('span');
+            name.className = 'search-suggestion-name';
+            name.textContent = product.name;
+
+            const details = document.createElement('span');
+            details.className = 'search-suggestion-meta';
+            details.textContent = `${product.category} · ${Number(product.price).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' })}`;
+
+            link.append(name, details);
+            panel.append(link);
+        });
+
+        panel.hidden = false;
+        input.setAttribute('aria-expanded', 'true');
+    };
+
+    input.addEventListener('input', () => {
+        window.clearTimeout(debounceTimer);
+        const query = input.value.trim();
+        const requestId = ++latestRequest;
+
+        if (query.length < 2) {
+            panel.replaceChildren();
+            panel.hidden = true;
+            input.setAttribute('aria-expanded', 'false');
+            return;
+        }
+
+        debounceTimer = window.setTimeout(async () => {
+            showMessage('Recherche…');
+            try {
+                const url = new URL(form.action, window.location.href);
+                url.searchParams.set('route', 'recherche-suggestions');
+                url.searchParams.set('q', query);
+                const response = await fetch(url, { headers: { Accept: 'application/json' } });
+                if (!response.ok) throw new Error('La recherche a échoué.');
+                const suggestions = await response.json();
+                if (requestId === latestRequest) renderSuggestions(suggestions);
+            } catch (error) {
+                if (requestId === latestRequest) showMessage('Suggestions momentanément indisponibles.');
+            }
+        }, 250);
+    });
+
+    input.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            closeSuggestions();
+        } else if (event.key === 'ArrowDown') {
+            const firstSuggestion = panel.querySelector('.search-suggestion-item');
+            if (firstSuggestion) {
+                event.preventDefault();
+                firstSuggestion.focus();
+            }
+        }
+    });
+
+    panel.addEventListener('keydown', (event) => {
+        const options = Array.from(panel.querySelectorAll('.search-suggestion-item'));
+        const currentIndex = options.indexOf(document.activeElement);
+        if (event.key === 'Escape') {
+            closeSuggestions();
+            input.focus();
+        } else if (event.key === 'ArrowDown' && currentIndex < options.length - 1) {
+            event.preventDefault();
+            options[currentIndex + 1].focus();
+        } else if (event.key === 'ArrowUp') {
+            event.preventDefault();
+            if (currentIndex > 0) options[currentIndex - 1].focus();
+            else input.focus();
+        }
+    });
+
+    document.addEventListener('click', (event) => {
+        if (!form.contains(event.target)) closeSuggestions();
+    });
+})();
 </script>

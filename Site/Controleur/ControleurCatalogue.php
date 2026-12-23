@@ -17,6 +17,22 @@ public function read() {
     include __DIR__ . '/../include/footer.php';
 }
 
+public function readRecherche() {
+    $query = trim($_GET['recherche'] ?? '');
+    $vlistItems = $this->modeleCatalogue->getListItemsRecherche($query);
+    include __DIR__ . '/../include/header.php';
+    include __DIR__ . '/../Vue/VueCatalogue.php';
+    include __DIR__ . '/../include/footer.php';
+}
+
+public function readSuggestions() {
+    $query = trim($_GET['q'] ?? '');
+    $suggestions = $this->modeleCatalogue->getSuggestions($query);
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode($suggestions, JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
 public function readProduit() {
     $idProduit = (int) ($_GET['id'] ?? 0);
     $produit = $this->modeleCatalogue->getProduitById($idProduit);
