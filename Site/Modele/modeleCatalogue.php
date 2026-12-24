@@ -38,6 +38,78 @@ class modeleCatalogue {
         }
     }
 
+    public function getSuggestions($query) {
+        $suggestions = [];
+        foreach ($this->searchProductRows($query, 6) as $item) {
+            $suggestions[] = [
+                'id' => (int) $item['IdProduit'],
+                'name' => $item['nom'],
+                'category' => $item['NomCategorie'],
+                'price' => (float) $item['prix'],
+            ];
+        }
+        return $suggestions;
+    }
+
+    public function getListItemsRecherche($query) {
+        $ListProduits = [];
+        foreach ($this->searchProductRows($query) as $item) {
+            $ListProduits[] = new Produit(
+                $item['IdProduit'], $item['nom'], $item['prix'], $item['NomCategorie'],
+                $item['Coloris'], $item['Commentaire'], $item['DteAjout'], $item['Matiere'],
+                $item['NbrAchat'], $item['Note'], $item['Stock']
+            );
+        }
+        return $ListProduits;
+    }
+
+    private function searchProductRows($query, $limit = null) {
+        global $conn;
+        include_once __DIR__ . '/../include/connect.inc.php';
+
+        $query = trim((string) $query);
+        if ($query === '' || !($conn instanceof PDO)) {
+            return [];
+        }
+
+        $escapedQuery = strtr($query, ['!' => '!!', '%' => '!%', '_' => '!_']);
+        $likeContains = '%' . $escapedQuery . '%';
+        $likePrefix = $escapedQuery . '%';
+        $limitClause = $limit === null ? '' : ' LIMIT ' . max(1, (int) $limit);
+        $sql = 'SELECT IdProduit, nom, prix, NomCategorie, Coloris, Commentaire, DteAjout, Matiere, NbrAchat, Note, Stock
+                FROM Produit
+                WHERE nom LIKE :nom_contient ESCAPE \'!\'
+                   OR NomCategorie LIKE :categorie_contient ESCAPE \'!\'
+                   OR Coloris LIKE :coloris_contient ESCAPE \'!\'
+                   OR Matiere LIKE :matiere_contient ESCAPE \'!\'
+                   OR Commentaire LIKE :commentaire_contient ESCAPE \'!\'
+                ORDER BY CASE
+                    WHEN LOWER(nom) = LOWER(:nom_exact) THEN 0
+                    WHEN nom LIKE :nom_debut ESCAPE \'!\' THEN 1
+                    WHEN NomCategorie LIKE :categorie_debut ESCAPE \'!\' THEN 2
+                    WHEN Coloris LIKE :coloris_debut ESCAPE \'!\' THEN 3
+                    ELSE 4
+                END, nom ASC' . $limitClause;
+
+        try {
+            $statement = $conn->prepare($sql);
+            $statement->execute([
+                ':nom_contient' => $likeContains,
+                ':categorie_contient' => $likeContains,
+                ':coloris_contient' => $likeContains,
+                ':matiere_contient' => $likeContains,
+                ':commentaire_contient' => $likeContains,
+                ':nom_exact' => $query,
+                ':nom_debut' => $likePrefix,
+                ':categorie_debut' => $likePrefix,
+                ':coloris_debut' => $likePrefix,
+            ]);
+            return $statement->fetchAll(PDO::FETCH_ASSOC);
+        } catch (PDOException $e) {
+            return [];
+        }
+    }
+
     public function getListItemsTrier(){
         global $conn;
         include_once __DIR__ . '/../include/connect.inc.php';
