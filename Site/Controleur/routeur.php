@@ -35,7 +35,7 @@ case 'initiation' : $ctrlInit = new ControleurInitiation();$ctrlInit->read();
 break;
 case 'competition' : $ctrlCompetition = new ControleurCompetition();$ctrlCompetition->read();
 break;
-case 'accessoire' : $ctrlAccessoire = new ControleurAccessoire();$ctrlAccessoire->read();
+case 'accessoire' : header('Location: index.php?route=catalogue&categorie=accessoires'); exit;
 break;
 case 'connexion' : $ctrlConn = new ControleurConnexion();$ctrlConn->read();
 break;

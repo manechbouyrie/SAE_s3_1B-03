@@ -1,11 +1,85 @@
+/* Même charte que l'accueil (titre, bouton incliné) et le catalogue (cartes) */
 .page-competition {
+    width: 100%;
     max-width: 1200px;
-    min-height: 50vh;
     margin: 0 auto;
-    padding: 3rem 1.5rem;
-    color: var(--spinova-blanc, #fff);
+    padding: 3rem 1.25rem;
+    box-sizing: border-box;
+    font-family: var(--spinova-font-body);
+    color: var(--spinova-blanc);
 }
 
 .page-competition h1 {
     margin: 0 0 1rem;
+    font-family: var(--spinova-font-display);
+    font-size: clamp(2.1rem, 6vw, 3.75rem);
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+}
+
+.page-competition p,
+.page-competition li {
+    color: var(--spinova-gris-bleu);
+    line-height: 1.6;
+}
+
+.page-competition > p {
+    max-width: 54ch;
+    font-size: clamp(1rem, 2.2vw, 1.15rem);
+}
+
+.page-competition .cartes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+    margin: 2rem 0;
+}
+
+.page-competition .cartes section {
+    background-color: var(--spinova-nuit-card);
+    border: 1px solid var(--spinova-border);
+    border-radius: var(--spinova-radius-md);
+    padding: 1.15rem 1.5rem;
+}
+
+.page-competition h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.25rem;
+    color: var(--spinova-cyan);
+}
+
+.page-competition ol {
+    margin: 0;
+    padding-left: 1.25rem;
+}
+
+.page-competition .btn-page {
+    display: inline-block;
+    padding: 0.85rem 1.5rem;
+    border: 2px solid var(--spinova-orange);
+    border-radius: var(--spinova-radius-sm);
+    background-color: var(--spinova-orange);
+    color: var(--spinova-blanc);
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+    transform: skew(-15deg);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.page-competition .btn-page span {
+    display: inline-block;
+    transform: skew(15deg);
+}
+
+.page-competition .btn-page:hover {
+    background-color: var(--spinova-orange-hover);
+    border-color: var(--spinova-orange-hover);
+}
+
+.page-competition .btn-page:focus-visible {
+    outline: 2px solid var(--spinova-focus);
+    outline-offset: 2px;
 }

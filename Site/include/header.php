@@ -1,4 +1,5 @@
 <?php $currentRoute = $_GET['route'] ?? 'home';
+$pageAccessoires = $currentRoute === 'catalogue' && ($_GET['categorie'] ?? '') === 'accessoires';
 
 if (!empty($_SESSION['changes_ok'])){
     echo'<p class="changes-ok" role="alert">'.htmlspecialchars($_SESSION['changes_ok'], ENT_QUOTES, 'UTF-8').'</p>';
@@ -27,10 +28,10 @@ if (!empty($_GET['msg'])){
                 <!-- Navigation principale -->
                 <nav class="spinova-nav" aria-label="Navigation principale">
                     <a href="index.php?route=home"<?= $currentRoute === 'home' ? ' class="active" aria-current="page"' : '' ?>>Accueil</a>
-                    <a href="index.php?route=catalogue"<?= $currentRoute === 'catalogue' ? ' class="active" aria-current="page"' : '' ?>>Catalogue</a>
+                    <a href="index.php?route=catalogue"<?= $currentRoute === 'catalogue' && !$pageAccessoires ? ' class="active" aria-current="page"' : '' ?>>Catalogue</a>
                     <a href="index.php?route=initiation"<?= $currentRoute === 'initiation' ? ' class="active" aria-current="page"' : '' ?>>Initiation</a>
                     <a href="index.php?route=competition"<?= $currentRoute === 'competition' ? ' class="active" aria-current="page"' : '' ?>>Compétition</a>
-                    <a href="index.php?route=accessoire"<?= $currentRoute === 'accessoire' ? ' class="active" aria-current="page"' : '' ?>>Accessoire</a>
+                    <a href="index.php?route=catalogue&amp;categorie=accessoires"<?= $pageAccessoires ? ' class="active" aria-current="page"' : '' ?>>Accessoire</a>
                 </nav>
 
                 
