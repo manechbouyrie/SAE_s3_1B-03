@@ -30,9 +30,10 @@ class modeleModePaiement {
         if ($panier->isEmpty() || !($conn instanceof PDO)) {
             return null;
         }
-        $numeroCommande = 0;
-
         try {
+            // Tout ou rien : commande, stock, paiement et panier
+            $conn->beginTransaction();
+
             // 1. La commande est créée en DEVIS
             $req = "INSERT INTO Commande (IdUser, Etat, AdrLivraison, AdrFacturation, Contact)
                     VALUES (:idUser, 'DEVIS', :adrLivraison, :adrFacturation, :contact)";
@@ -68,16 +69,16 @@ class modeleModePaiement {
             $conn->prepare('DELETE FROM LignePanier WHERE IdPanier = (SELECT IdPanier FROM Panier WHERE IdUser = :u)')
                 ->execute([':u' => $idUser]);
 
+            $conn->commit();
             return $numeroCommande;
         } catch (PDOException $e) {
             // Erreur voulue par la base (SIGNAL) : on garde son message
             $this->erreur = ($e->getCode() === '45000') ? ($e->errorInfo[2] ?? '') : '';
             error_log('Erreur commande : ' . $e->getMessage());
 
-            // On supprime le devis qui n'a pas pu être validé
-            if ($numeroCommande > 0) {
-                $conn->prepare('DELETE FROM LigneCommande WHERE numeroCommande = :n')->execute([':n' => $numeroCommande]);
-                $conn->prepare("DELETE FROM Commande WHERE numeroCommande = :n AND Etat = 'DEVIS'")->execute([':n' => $numeroCommande]);
+            // Annule tout ce qui a été fait depuis beginTransaction()
+            if ($conn->inTransaction()) {
+                $conn->rollBack();
             }
             return null;
         }
