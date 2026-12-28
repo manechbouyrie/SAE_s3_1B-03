@@ -31,9 +31,8 @@ class modelePanier {
 
                 return $panier;
             } catch (PDOException $e) {
-                return null;
+                error_log('Erreur lecture panier : ' . $e->getMessage());
             }
-            return null;
         }
         return null;
     }

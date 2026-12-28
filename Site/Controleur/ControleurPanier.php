@@ -11,6 +11,11 @@ class ControleurPanier {
 
     public function read(): void {
         $panier = $this->modelePanier->getArticles($_SESSION['user']->getId());
+        if ($panier === null) {
+            $_SESSION['changes_error'] = 'Panier indisponible pour le moment. Réessayez plus tard.';
+            header('Location: index.php?route=home');
+            exit;
+        }
         $totalGeneral = 0.0;
         $articles = $panier->getArticles();
         
@@ -30,8 +35,8 @@ class ControleurPanier {
                 $_SESSION['changes_error'] = 'Quantité invalide.';
             } else {
                 $panier = $this->modelePanier->getArticles($_SESSION['user']->getId());
-                $articles = $panier->getArticles();
-                $quantites = $panier->getQuantites();
+                // Panne : la page panier, où l'on redirige, affichera le message
+                $articles = $panier === null ? [] : $panier->getArticles();
 
                 if (isset($articles[$idProduit])) {
                     if ($nouvelleQuantite > 0) {

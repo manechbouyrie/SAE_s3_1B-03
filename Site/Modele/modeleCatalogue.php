@@ -42,7 +42,7 @@ class modeleCatalogue {
         global $conn;
         include_once __DIR__ . '/../include/connect.inc.php';
         if (!($conn instanceof PDO)) {
-            return [];
+            return null;
         }
         $filtres = array_filter($filtres, 'is_string');
         $req = 'SELECT * FROM Produit WHERE 1=1';
@@ -82,7 +82,7 @@ class modeleCatalogue {
             return $ListProduits;
         } catch (PDOException $e) {
             error_log('Erreur catalogue : ' . $e->getMessage());
-            return [];
+            return null;
         }
     }
 }

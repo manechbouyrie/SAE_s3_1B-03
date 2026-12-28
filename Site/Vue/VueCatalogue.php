@@ -20,7 +20,9 @@ $categorieActive = $_GET['categorie'] ?? '';
 <main id="catalogue-page" aria-label="Catalogue Spinova">
   <header class="catalogue-header">
     
+    <?php if ($vlistItems !== null) : ?>
     <p id="catalogue-count"><?= count($produitsAffiches) ?> produit<?= count($produitsAffiches) > 1 ? 's' : '' ?></p>
+    <?php endif; ?>
 
     <!-- Barre de catégories : changement immédiat au clic -->
     <nav class="category-bar" aria-label="Catégories du catalogue">
@@ -69,7 +71,9 @@ $categorieActive = $_GET['categorie'] ?? '';
   <div class="catalogue-layout">
     <!-- Grille des produits -->
     <section id="catalogue-products" aria-label="Liste des produits">
-      <?php if (empty($produitsAffiches)) : ?>
+      <?php if ($vlistItems === null) : ?>
+        <p class="empty-catalogue" role="alert">Catalogue indisponible pour le moment. Réessayez plus tard.</p>
+      <?php elseif (empty($produitsAffiches)) : ?>
         <p class="empty-catalogue">Aucun produit ne correspond à votre sélection.</p>
       <?php else : ?>
         <div class="products-grid">
