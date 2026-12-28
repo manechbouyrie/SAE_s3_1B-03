@@ -23,7 +23,7 @@ class ControleurConnexionAdmin {
 
         if ($identifiant === '' || $mot_de_passe === '') {
             $_SESSION['changes_error'] = 'Veuillez remplir tous les champs.';
-            header('Location: index.php?route=home');
+            header('Location: index.php?route=connexion-admin');
             exit;
         }
 
@@ -31,7 +31,7 @@ class ControleurConnexionAdmin {
         $compte = $modelConnexionAdmin->getCompteAdmin($identifiant, $mot_de_passe);
         
         if ($compte) {
-            
+            session_regenerate_id(true);
             $_SESSION['admin'] = 'yes';
 
             $_SESSION['changes_ok'] = 'Connexion réussie.';
@@ -41,7 +41,7 @@ class ControleurConnexionAdmin {
         }
 
         $_SESSION['changes_error'] = 'Identifiant ou mot de passe incorrect.';
-        header('Location: index.php?route=connexion');
+        header('Location: index.php?route=connexion-admin');
         exit;
     }
 }

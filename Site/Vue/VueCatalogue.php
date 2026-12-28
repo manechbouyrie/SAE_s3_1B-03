@@ -213,7 +213,7 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         }
         const queryString = nextParams.toString();
-        window.location.href = queryString ? `catalogue.php?${queryString}` : "catalogue.php";
+        window.location.href = `index.php?${queryString}`;
       } else {
         window.location.href = url.toString();
       }

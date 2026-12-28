@@ -1,11 +1,11 @@
 <?php
 $orderby = $_GET['orderby'] ?? 'popularite';
-$recherche = htmlspecialchars($_GET['recherche'] ?? '', ENT_QUOTES, 'UTF-8');
+$recherche = htmlspecialchars(is_string($_GET['recherche'] ?? null) ? $_GET['recherche'] : '', ENT_QUOTES, 'UTF-8');
 $prixMin = (int) ($_GET['prix_min'] ?? 0);
-$prixMax = (int) ($_GET['prix_max'] ?? 60);
+$prixMax = (int) ($_GET['prix_max'] ?? 100);
 $nouveauteCochee = isset($_GET['nouveaute']);
 $soldesCoche = isset($_GET['soldes']);
-$categorie = htmlspecialchars($_GET['categorie'] ?? '', ENT_QUOTES, 'UTF-8');
+$categorie = htmlspecialchars(is_string($_GET['categorie'] ?? null) ? $_GET['categorie'] : '', ENT_QUOTES, 'UTF-8');
 ?>
 
 
@@ -68,7 +68,7 @@ $categorie = htmlspecialchars($_GET['categorie'] ?? '', ENT_QUOTES, 'UTF-8');
   </div>
   <div class="price-bounds">
     <span id="prix-min-valeur">0 €</span>
-    <span id="prix-max-valeur">60 €</span>
+    <span id="prix-max-valeur">100 €</span>
   </div>
 </fieldset>
 
@@ -162,7 +162,7 @@ document.addEventListener("DOMContentLoaded", () => {
   resetBtn?.addEventListener("click", () => {
     form.reset();
     if (prixMinInput) prixMinInput.value = "0";
-    if (prixMaxInput) prixMaxInput.value = "60";
+    if (prixMaxInput) prixMaxInput.value = "100";
     syncPriceSlider("reset");
     emitFilterChange();
   });

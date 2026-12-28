@@ -2,26 +2,26 @@
 include_once __DIR__ . '/../Objet/Items.php';
 
 class modeleCatalogue {
-    public function getListItems(){
-        global $conn;
-        include_once __DIR__ . '/../include/connect.inc.php';
-        $ListProduits = [];
-        if ($conn instanceof PDO) {
-            try {
-                $req = 'SELECT * FROM Produit;';
-                $res = $conn->prepare($req);
-                $res->execute();
-                foreach($res as $item){
-                    $ListProduits[] = new Produit($item['IdProduit'],$item['nom'],$item['prix'],$item['NomCategorie'],$item['Coloris'],$item['Commentaire'],$item['DteAjout'],
-                    $item['Matiere'],$item['NbrAchat'],$item['Note'],$item['Stock']);
-                }
-            } catch (PDOException $e) {
-                return null;
-            }
-        }
 
-        return empty($ListProduits) ? null : $ListProduits;
-    }
+    private const CATEGORIES = [
+        'initiation'  => ['Initiation'],
+        'collection'  => ['Collection'],
+        'competition' => ['Haute performance', 'Toupies modulables'],
+        'accessoires' => ['Arènes', 'Lanceurs', 'Rangement', 'Entretien', 'Pièces de réparation', "Pièces d'amélioration"],
+    ];
+
+    private const REGROUPEMENTS = [
+        'nouveaute' => 'Nouveautés',
+        'soldes'    => 'Soldes',
+    ];
+
+    private const TRIS = [
+        'popularite' => 'NbrAchat DESC, IdProduit',
+        'prix_asc'   => 'prix ASC, IdProduit',
+        'prix_desc'  => 'prix DESC, IdProduit',
+        'note_desc'  => 'Note DESC, IdProduit',
+        'nouveaute'  => 'DteAjout DESC, IdProduit',
+    ];
 
     public function getProduitById($id) {
         global $conn;
@@ -38,123 +38,52 @@ class modeleCatalogue {
         }
     }
 
-    public function getSuggestions($query) {
-        $suggestions = [];
-        foreach ($this->searchProductRows($query, 6) as $item) {
-            $suggestions[] = [
-                'id' => (int) $item['IdProduit'],
-                'name' => $item['nom'],
-                'category' => $item['NomCategorie'],
-                'price' => (float) $item['prix'],
-            ];
-        }
-        return $suggestions;
-    }
-
-    public function getListItemsRecherche($query) {
-        $ListProduits = [];
-        foreach ($this->searchProductRows($query) as $item) {
-            $ListProduits[] = new Produit(
-                $item['IdProduit'], $item['nom'], $item['prix'], $item['NomCategorie'],
-                $item['Coloris'], $item['Commentaire'], $item['DteAjout'], $item['Matiere'],
-                $item['NbrAchat'], $item['Note'], $item['Stock']
-            );
-        }
-        return $ListProduits;
-    }
-
-    private function searchProductRows($query, $limit = null) {
+    public function getListItemsTrier(array $filtres){
         global $conn;
         include_once __DIR__ . '/../include/connect.inc.php';
-
-        $query = trim((string) $query);
-        if ($query === '' || !($conn instanceof PDO)) {
+        if (!($conn instanceof PDO)) {
             return [];
         }
+        $filtres = array_filter($filtres, 'is_string');
+        $req = 'SELECT * FROM Produit WHERE 1=1';
+        $params = [];
 
-        $escapedQuery = strtr($query, ['!' => '!!', '%' => '!%', '_' => '!_']);
-        $likeContains = '%' . $escapedQuery . '%';
-        $likePrefix = $escapedQuery . '%';
-        $limitClause = $limit === null ? '' : ' LIMIT ' . max(1, (int) $limit);
-        $sql = 'SELECT IdProduit, nom, prix, NomCategorie, Coloris, Commentaire, DteAjout, Matiere, NbrAchat, Note, Stock
-                FROM Produit
-                WHERE nom LIKE :nom_contient ESCAPE \'!\'
-                   OR NomCategorie LIKE :categorie_contient ESCAPE \'!\'
-                   OR Coloris LIKE :coloris_contient ESCAPE \'!\'
-                   OR Matiere LIKE :matiere_contient ESCAPE \'!\'
-                   OR Commentaire LIKE :commentaire_contient ESCAPE \'!\'
-                ORDER BY CASE
-                    WHEN LOWER(nom) = LOWER(:nom_exact) THEN 0
-                    WHEN nom LIKE :nom_debut ESCAPE \'!\' THEN 1
-                    WHEN NomCategorie LIKE :categorie_debut ESCAPE \'!\' THEN 2
-                    WHEN Coloris LIKE :coloris_debut ESCAPE \'!\' THEN 3
-                    ELSE 4
-                END, nom ASC' . $limitClause;
-
-        try {
-            $statement = $conn->prepare($sql);
-            $statement->execute([
-                ':nom_contient' => $likeContains,
-                ':categorie_contient' => $likeContains,
-                ':coloris_contient' => $likeContains,
-                ':matiere_contient' => $likeContains,
-                ':commentaire_contient' => $likeContains,
-                ':nom_exact' => $query,
-                ':nom_debut' => $likePrefix,
-                ':categorie_debut' => $likePrefix,
-                ':coloris_debut' => $likePrefix,
-            ]);
-            return $statement->fetchAll(PDO::FETCH_ASSOC);
-        } catch (PDOException $e) {
-            return [];
+        if (!empty($filtres['recherche'])) {
+            $req .= ' AND (nom LIKE ? OR NomCategorie LIKE ? OR Coloris LIKE ? OR Matiere LIKE ? OR Commentaire LIKE ?)';
+            $motif = '%' . addcslashes(trim($filtres['recherche']), '%_\\') . '%';
+            array_push($params, $motif, $motif, $motif, $motif, $motif);
         }
-    }
-
-    public function getListItemsTrier(){
-        global $conn;
-        include_once __DIR__ . '/../include/connect.inc.php';
-        $ListProduits = [];
-        if ($conn instanceof PDO) {
-            try {
-
-                $req = 'SELECT * FROM Produit S AND soldes S';
-                if (isset($_GET['recherche'])) {
-                    $req .= ' WHERE nom LIKE LOWER(%:recherche%) OR NomCategorie LIKE LOWER(%:recherche%) or Coloris LIKE LOWER(%:recherche%) or Matiere LIKE LOWER(%:recherche%) or Commentaire LIKE LOWER(%:recherche%)';
-                }
-                if(isset($_GET['prix_min']) && isset($_GET['prix_max'])){
-                    $req .= ' WHERE prix BETWEEN :prix_min AND :prix_max';
-                }
-                if(isset($_GET['nouveaute'])) {
-                    $req .= ' ORDER BY DteAjout DESC';
-                }
-                if(isset($_GET['soldes'])) {
-                    $req .= ' WHERE soldes.IdProduit = Produit.IdProduit';
-                }
-                if (isset($_GET['categorie'])) {
-                    $req .= ' WHERE NomCategorie = :categorie';
-                }
-                if (isset($_GET['orderby'])) {
-                    $req .= ' ORDER BY :orderby';
-                }
-                $res = $conn->prepare($req);
-                $res->execute([
-                    ':recherche' => $_GET['recherche'] ?? null,
-                    ':prix_min' => $_GET['prix_min'] ?? null,
-                    ':prix_max' => $_GET['prix_max'] ?? null,
-                    ':orderby' => $_GET['orderby'] ?? null,
-                ]);
-                foreach($res as $item){
-                    $ListProduits[] = new Produit($item['IdProduit'],$item['nom'],$item['prix'],$item['NomCategorie'],$item['Coloris'],$item['Commentaire'],$item['DteAjout'],
-                    $item['Matiere'],$item['NbrAchat'],$item['Note'],$item['Stock']);
-                }
-            } catch (PDOException $e) {
-                return null;
+        if (isset($filtres['prix_min'], $filtres['prix_max'])) {
+            $req .= ' AND prix BETWEEN ? AND ?';
+            array_push($params, $filtres['prix_min'], $filtres['prix_max']);
+        }
+        if (!empty($filtres['categorie'])) {
+            $parents = self::CATEGORIES[$filtres['categorie']] ?? [$filtres['categorie']];
+            $marqueurs = implode(',', array_fill(0, count($parents), '?'));
+            $req .= " AND NomCategorie IN (SELECT NomCategorie FROM Categorie WHERE ParentCategorie IN ($marqueurs))";
+            array_push($params, ...$parents);
+        }
+        foreach (self::REGROUPEMENTS as $cle => $libelle) {
+            if (isset($filtres[$cle])) {
+                $req .= ' AND IdProduit IN (SELECT IdProduit FROM ProduitRegroupement JOIN Regroupement USING (IdRegroupement) WHERE libelle = ?)';
+                $params[] = $libelle;
             }
         }
+        $req .= ' ORDER BY ' . (self::TRIS[$filtres['orderby'] ?? ''] ?? self::TRIS['popularite']);
 
-        return empty($ListProduits) ? null : $ListProduits;
+        try {
+            $res = $conn->prepare($req);
+            $res->execute($params);
+            $ListProduits = [];
+            foreach ($res as $item) {
+                $ListProduits[] = new Produit($item['IdProduit'], $item['nom'], $item['prix'], $item['NomCategorie'], $item['Coloris'], $item['Commentaire'], $item['DteAjout'],
+                    $item['Matiere'], $item['NbrAchat'], $item['Note'], $item['Stock']);
+            }
+            return $ListProduits;
+        } catch (PDOException $e) {
+            error_log('Erreur catalogue : ' . $e->getMessage());
+            return [];
+        }
     }
-
-
 }
 ?>

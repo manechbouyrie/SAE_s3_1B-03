@@ -34,6 +34,7 @@ class ControleurConnexion {
         if ($compte !== null) {
             
             session_regenerate_id(true);
+            unset($_SESSION['admin']);
             $_SESSION['user'] = $compte;
             $_SESSION['acces'] = 'yes';
 
