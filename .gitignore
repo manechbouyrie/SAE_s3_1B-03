@@ -1,0 +1,5 @@
+# Notes et fichiers de travail personnels
+*.md
+
+# Identifiants de la base, propres à chaque poste
+Site/include/connect.inc.php
