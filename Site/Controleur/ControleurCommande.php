@@ -10,6 +10,11 @@ class ControleurCommande {
 
     public function read(): void {
         $panier = $this->modeleCommande->getArticles($_SESSION['user']->getId());
+        if ($panier === null) {
+            $_SESSION['changes_error'] = 'Panier indisponible pour le moment. Réessayez plus tard.';
+            header('Location: index.php?route=home');
+            exit;
+        }
         $totalGeneral = 0.0;
         if($panier->isEmpty()){
             header('Location: index.php?route=panier');
@@ -32,6 +37,11 @@ class ControleurCommande {
 
             // Pour l'instant, nous allons simplement vider le panier et rediriger vers une page de confirmation.
             $panier = $this->modeleCommande->getArticles($_SESSION['user']->getId());
+            if ($panier === null) {
+                $_SESSION['changes_error'] = 'Panier indisponible pour le moment. Réessayez plus tard.';
+                header('Location: index.php?route=home');
+                exit;
+            }
             if($panier->isEmpty()){
             header('Location: index.php?route=panier');
             exit;

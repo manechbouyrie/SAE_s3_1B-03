@@ -24,8 +24,9 @@ class ControleurModePaiment {
         $articles = $panier->getArticles();
         $adresseLivraison = $_SESSION['adresseLivraison'];
         $adresseLivraisonNom = $_SESSION['adresseLivraisonNom'];
-        $adresseFacturation = $_SESSION['adresseLivraison'];
+        $adresseFacturation = $_SESSION['adresseFacturation'];
         $adresseFacturationNom = $_SESSION['adresseFacturationNom'];
+        $facturationDifferente = $adresseFacturation != $adresseLivraison || $adresseFacturationNom !== $adresseLivraisonNom;
 
         include __DIR__ . '/../include/head.php';
         include __DIR__ . '/../include/header.php';
@@ -131,14 +132,19 @@ class ControleurModePaiment {
             break;
 
         case 'virement':
-            $beneficiaire = trim((string) ($post['virement_beneficiaire'] ?? ''));
-            $ibanRaw      = strtoupper(trim((string) ($post['virement_iban'] ?? '')));
+            $beneficiaire = trim((string) ($_POST['virement_beneficiaire'] ?? ''));
+            $ibanRaw      = strtoupper(trim((string) ($_POST['virement_iban'] ?? '')));
             $iban         = preg_replace('/\s+/', '', $ibanRaw) ?? '';
-            $bic          = strtoupper(preg_replace('/\s+/', '', trim((string) ($post['virement_bic'] ?? ''))) ?? '');
-            $reference    = trim((string) ($post['virement_reference'] ?? ''));
+            $bic          = strtoupper(preg_replace('/\s+/', '', trim((string) ($_POST['virement_bic'] ?? ''))) ?? '');
 
-            // Validation souple de format IBAN / BIC (à adapter si certains champs sont optionnels)
-            if ($iban !== '' && !preg_match('/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/', $iban)) {
+            if ($beneficiaire === '' || $iban === '') {
+                $_SESSION['changes_error'] = "Le bénéficiaire et l'IBAN sont obligatoires.";
+                header('Location: index.php?route=do-paiement');
+                exit;
+            }
+
+            // Le BIC reste facultatif
+            if (!preg_match('/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/', $iban)) {
                 $_SESSION['changes_error'] = "Le format de l'IBAN semble invalide.";
                 header('Location: index.php?route=do-paiement');
                     exit;

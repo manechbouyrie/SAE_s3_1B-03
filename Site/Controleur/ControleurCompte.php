@@ -10,7 +10,7 @@ class ControleurCompte {
 
     public function read(): void {
         $user = ($_SESSION['user'] instanceof Compte) ? $_SESSION['user'] : null;
-        $adresse = ($user instanceof Compte)
+        $adresseCompte = ($user instanceof Compte)
         ? $this->modeleCompte->getAdresseByCompteId($user->getId())
         : null;
 
@@ -19,10 +19,10 @@ class ControleurCompte {
         $email = ($user instanceof Compte) ? $user->getEmail() : '';
         $telephone = ($user instanceof Compte) ? $user->getNumeroTelephone() : '';
         $ptsFidelite = ($user instanceof Compte) ? $user->getPtsFidelite() : 0;
-        $adresse = ($adresse instanceof Adresse) ? $adresse->getAdresse() : '';
-        $codePostal = ($adresse instanceof Adresse) ? $adresse->getCodePostal() : '';
-        $ville = ($adresse instanceof Adresse) ? $adresse->getVille() : '';
-        $pays = ($adresse instanceof Adresse) ? $adresse->getPays() : '';
+        $adresse = ($adresseCompte instanceof Adresse) ? $adresseCompte->getAdresse() : '';
+        $codePostal = ($adresseCompte instanceof Adresse) ? $adresseCompte->getCodePostal() : '';
+        $ville = ($adresseCompte instanceof Adresse) ? $adresseCompte->getVille() : '';
+        $pays = ($adresseCompte instanceof Adresse) ? $adresseCompte->getPays() : '';
 
 
         include __DIR__ . '/../include/head.php';
@@ -156,7 +156,6 @@ class ControleurCompte {
             exit;
         }
 
-        $modelConnexion = new modeleConnexion();
         $adresseModifiee = $this->modeleCompte->modifAdresse($_SESSION['user']->getId(), $adresse, $codePostal, $ville, $pays);
         if ($adresseModifiee) {
             $_SESSION['changes_ok'] = 'L\'adresse a été modifiée avec succès.';
@@ -177,13 +176,15 @@ class ControleurCompte {
             exit;
         }
 
-        $success = $this->modeleCompte->supprimerCompte($_SESSION['user']->getId());
-        if ($success) {
+        $resultat = $this->modeleCompte->supprimerCompte($_SESSION['user']->getId());
+        if ($resultat === 'ok') {
             session_destroy();
             header('Location: index.php?route=home');
             exit;
         } else {
-            $_SESSION['changes_error'] = 'Une erreur est survenue lors de la suppression du compte.';
+            $_SESSION['changes_error'] = $resultat === 'commandes'
+                ? 'Ce compte a des commandes : il ne peut pas être supprimé.'
+                : 'Une erreur est survenue lors de la suppression du compte.';
             header('Location: index.php?route=compte');
             exit;
         }

@@ -5,21 +5,20 @@
 
 Cible : serveur web, PHP et MySQL ; jeu de données issu des scripts SQL du dossier `BD/` du dépôt (création, insertions, procédures et triggers).
 
-== Exécution du 13/12/2026
+== Exécution du 28/12/2026
 
-* Code testé : branche `main`, commit `c722218`.
-* Environnement : serveur intégré de PHP 8.3.6, MariaDB 10.11 avec les trois scripts de `BD/` importés (16 tables, 50 produits, 62 utilisateurs, 3 triggers).
-* OK : réussi. KO : échec. NT : non testé, car bloqué par un autre test.
-* Cause principale des échecs : BD pas encore terminée (procédures et triggers absentes).Au lieu de connecter la BD au site, on utilise des données génériques.
+* Code testé : branche `Correction_Bug`, commit `a624d53`, plus la correction de T07.2.
+* Environnement : serveur intégré de PHP 8.5.12, MariaDB 12.3 (conteneur Docker) avec les trois scripts de `BD/` importés.
+* OK : réussi. KO : échec. NT : non testé.
+* Méthode : requêtes envoyées au site sans navigateur ; le JavaScript n'est pas exécuté.
 
 [options="header"]
 |===
 |OK |KO |NT |Total
-|9 |5 |6 |20
+|18 |1 |1 |20
 |===
 
-Évolution depuis le 02/12 : OK 2 , KO 8 , NT 6 (la base existe, les fonctions de compte, panier et commande existent côté code mais ne fonctionnent pas encore totalement avec elle).
-
+Évolution depuis le 13/12 : OK 9 à 18, KO 5 à 1, NT 6 à 1.
 
 == Suivi des versions
 
@@ -29,6 +28,7 @@ Cible : serveur web, PHP et MySQL ; jeu de données issu des scripts SQL du doss
 |2.0 |02/12/2026 |Initialisation
 |2.1 |02/12/2026 |Première exécution sur `main`
 |2.2 |13/12/2026 |Nouvelle exécution sur `main` avec la base de données importée
+|2.3 |28/12/2026 |Nouvelle exécution sur `Correction_Bug` après les corrections
 |===
 
 == US-01 — Découvrir Spinova depuis l'accueil
@@ -40,13 +40,13 @@ Cible : serveur web, PHP et MySQL ; jeu de données issu des scripts SQL du doss
 |T01.1
 |Ouvrir index.php
 |L'accroche, un produit et le menu s'affichent sans erreur PHP
-|Accroche et menu affichés sans erreur PHP. Une image du produit renvoie 404 (`images/toupie-autan-levitation.png`)
+|Accroche et menu affichés sans erreur PHP, images et modèle 3D trouvés
 |OK
 
 |T01.2
 |Cliquer sur le bouton vers le catalogue
 |La page catalogue s'ouvre
-|La page catalogue s'ouvre avec les produits
+|La page catalogue s'ouvre avec les 50 produits
 |OK
 |===
 
@@ -60,13 +60,13 @@ Cible : serveur web, PHP et MySQL ; jeu de données issu des scripts SQL du doss
 |T02.1
 |Cliquer sur la catégorie Initiation
 |Seuls les produits Initiation et le bon compteur s'affichent
-|Le bouton Initiation envoie vers `catalogue.php` : page introuvable (404)
-|KO
+|Adresse de la catégorie vérifiée : 6 produits Initiation et compteur correct. Le clic sur le bouton (JavaScript) reste à essayer dans un navigateur
+|NT
 
 |T02.2
 |Cliquer sur Tout
 |Tous les produits réapparaissent
-|Tout réaffiche le catalogue 
+|Les 50 produits réapparaissent
 |OK
 |===
 
@@ -80,14 +80,14 @@ Cible : serveur web, PHP et MySQL ; jeu de données issu des scripts SQL du doss
 |T03.1
 |Cliquer sur un produit
 |Sa fiche affiche toutes les informations attendues
-|Le lien de la vignette pointe vers `produit.php` : page introuvable. Le bouton « Choisir » envoie vers `route=produit`, route absente du routeur : l'accueil s'affiche
+|La fiche affiche nom, prix, note, description, coloris, matière, stock et modèle 3D. Il manque la marque, la taille, le poids, la vitesse et les dégâts
 |KO
 
 |T03.2
 |Saisir un identifiant inexistant dans l'URL
 |Message « produit introuvable »
-|`route=produit&id=999999` affiche l'accueil, aucun message « produit introuvable »
-|KO
+|Message « Produit introuvable »
+|OK
 |===
 
 == US-04 — Repérer les produits en rupture de stock
@@ -99,14 +99,14 @@ Cible : serveur web, PHP et MySQL ; jeu de données issu des scripts SQL du doss
 |T04.1
 |Afficher un produit de stock 0
 |Mention visible et bouton désactivé
-|Mention « Rupture de stock » visible et bouton désactivé (produit n°29, stock 0 dans la base)
+|Mention « Rupture de stock » visible et bouton désactivé (produit n°29)
 |OK
 
 |T04.2
 |Envoyer l'ajout au panier à la main pour ce produit
 |Le serveur refuse
-|Non vérifiable : l'ajout au panier demande une connexion, impossible (aucune fonction d'ajout côté serveur dans le modèle)
-|NT
+|Refus avec « Stock insuffisant pour ajouter ce produit », panier inchangé
+|OK
 |===
 
 
@@ -119,14 +119,14 @@ Cible : serveur web, PHP et MySQL ; jeu de données issu des scripts SQL du doss
 |T05.1
 |Filtrer de 10 à 20 € et trier par prix croissant
 |Seuls les produits de la fourchette, dans l'ordre
-|La requête de tri est invalide, le site affiche 4 produits provisoires : hors fourchette et non triés
-|KO
+|15 produits entre 10,90 et 19,90 €, triés par prix croissant
+|OK
 
 |T05.2
 |Rechercher « zzzz »
 |Message « 0 produit »
-|La recherche « zzzz » affiche toujours 4 produits provisoires, pas de message « 0 produit »
-|KO
+|« 0 produit » et « Aucun produit ne correspond à votre sélection »
+|OK
 |===
 
 
@@ -139,14 +139,14 @@ Cible : serveur web, PHP et MySQL ; jeu de données issu des scripts SQL du doss
 |T06.1
 |S'inscrire avec des données valides
 |Compte créé
-|Compte créé mais pas encore en BD 
+|Compte créé en base
 |OK
 
 |T06.2
 |S'inscrire avec un e-mail déjà utilisé
 |Refus avec message
-|Erreur, pas encore relié à la BD
-|KO
+|Refus avec un message, aucun second compte. Le message reste général (« Une erreur est survenue lors de l'inscription »)
+|OK
 |===
 
 
@@ -159,14 +159,14 @@ Cible : serveur web, PHP et MySQL ; jeu de données issu des scripts SQL du doss
 |T07.1
 |Se connecter avec un mot de passe faux
 |Message générique, pas de connexion
-|Message générique, pas de connexion
+|Message « Identifiant ou mot de passe incorrect », pas de connexion
 |OK
 
 |T07.2
 |Se déconnecter puis ouvrir Mon compte
 |Redirection vers la connexion
-|Mon compte sans session renvoie vers l'accueil et non vers la connexion
-|KO
+|Mon compte sans session renvoie vers la connexion
+|OK
 |===
 
 
@@ -185,8 +185,8 @@ Cible : serveur web, PHP et MySQL ; jeu de données issu des scripts SQL du doss
 |T08.2
 |Demander plus que le stock
 |Refus avec message
-|Non vérifiable : connexion impossible , aucune saisie de quantité
-|NT
+|Refus avec « Stock insuffisant pour cette quantité », quantité inchangée
+|OK
 |===
 
 
@@ -199,13 +199,13 @@ Cible : serveur web, PHP et MySQL ; jeu de données issu des scripts SQL du doss
 |T09.1
 |Passer une quantité de 1 à 2
 |Le total est mis à jour
-Le total est mis à jour
+|Quantité et total mis à jour
 |OK
 
 |T09.2
 |Supprimer la seule ligne
 |Le panier est vide
-|Le panier est vide 
+|Le panier est vide
 |OK
 |===
 
@@ -219,13 +219,13 @@ Le total est mis à jour
 |T10.1
 |Valider un panier en étant connecté
 |Commande créée au statut devis, stock diminué
-|Non vérifiable : la commande demande une connexion . Aucune commande créée, stock inchangé
-|NT
+|Commande créée en devis puis validée et payée dans la même opération (état final « COMMANDE »), stock diminué de 1
+|OK
 
 |T10.2
 |Valider quand le stock est devenu insuffisant
 |Refus, aucune écriture en base
-|Non vérifiable : la commande demande une connexion
-|NT
+|Refus « Stock insuffisant pour un produit », aucune commande ajoutée, stock inchangé
+|OK
 |===
 

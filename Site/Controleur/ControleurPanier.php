@@ -11,6 +11,11 @@ class ControleurPanier {
 
     public function read(): void {
         $panier = $this->modelePanier->getArticles($_SESSION['user']->getId());
+        if ($panier === null) {
+            $_SESSION['changes_error'] = 'Panier indisponible pour le moment. Réessayez plus tard.';
+            header('Location: index.php?route=home');
+            exit;
+        }
         $totalGeneral = 0.0;
         $articles = $panier->getArticles();
         
@@ -22,22 +27,27 @@ class ControleurPanier {
 
     public function do_ModifierQuantite(): void {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $idProduit = $_POST['id_produit'] ?? null;
-            $nouvelleQuantite = $_POST['quantite'] ?? null;
+            $idProduit = (int) ($_POST['id_produit'] ?? 0);
+            // false si la saisie n'est pas un nombre entier
+            $nouvelleQuantite = filter_var($_POST['quantite'] ?? null, FILTER_VALIDATE_INT);
 
-            if ($idProduit !== null && $nouvelleQuantite !== null) {
+            if ($nouvelleQuantite === false) {
+                $_SESSION['changes_error'] = 'Quantité invalide.';
+            } else {
                 $panier = $this->modelePanier->getArticles($_SESSION['user']->getId());
-                $articles = $panier->getArticles();
-                $quantites = $panier->getQuantites();
+                // Panne : la page panier, où l'on redirige, affichera le message
+                $articles = $panier === null ? [] : $panier->getArticles();
 
                 if (isset($articles[$idProduit])) {
                     if ($nouvelleQuantite > 0) {
-                        $ok = $this->modelePanier->updateQuantite($_SESSION['user']->getId(), $idProduit, $nouvelleQuantite);
+                        $resultat = $this->modelePanier->updateQuantite($_SESSION['user']->getId(), $idProduit, $nouvelleQuantite);
                     } else {
-                        $ok = $this->modelePanier->removeArticle($_SESSION['user']->getId(), $idProduit);
+                        $resultat = $this->modelePanier->removeArticle($_SESSION['user']->getId(), $idProduit) ? 'ok' : 'erreur';
                     }
-                    if ($ok) {
+                    if ($resultat === 'ok') {
                         $_SESSION['changes_ok'] = 'Quantité mise à jour avec succès.';
+                    } elseif ($resultat === 'stock') {
+                        $_SESSION['changes_error'] = 'Stock insuffisant pour cette quantité.';
                     } else {
                         $_SESSION['changes_error'] = 'Erreur lors de la mise à jour de la quantité.';
                     }

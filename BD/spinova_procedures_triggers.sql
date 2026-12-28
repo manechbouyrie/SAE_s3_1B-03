@@ -108,21 +108,19 @@ BEGIN
 END$$
 
 -- Transforme un devis en commande.
--- Tout est dans une transaction : si une etape echoue, rien n'est modifie.
+-- A appeler DANS une transaction : c'est l'appelant qui fait COMMIT ou ROLLBACK,
+-- pour que la validation et le paiement reussissent ou echouent ensemble.
 CREATE PROCEDURE sp_valider_commande(IN p_num INT)
 MODIFIES SQL DATA
 BEGIN
     DECLARE v_user INT;
     DECLARE v_etat VARCHAR(10);
 
-    -- en cas d'erreur : on annule tout (ROLLBACK) et on renvoie l'erreur
+    -- en cas d'erreur : on la renvoie a l'appelant, qui fait le ROLLBACK
     DECLARE EXIT HANDLER FOR SQLEXCEPTION
     BEGIN
-        ROLLBACK;
         RESIGNAL;
     END;
-
-    START TRANSACTION;
 
     SELECT IdUser, Etat INTO v_user, v_etat
     FROM Commande WHERE numeroCommande = p_num FOR UPDATE;
@@ -146,8 +144,6 @@ BEGIN
     -- ce UPDATE declenche le trigger trg_commande_validee
     UPDATE Commande SET Etat = 'COMMANDE', DateCommande = NOW()
     WHERE numeroCommande = p_num;
-
-    COMMIT;
 END$$
 
 -- Enregistre le paiement complet d'une commande

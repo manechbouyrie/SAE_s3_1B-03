@@ -34,19 +34,15 @@ $rechercheUtilisateur = htmlspecialchars($_GET['q_utilisateur'] ?? '', ENT_QUOTE
             <form action="index.php?route=control_pannel&action=ajouter_produit" method="post">
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="prod-id">ID Produit</label>
-                        <input type="number" id="prod-id" name="Id" required>
-                    </div>
-                    <div class="form-group">
                         <label for="prod-nom">Nom</label>
-                        <input type="text" id="prod-nom" name="nom" required>
+                        <input type="text" id="prod-nom" name="nom" maxlength="150" required>
                     </div>
                 </div>
 
                 <div class="form-row">
                     <div class="form-group">
                         <label for="prod-prix">Prix (€)</label>
-                        <input type="number" step="0.01" min="0" id="prod-prix" name="prix" required>
+                        <input type="number" step="0.01" min="0.01" max="999999.99" id="prod-prix" name="prix" required>
                     </div>
                     <div class="form-group">
                         <label for="prod-stock">Stock</label>
@@ -69,34 +65,49 @@ $rechercheUtilisateur = htmlspecialchars($_GET['q_utilisateur'] ?? '', ENT_QUOTE
                     </div>
                     <div class="form-group">
                         <label for="prod-coloris">Coloris</label>
-                        <input type="text" id="prod-coloris" name="Coloris">
+                        <input type="text" id="prod-coloris" name="Coloris" maxlength="50" required>
                     </div>
                 </div>
 
                 <div class="form-row">
                     <div class="form-group">
                         <label for="prod-matiere">Matière</label>
-                        <input type="text" id="prod-matiere" name="Matiere">
+                        <input type="text" id="prod-matiere" name="Matiere" maxlength="60">
                     </div>
                     <div class="form-group">
-                        <label for="prod-date">Date d'ajout</label>
-                        <input type="date" id="prod-date" name="DteAjout" value="<?= date('Y-m-d') ?>" required>
+                        <label for="prod-taille">Taille</label>
+                        <input type="text" id="prod-taille" name="taille" maxlength="30" placeholder="Ex. 5 cm">
                     </div>
                 </div>
 
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="prod-nbr-achat">Nombre d'achats</label>
-                        <input type="number" min="0" id="prod-nbr-achat" name="NbrAchat" value="0">
+                        <label for="prod-poids">Poids (g)</label>
+                        <input type="number" step="0.1" min="0.1" max="999999.9" id="prod-poids" name="poids">
                     </div>
                     <div class="form-group">
-                        <label for="prod-note">Note (/5)</label>
-                        <input type="number" step="0.1" min="0" max="5" id="prod-note" name="Note">
+                        <label for="prod-vitesse">Vitesse (0 à 10)</label>
+                        <input type="number" min="0" max="10" id="prod-vitesse" name="vitesse">
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-degats">Dégâts (0 à 10)</label>
+                        <input type="number" min="0" max="10" id="prod-degats" name="degats">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="prod-stock-min">Stock minimum (alerte)</label>
+                        <input type="number" min="0" id="prod-stock-min" name="stockMin" value="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-stock-max">Stock maximum</label>
+                        <input type="number" min="0" id="prod-stock-max" name="stockMax" value="10000" required>
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label for="prod-commentaire">Commentaire</label>
+                    <label for="prod-commentaire">Description</label>
                     <textarea id="prod-commentaire" name="Commentaire"></textarea>
                 </div>
 
@@ -112,12 +123,12 @@ $rechercheUtilisateur = htmlspecialchars($_GET['q_utilisateur'] ?? '', ENT_QUOTE
                 <form action="index.php?route=control_pannel&action=ajouter_categorie" method="post">
                     <div class="form-group">
                         <label for="nom-categorie">Nom de la catégorie</label>
-                        <input type="text" id="nom-categorie" name="NomCategorie" placeholder="Ex. Électronique, Maison..." required>
+                        <input type="text" id="nom-categorie" name="NomCategorie" maxlength="100" placeholder="Ex. Toupies junior" required>
                     </div>
                     <div class="form-group">
-                        <label for="prod-categorie">Catégorie parente</label>
-                        <select id="prod-categorie" name="NomCategorie" required>
-                            <option value="">-- Choisir --</option>
+                        <label for="parent-categorie">Catégorie parente (facultative)</label>
+                        <select id="parent-categorie" name="ParentCategorie">
+                            <option value="">-- Aucune (catégorie principale) --</option>
                             <?php foreach ($categories as $cat): ?>
                                 <?php $nomCat = is_array($cat) ? ($cat['NomCategorie'] ?? $cat['nom'] ?? '') : (string)$cat; ?>
                                 <option value="<?= htmlspecialchars($nomCat, ENT_QUOTES, 'UTF-8') ?>">
@@ -126,7 +137,6 @@ $rechercheUtilisateur = htmlspecialchars($_GET['q_utilisateur'] ?? '', ENT_QUOTE
                             <?php endforeach; ?>
                         </select>
                     </div>
-                    <div class="form-group">
                     <button type="submit" class="btn">Ajouter la catégorie</button>
                 </form>
             </section>
@@ -184,12 +194,8 @@ $rechercheUtilisateur = htmlspecialchars($_GET['q_utilisateur'] ?? '', ENT_QUOTE
                     <h3>Créer un regroupement (Regroupement)</h3>
                     <form action="index.php?route=control_pannel&action=creer_regroupement" method="post">
                         <div class="form-group">
-                            <label for="id-regroupement">ID Regroupement</label>
-                            <input type="number" id="id-regroupement" name="IdRegroupement" required>
-                        </div>
-                        <div class="form-group">
                             <label for="libelle-regroupement">Libellé</label>
-                            <input type="text" id="libelle-regroupement" name="libelle" placeholder="Ex. Pack Découverte, Collection Hiver" required>
+                            <input type="text" id="libelle-regroupement" name="libelle" maxlength="60" placeholder="Ex. Pack Découverte, Collection Hiver" required>
                         </div>
                         <button type="submit" class="btn">Créer le regroupement</button>
                     </form>

@@ -59,7 +59,7 @@ case 'compte' : if ($session) {
     $ctrlCompte = new ControleurCompte(); $ctrlCompte->read();
 }
 else {
-    header('Location: index.php?route=home');
+    header('Location: index.php?route=connexion');
     exit;
 }
 break;

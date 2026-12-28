@@ -31,28 +31,10 @@ class modelePanier {
 
                 return $panier;
             } catch (PDOException $e) {
-                foreach ($this->getPlaceholderItems() as $item) {
-                    $panier->ajouterArticle($item, 1);
-                }
-                return $panier;
+                error_log('Erreur lecture panier : ' . $e->getMessage());
             }
-            return null;
         }
-        foreach ($this->getPlaceholderItems() as $item) {
-                    $panier->ajouterArticle($item, 1);
-                }
-                return $panier;
-        return $panier;
-    }
-
-    private function getPlaceholderItems(){
-        return [
-            new Produit(1, 'Ballon d’entraînement', 24.90, 'Initiation', 'Bleu / Rose', 'Un ballon souple idéal pour débuter.', '2026-01-15', 'PVC', 18, 4.8, 12),
-            new Produit(2, 'Ruban compétition 6 m', 18.50, 'Competition', 'Rose', 'Ruban léger pour les enchaînements.', '2026-02-02', 'Satin', 11, 4.6, 8),
-            new Produit(3, 'Corde de gymnastique', 12.90, 'Initiation', 'Jaune', 'Corde facile à ajuster pour l’entraînement.', '2026-02-12', 'Nylon', 24, 4.5, 15),
-            new Produit(4, 'Massues de gymnastique', 29.90, 'Collection', 'Violet', 'Paire de massues équilibrées et résistantes.', '2026-03-01', 'Plastique', 9, 4.7, 6),
-            new Produit(5, 'Housse de transport', 14.90, 'Accessoires', 'Noir', 'Housse pratique pour transporter vos accessoires.', '2026-03-10', 'Polyester', 7, 4.4, 10),
-        ];
+        return null;
     }
 
     // Renvoie 'ok', 'stock' (pas assez de stock), 'introuvable' ou 'erreur'
@@ -107,28 +89,28 @@ class modelePanier {
         }
     }
 
+    // Renvoie 'ok', 'stock' (pas assez de stock) ou 'erreur'
     function updateQuantite($userId, $idProduit, $nouvelleQuantite) {
         global $conn;
         include_once __DIR__ . '/../include/connect.inc.php';
 
-        if ($conn instanceof PDO) {
-            try {
-                if ($nouvelleQuantite > 0) {
-                    $req = 'UPDATE LignePanier SET qte = :quantite WHERE IdPanier = (SELECT IdPanier FROM Panier WHERE IdUser = :IdUser) AND IdProduit = :IdProduit;';
-                    $res = $conn->prepare($req);
-                    $res->execute([':quantite' => $nouvelleQuantite, ':IdUser' => $userId, ':IdProduit' => $idProduit]);
-                } else {
-                    $req = 'DELETE FROM LignePanier WHERE IdPanier = (SELECT IdPanier FROM Panier WHERE IdUser = :IdUser) AND IdProduit = :IdProduit;';
-                    $res = $conn->prepare($req);
-                    $res->execute([':IdUser' => $userId, ':IdProduit' => $idProduit]);
-                }
-                return true;
-            }  catch (PDOException $e) {
-                error_log('Erreur panier : ' . $e->getMessage());
-                return false;
-            }
+        if (!($conn instanceof PDO)) {
+            return 'erreur';
         }
-        return true;
+        try {
+            $res = $conn->prepare('SELECT Stock FROM Produit WHERE IdProduit = :id;');
+            $res->execute([':id' => $idProduit]);
+            if ($nouvelleQuantite > (int) $res->fetchColumn()) {
+                return 'stock';
+            }
+
+            $req = 'UPDATE LignePanier SET qte = :quantite WHERE IdPanier = (SELECT IdPanier FROM Panier WHERE IdUser = :IdUser) AND IdProduit = :IdProduit;';
+            $conn->prepare($req)->execute([':quantite' => $nouvelleQuantite, ':IdUser' => $userId, ':IdProduit' => $idProduit]);
+            return 'ok';
+        } catch (PDOException $e) {
+            error_log('Erreur panier : ' . $e->getMessage());
+            return 'erreur';
+        }
     }
 
     function removeArticle($userId, $idProduit) {
