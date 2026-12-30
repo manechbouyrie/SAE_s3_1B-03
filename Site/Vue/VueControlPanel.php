@@ -15,8 +15,10 @@ $utilisateurs = $utilisateurs ?? [];
 $rechercheUtilisateur = htmlspecialchars($_GET['q_utilisateur'] ?? '', ENT_QUOTES, 'UTF-8');
 ?>
 
+<link rel="stylesheet" href="CSS/compte.css">
+<link rel="stylesheet" href="CSS/control-panel.css">
 <body>
-<div class="container">
+<div class="container control-panel">
     <h1>Panneau de contrôle</h1>
 
     <?php if (!empty($message)): ?>
@@ -158,12 +160,14 @@ $rechercheUtilisateur = htmlspecialchars($_GET['q_utilisateur'] ?? '', ENT_QUOTE
 
                 <?php if ($rechercheUtilisateur !== ''): ?>
                     <?php if (!empty($utilisateurs)): ?>
+                        <div class="table-defilement">
                         <table>
                             <thead>
                                 <tr>
                                     <th>ID</th>
                                     <th>Utilisateur</th>
                                     <th>E-mail</th>
+                                    <th>Action</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -172,10 +176,17 @@ $rechercheUtilisateur = htmlspecialchars($_GET['q_utilisateur'] ?? '', ENT_QUOTE
                                         <td><?= htmlspecialchars((string)($user['id'] ?? $user['Id'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
                                         <td><?= htmlspecialchars((string)($user['nom'] ?? $user['pseudo'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
                                         <td><?= htmlspecialchars((string)($user['email'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                                        <td>
+                                            <form class="form-suppression-utilisateur" action="index.php?route=supprimer_utilisateur" method="post">
+                                                <input type="hidden" name="IdUser" value="<?= (int) ($user['id'] ?? 0) ?>">
+                                                <button class="compte-btn compte-btn--danger" type="submit">Supprimer</button>
+                                            </form>
+                                        </td>
                                     </tr>
                                 <?php endforeach; ?>
                             </tbody>
                         </table>
+                        </div>
                     <?php else: ?>
                         <p class="muted" style="margin-top: 0.75rem;">Aucun utilisateur trouvé pour « <?= $rechercheUtilisateur ?> ».</p>
                     <?php endif; ?>
@@ -318,4 +329,48 @@ $rechercheUtilisateur = htmlspecialchars($_GET['q_utilisateur'] ?? '', ENT_QUOTE
         </section>
     </div>
 </div>
+
+<div class="modale" id="modale-suppression" role="dialog" aria-modal="true" aria-labelledby="modale-titre">
+    <div class="modale-contenu">
+        <h3 class="modale-titre" id="modale-titre">Confirmer la suppression</h3>
+        <p class="modale-texte">Cette action est irréversible. Voulez-vous vraiment supprimer cet utilisateur ?</p>
+        <div class="modale-actions">
+            <button class="compte-btn compte-btn--secondary" type="button" id="annuler-suppression">Annuler</button>
+            <button class="compte-btn compte-btn--danger-solid" type="button" id="confirmer-suppression">Oui, supprimer</button>
+        </div>
+    </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const modale = document.getElementById("modale-suppression");
+    // Formulaire en attente de confirmation (un par ligne du tableau)
+    let formulaire = null;
+
+    document.querySelectorAll(".form-suppression-utilisateur").forEach((form) => {
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        formulaire = form;
+        modale.classList.add("is-open");
+      });
+    });
+
+    document.getElementById("annuler-suppression").addEventListener("click", () => {
+      modale.classList.remove("is-open");
+    });
+
+    modale.addEventListener("click", (event) => {
+      if (event.target === modale) {
+        modale.classList.remove("is-open");
+      }
+    });
+
+    document.getElementById("confirmer-suppression").addEventListener("click", () => {
+      modale.classList.remove("is-open");
+      if (formulaire) {
+        formulaire.submit();
+      }
+    });
+  });
+</script>
 </body>

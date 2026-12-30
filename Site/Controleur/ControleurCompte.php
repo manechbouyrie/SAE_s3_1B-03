@@ -183,7 +183,7 @@ class ControleurCompte {
             exit;
         } else {
             $_SESSION['changes_error'] = $resultat === 'commandes'
-                ? 'Ce compte a des commandes : il ne peut pas être supprimé.'
+                ? 'Ce compte a des commandes en cours : il ne peut pas être supprimé.'
                 : 'Une erreur est survenue lors de la suppression du compte.';
             header('Location: index.php?route=compte');
             exit;

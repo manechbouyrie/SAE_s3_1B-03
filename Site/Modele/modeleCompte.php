@@ -61,11 +61,28 @@ class modeleCompte {
         include_once __DIR__ . '/../include/connect.inc.php';
         if (!($conn instanceof PDO)) { return 'erreur'; }
         try {
-            // Panier, adresses et carte sont supprimés par la base (ON DELETE CASCADE)
+            $conn->beginTransaction();
+
+            // Verrouille le client : aucune commande ne peut être créée pendant la vérification
+            $res = $conn->prepare('SELECT IdUser FROM `User` WHERE IdUser = :id FOR UPDATE;');
+            $res->execute([':id' => $userId]);
+
+            $res = $conn->prepare("SELECT COUNT(*) FROM Commande WHERE IdUser = :id AND Etat NOT IN ('LIVRE', 'FINI');");
+            $res->execute([':id' => $userId]);
+            if ($res->fetchColumn() > 0) {
+                $conn->rollBack();
+                return 'commandes';
+            }
+
+            // Panier, adresses et carte partent en cascade ; les commandes terminées restent, sans client
             $res = $conn->prepare('DELETE FROM `User` WHERE IdUser = :id;');
             $res->execute([':id' => $userId]);
+            $conn->commit();
             return 'ok';
         } catch (PDOException $e) {
+            if ($conn->inTransaction()) {
+                $conn->rollBack();
+            }
             // 23000 : la clé étrangère des commandes bloque la suppression
             if ($e->getCode() === '23000') { return 'commandes'; }
             error_log('Erreur suppression compte : ' . $e->getMessage());

@@ -1,0 +1,208 @@
+/* ==========================================================================
+   Charte graphique Spinova — Panneau de contrôle (VueControlPanel.php)
+   Mêmes cartes, champs et boutons que la page Mon compte.
+   Tout est préfixé par .control-panel : l'en-tête utilise aussi .container.
+   ========================================================================== */
+
+.control-panel {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 3rem;
+    box-sizing: border-box;
+    font-family: var(--spinova-font-body);
+}
+
+.control-panel *,
+.control-panel *::before,
+.control-panel *::after {
+    box-sizing: border-box;
+}
+
+.control-panel h1 {
+    margin: 0 0 1.5rem;
+    font-family: var(--spinova-font-display);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -0.01em;
+}
+
+.control-panel h2,
+.control-panel h3 {
+    margin: 0 0 1rem;
+    font-family: var(--spinova-font-display);
+    font-size: 1.15rem;
+    font-weight: 800;
+    font-style: italic;
+}
+
+.control-panel h3 {
+    font-size: 1rem;
+    color: var(--spinova-cyan);
+}
+
+.control-panel .muted {
+    margin: 0 0 1rem;
+    color: var(--spinova-gris-bleu);
+}
+
+/* Grilles de cartes */
+.control-panel .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    align-items: start;
+    gap: 1.25rem;
+}
+
+.control-panel .panel,
+.control-panel .sub-box {
+    min-width: 0;
+    padding: 1.5rem;
+    border: 1px solid var(--spinova-border);
+    border-radius: var(--spinova-radius-md);
+}
+
+.control-panel .panel {
+    background-color: var(--spinova-nuit-elevated);
+}
+
+.control-panel .sub-box {
+    background-color: var(--spinova-nuit-card);
+}
+
+.control-panel .panel--wide {
+    grid-column: 1 / -1;
+}
+
+/* Formulaires */
+.control-panel form:not(.search-bar, .form-suppression-utilisateur) {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.control-panel .form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.control-panel .form-row > .form-group {
+    flex: 1 1 9rem;
+}
+
+.control-panel .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.control-panel input,
+.control-panel select,
+.control-panel textarea {
+    width: 100%;
+    padding: 0.7rem 0.75rem;
+    border: 1px solid var(--spinova-border);
+    border-radius: var(--spinova-radius-sm);
+    background-color: var(--spinova-nuit);
+    color: var(--spinova-blanc);
+    color-scheme: dark;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 400;
+    transition: border-color 0.15s ease;
+}
+
+.control-panel textarea {
+    min-height: 6rem;
+    resize: vertical;
+}
+
+.control-panel input:hover,
+.control-panel select:hover,
+.control-panel textarea:hover {
+    border-color: var(--spinova-cyan);
+}
+
+.control-panel input:focus-visible,
+.control-panel select:focus-visible,
+.control-panel textarea:focus-visible {
+    border-color: var(--spinova-focus);
+    outline: 2px solid var(--spinova-focus);
+    outline-offset: 2px;
+}
+
+/* Action principale : cyan, comme Mon compte */
+.control-panel .btn {
+    padding: 0.7rem 1.25rem;
+    border: 1px solid transparent;
+    border-radius: var(--spinova-radius-pill);
+    background-color: var(--spinova-cyan);
+    color: var(--spinova-nuit);
+    font: inherit;
+    font-weight: 700;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.control-panel .btn:hover {
+    background-color: var(--spinova-cyan-hover);
+    transform: translateY(-1px);
+}
+
+.control-panel .btn:focus-visible {
+    outline: 2px solid var(--spinova-focus);
+    outline-offset: 3px;
+}
+
+/* Recherche et liste des utilisateurs */
+.control-panel .search-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.control-panel .search-bar input[type="search"] {
+    flex: 1 1 12rem;
+    width: auto;
+}
+
+/* Le tableau défile seul sur petit écran au lieu d'élargir la page */
+.control-panel .table-defilement {
+    margin-top: 1rem;
+    overflow-x: auto;
+}
+
+.control-panel table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.control-panel th,
+.control-panel td {
+    padding: 0.6rem 0.5rem;
+    border-bottom: 1px solid var(--spinova-border);
+}
+
+.control-panel th {
+    font-size: 0.85rem;
+    color: var(--spinova-gris-bleu);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .control-panel input,
+    .control-panel select,
+    .control-panel textarea,
+    .control-panel .btn {
+        transition: none;
+    }
+
+    .control-panel .btn:hover {
+        transform: none;
+    }
+}

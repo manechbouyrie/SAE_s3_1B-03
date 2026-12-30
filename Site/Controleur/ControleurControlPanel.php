@@ -209,5 +209,39 @@ class ControleurControlPanel {
         header('Location: index.php?route=control-panel');
         exit;
     }
+
+    public function supprimer_utilisateur(){
+        if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
+            header('Location: index.php?route=control-panel');
+            exit;
+        }
+
+        $idUser = trim($_POST['IdUser'] ?? '');
+
+        if (!ctype_digit($idUser)) {
+            $_SESSION['changes_error'] = 'Utilisateur invalide.';
+            header('Location: index.php?route=control-panel');
+            exit;
+        }
+
+        // Supprimer son propre compte client laisserait une session sans utilisateur
+        if ((int) $idUser === (int) $_SESSION['user']->getId()) {
+            $_SESSION['changes_error'] = 'Vous ne pouvez pas supprimer le compte avec lequel vous êtes connecté.';
+            header('Location: index.php?route=control-panel');
+            exit;
+        }
+
+        $resultat = $this->modeleControlPanel->supprimer_utilisateur($idUser);
+
+        if ($resultat === 'ok') {
+            $_SESSION['changes_ok'] = "L'utilisateur a été supprimé.";
+        } else {
+            $_SESSION['changes_error'] = $resultat === 'commandes'
+                ? 'Ce compte a des commandes en cours : il ne peut pas être supprimé.'
+                : "L'utilisateur n'a pas pu être supprimé.";
+        }
+        header('Location: index.php?route=control-panel');
+        exit;
+    }
 }
 ?>

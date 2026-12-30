@@ -127,13 +127,13 @@ CREATE TABLE LignePanier (
 
 CREATE TABLE Commande (
     numeroCommande INT AUTO_INCREMENT PRIMARY KEY,
-    IdUser         INT NOT NULL,
+    IdUser         INT NULL,
     DateCommande   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     Etat           ENUM('DEVIS','COMMANDE','PREPARE','LIVRE','FINI') NOT NULL,
     AdrLivraison   VARCHAR(255) NOT NULL,
     AdrFacturation VARCHAR(255) NOT NULL,
     Contact        VARCHAR(100) NOT NULL,
-    CONSTRAINT fk_commande_user FOREIGN KEY (IdUser) REFERENCES `User`(IdUser)
+    CONSTRAINT fk_commande_user FOREIGN KEY (IdUser) REFERENCES `User`(IdUser) ON DELETE SET NULL
 );
 
 CREATE TABLE LigneCommande (

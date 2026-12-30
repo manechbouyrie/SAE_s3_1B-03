@@ -263,6 +263,14 @@ else {
     exit;
 }
 break;
+case 'supprimer_utilisateur' : if ($session && isset($_SESSION['admin']) && $_SESSION['admin']=='yes') {
+    $ctrlControlPanel = new ControleurControlPanel(); $ctrlControlPanel->supprimer_utilisateur();
+}
+else {
+    header('Location: index.php?route=home');
+    exit;
+}
+break;
 default : $ctrlHome = new ControleurHome();$ctrlHome->read();
 }
 }
