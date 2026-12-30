@@ -31,7 +31,7 @@ $rechercheUtilisateur = htmlspecialchars($_GET['q_utilisateur'] ?? '', ENT_QUOTE
         <!-- 1. FORMULAIRE AJOUTER UN PRODUIT -->
         <section class="panel">
             <h2>Ajouter un produit</h2>
-            <form action="index.php?route=control_pannel&action=ajouter_produit" method="post">
+            <form action="index.php?route=ajouter_produit" method="post">
                 <div class="form-row">
                     <div class="form-group">
                         <label for="prod-nom">Nom</label>
@@ -120,7 +120,7 @@ $rechercheUtilisateur = htmlspecialchars($_GET['q_utilisateur'] ?? '', ENT_QUOTE
             <!-- 2. FORMULAIRE AJOUTER UNE CATÉGORIE -->
             <section class="panel" style="margin-bottom: 1.5rem;">
                 <h2>Ajouter une catégorie</h2>
-                <form action="index.php?route=control_pannel&action=ajouter_categorie" method="post">
+                <form action="index.php?route=ajouter_categorie" method="post">
                     <div class="form-group">
                         <label for="nom-categorie">Nom de la catégorie</label>
                         <input type="text" id="nom-categorie" name="NomCategorie" maxlength="100" placeholder="Ex. Toupies junior" required>
@@ -145,7 +145,7 @@ $rechercheUtilisateur = htmlspecialchars($_GET['q_utilisateur'] ?? '', ENT_QUOTE
             <section class="panel">
                 <h2>Rechercher un utilisateur</h2>
                 <form action="index.php" method="get" class="search-bar">
-                    <input type="hidden" name="route" value="control_pannel">
+                    <input type="hidden" name="route" value="control-panel">
                     <input
                         type="search"
                         name="q_utilisateur"
@@ -192,7 +192,7 @@ $rechercheUtilisateur = htmlspecialchars($_GET['q_utilisateur'] ?? '', ENT_QUOTE
                 <!-- Regroupement (IdRegroupement, libelle) -->
                 <div class="sub-box">
                     <h3>Créer un regroupement (Regroupement)</h3>
-                    <form action="index.php?route=control_pannel&action=creer_regroupement" method="post">
+                    <form action="index.php?route=creer_regroupement" method="post">
                         <div class="form-group">
                             <label for="libelle-regroupement">Libellé</label>
                             <input type="text" id="libelle-regroupement" name="libelle" maxlength="60" placeholder="Ex. Pack Découverte, Collection Hiver" required>
@@ -204,7 +204,7 @@ $rechercheUtilisateur = htmlspecialchars($_GET['q_utilisateur'] ?? '', ENT_QUOTE
                 <!-- ProduitRegroupement (#IdProduit, #IdRegroupement) -->
                 <div class="sub-box">
                     <h3>Associer un produit à un regroupement (ProduitRegroupement)</h3>
-                    <form action="index.php?route=control_pannel&action=lier_produit_regroupement" method="post">
+                    <form action="index.php?route=lier_produit_regroupement" method="post">
                         <div class="form-group">
                             <label for="pr-id-produit">Produit (#IdProduit)</label>
                             <select id="pr-id-produit" name="IdProduit" required>
@@ -238,7 +238,7 @@ $rechercheUtilisateur = htmlspecialchars($_GET['q_utilisateur'] ?? '', ENT_QUOTE
                 <!-- Composition (#IdPack, #IdProduit, qte) -->
                 <div class="sub-box">
                     <h3>Composer un pack (Composition)</h3>
-                    <form action="index.php?route=control_pannel&action=ajouter_composition" method="post">
+                    <form action="index.php?route=ajouter_composition" method="post">
                         <div class="form-group">
                             <label for="comp-id-pack">Pack (#IdPack)</label>
                             <select id="comp-id-pack" name="IdPack" required>
@@ -280,7 +280,7 @@ $rechercheUtilisateur = htmlspecialchars($_GET['q_utilisateur'] ?? '', ENT_QUOTE
                 <!-- ProduitApparente (#IdProduit1, #IdProduit2) -->
                 <div class="sub-box">
                     <h3>Lier deux produits apparentés (ProduitApparente)</h3>
-                    <form action="index.php?route=control_pannel&action=lier_produits_apparentes" method="post">
+                    <form action="index.php?route=lier_produits_apparentes" method="post">
                         <div class="form-group">
                             <label for="app-id-produit1">Produit 1 (#IdProduit1)</label>
                             <select id="app-id-produit1" name="IdProduit1" required>

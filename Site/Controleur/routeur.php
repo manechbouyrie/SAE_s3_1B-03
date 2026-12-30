@@ -215,6 +215,54 @@ else {
     exit;
 }
 break;
+case 'ajouter_produit' : if ($session && isset($_SESSION['admin']) && $_SESSION['admin']=='yes') {
+    $ctrlControlPanel = new ControleurControlPanel(); $ctrlControlPanel->ajouter_produit();
+}
+else {
+    header('Location: index.php?route=home');
+    exit;
+}
+break;
+case 'ajouter_categorie' : if ($session && isset($_SESSION['admin']) && $_SESSION['admin']=='yes') {
+    $ctrlControlPanel = new ControleurControlPanel(); $ctrlControlPanel->ajouter_categorie();
+}
+else {
+    header('Location: index.php?route=home');
+    exit;
+}
+break;
+case 'creer_regroupement' : if ($session && isset($_SESSION['admin']) && $_SESSION['admin']=='yes') {
+    $ctrlControlPanel = new ControleurControlPanel(); $ctrlControlPanel->creer_regroupement();
+}
+else {
+    header('Location: index.php?route=home');
+    exit;
+}
+break;
+case 'lier_produit_regroupement' : if ($session && isset($_SESSION['admin']) && $_SESSION['admin']=='yes') {
+    $ctrlControlPanel = new ControleurControlPanel(); $ctrlControlPanel->lier_produit_regroupement();
+}
+else {
+    header('Location: index.php?route=home');
+    exit;
+}
+break;
+case 'ajouter_composition' : if ($session && isset($_SESSION['admin']) && $_SESSION['admin']=='yes') {
+    $ctrlControlPanel = new ControleurControlPanel(); $ctrlControlPanel->ajouter_composition();
+}
+else {
+    header('Location: index.php?route=home');
+    exit;
+}
+break;
+case 'lier_produits_apparentes' : if ($session && isset($_SESSION['admin']) && $_SESSION['admin']=='yes') {
+    $ctrlControlPanel = new ControleurControlPanel(); $ctrlControlPanel->lier_produits_apparentes();
+}
+else {
+    header('Location: index.php?route=home');
+    exit;
+}
+break;
 default : $ctrlHome = new ControleurHome();$ctrlHome->read();
 }
 }
