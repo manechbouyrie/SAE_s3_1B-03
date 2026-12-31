@@ -13,6 +13,7 @@ require_once 'Controleur/ControleurCommande.php';
 require_once 'Controleur/ControleurLivraison.php';
 require_once 'Controleur/ControleurModePaiment.php';
 require_once 'Controleur/ControleurControlPanel.php';
+require_once 'Controleur/ControleurHistorique.php';
 Class Routeur {
 public function RouterRequete() {
 if(isset($_SESSION['acces']) && $_SESSION['acces'] == 'yes'){
@@ -102,16 +103,14 @@ case 'do-modifier-quantite-panier' : if ($session) {
     $ctrlPanier = new ControleurPanier(); $ctrlPanier->do_ModifierQuantite();
 }
 else {
-    header('Location: index.php?route=connexion');
-    exit;
+    $ctrlPanier = new ControleurPanier(); $ctrlPanier->do_ModifierQuantiteNotConnected();
 }
 break;
 case 'do-supprimer-panier' : if ($session) {
     $ctrlPanier = new ControleurPanier(); $ctrlPanier->do_SupprimerArticle();
 }
 else {
-    header('Location: index.php?route=connexion');
-    exit;
+    $ctrlPanier = new ControleurPanier(); $ctrlPanier->do_SupprimerArticleNotConnected();
 }
 break;
 case 'do-ajouter-panier' : if ($session) {
@@ -123,6 +122,13 @@ else {
 break;
 case 'do-vider-panier' : if ($session) {
     $ctrlPanier = new ControleurPanier(); $ctrlPanier->do_ViderPanier();
+}
+else {
+    $ctrlPanier = new ControleurPanier(); $ctrlPanier->do_ViderPanierNotConnected();
+}
+break;
+case 'commandes' : if ($session) {
+    $ctrlHistorique = new ControleurHistorique(); $ctrlHistorique->read();
 }
 else {
     header('Location: index.php?route=connexion');

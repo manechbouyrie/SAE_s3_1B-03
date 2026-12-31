@@ -118,7 +118,7 @@ class ControleurPanier {
                 $_SESSION['changes_error'] = 'Erreur lors de l\'ajout au panier.';
             }
         }
-        header('Location: index.php?route=panier');
+        header('Location: index.php?route=catalogue');
         exit;
     }
 
@@ -140,7 +140,66 @@ class ControleurPanier {
                 $_SESSION['changes_ok'] = 'Produit ajouté au panier.';
             }
         }
+        header('Location: index.php?route=catalogue');
+        exit;
+    }
+
+    public function do_ModifierQuantiteNotConnected(): void {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $idProduit = (int) ($_POST['id_produit'] ?? 0);
+            // false si la saisie n'est pas un nombre entier
+            $nouvelleQuantite = filter_var($_POST['quantite'] ?? null, FILTER_VALIDATE_INT);
+
+            if ($nouvelleQuantite === false) {
+                $_SESSION['changes_error'] = 'Quantité invalide.';
+            } elseif (isset($_SESSION['panier']) && isset($_SESSION['panier']->getArticles()[$idProduit])) {
+                $articles = $_SESSION['panier']->getArticles();
+                $quantites = $_SESSION['panier']->getQuantites();
+                // Le stock est relu en base : celui gardé en session peut être ancien
+                $produit = $this->modelePanier->getProduitById($idProduit);
+
+                if ($nouvelleQuantite <= 0) {
+                    unset($articles[$idProduit], $quantites[$idProduit]);
+                    $_SESSION['changes_ok'] = 'Quantité mise à jour avec succès.';
+                } elseif ($produit === null) {
+                    $_SESSION['changes_error'] = 'Erreur lors de la mise à jour de la quantité.';
+                } elseif ($nouvelleQuantite > (int) $produit->getStock()) {
+                    $_SESSION['changes_error'] = 'Stock insuffisant pour cette quantité.';
+                } else {
+                    $quantites[$idProduit] = $nouvelleQuantite;
+                    $_SESSION['changes_ok'] = 'Quantité mise à jour avec succès.';
+                }
+                $_SESSION['panier']->setArticles($articles);
+                $_SESSION['panier']->setQuantites($quantites);
+            }
+        }
         header('Location: index.php?route=panier');
+        exit;
+    }
+
+    public function do_SupprimerArticleNotConnected(): void {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $idProduit = (int) ($_POST['id_produit'] ?? 0);
+
+            if (isset($_SESSION['panier'])) {
+                $articles = $_SESSION['panier']->getArticles();
+                $quantites = $_SESSION['panier']->getQuantites();
+                unset($articles[$idProduit], $quantites[$idProduit]);
+                $_SESSION['panier']->setArticles($articles);
+                $_SESSION['panier']->setQuantites($quantites);
+                $_SESSION['changes_ok'] = 'Article supprimé avec succès.';
+            }
+        }
+        header('Location: index.php?route=panier');
+        exit;
+    }
+
+    public function do_ViderPanierNotConnected(): void {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            unset($_SESSION['panier']);
+            $_SESSION['changes_ok'] = 'Panier vidé avec succès.';
+        }
+        header('Location: index.php?route=home');
         exit;
     }
 }
