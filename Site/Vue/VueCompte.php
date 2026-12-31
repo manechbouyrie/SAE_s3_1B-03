@@ -44,7 +44,7 @@
 
   <div class="actions">
     <a class="compte-btn compte-btn--primary" href="index.php?route=panier">Aller au panier</a>
-    <a class="compte-btn compte-btn--secondary" href="index.php?route=historique">Historique des commandes</a>
+    <a class="compte-btn compte-btn--secondary" href="index.php?route=commandes">Historique des commandes</a>
   </div>
 
   <form class="compte-card compte-form" id="formulaire-modif" action="index.php?route=do-modif-compte" method="POST">

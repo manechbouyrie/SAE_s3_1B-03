@@ -1,0 +1,118 @@
+/* ==========================================================================
+   Charte graphique Spinova — Page Mes commandes (VueHistorique.php)
+   Variables (couleurs, rayons, polices) définies dans header.css
+   ========================================================================== */
+
+#historique {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+  box-sizing: border-box;
+}
+
+#historique h1 {
+  margin: 0;
+  font-family: var(--spinova-font-display);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.01em;
+  color: var(--spinova-blanc);
+}
+
+.historique-carte,
+.historique-vide {
+  padding: 1.25rem 1.5rem;
+  background-color: var(--spinova-nuit-card);
+  border: 1px solid var(--spinova-border);
+  border-radius: var(--spinova-radius-md);
+  color: var(--spinova-blanc);
+}
+
+.historique-vide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.historique-entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.historique-entete h2 {
+  margin: 0;
+  font-family: var(--spinova-font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  font-style: italic;
+}
+
+.historique-etat {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--spinova-cyan);
+  border-radius: var(--spinova-radius-pill);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--spinova-cyan);
+}
+
+.historique-infos {
+  margin: 0.5rem 0 1rem;
+  font-size: 0.92rem;
+  color: var(--spinova-gris-bleu);
+}
+
+.historique-lignes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.historique-lignes li,
+.historique-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--spinova-border);
+}
+
+.historique-total {
+  margin: 0;
+  padding-bottom: 0;
+  font-size: 1.1rem;
+}
+
+.historique-montant {
+  white-space: nowrap;
+}
+
+.historique-btn {
+  padding: 0.7rem 1.25rem;
+  border-radius: var(--spinova-radius-pill);
+  background-color: var(--spinova-orange);
+  color: var(--spinova-blanc);
+  font-family: var(--spinova-font-display);
+  font-style: italic;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.historique-btn:hover {
+  background-color: var(--spinova-orange-hover);
+}
+
+.historique-btn:focus-visible {
+  outline: 2px solid var(--spinova-focus);
+  outline-offset: 3px;
+}
