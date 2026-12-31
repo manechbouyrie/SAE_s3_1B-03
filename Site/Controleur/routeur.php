@@ -87,13 +87,8 @@ else {
     exit;
 }
 break;
-case 'panier' : if ($session) {
+case 'panier' :
     $ctrlPanier = new ControleurPanier(); $ctrlPanier->read();
-}
-else {
-    header('Location: index.php?route=connexion');
-    exit;
-}
 break;
 case 'do-suppression-compte' : if ($session) {
     $ctrlCompte = new ControleurCompte(); $ctrlCompte->do_SuppressionCompte();
@@ -123,8 +118,7 @@ case 'do-ajouter-panier' : if ($session) {
     $ctrlPanier = new ControleurPanier(); $ctrlPanier->do_Ajouter();
 }
 else {
-    header('Location: index.php?route=connexion');
-    exit;
+    $ctrlPanier = new ControleurPanier(); $ctrlPanier->do_AjouterNotConnected();
 }
 break;
 case 'do-vider-panier' : if ($session) {

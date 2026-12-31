@@ -58,15 +58,8 @@ if (!empty($_GET['msg'])){
                         required
                     >
                 </form>
-                <?php   
-                    if (!isset($_SESSION['acces']) || $_SESSION['acces'] !== 'yes') {
-                                echo '<a class="spinova-cart-btn" href="index.php?route=connexion" title="Panier" aria-label="Panier">';
-                            }
-                            else {
-                            
-                                echo '<a href="index.php?route=panier" class="spinova-cart-btn" title="Panier" aria-label="Panier">';
-                            }
-                    ?>
+                        <a href="index.php?route=panier" class="spinova-cart-btn" title="Panier" aria-label="Panier">
+
                     
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <circle cx="9" cy="21" r="1"></circle>

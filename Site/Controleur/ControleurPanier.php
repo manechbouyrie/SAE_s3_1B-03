@@ -10,7 +10,23 @@ class ControleurPanier {
     }
 
     public function read(): void {
+    if(isset($_SESSION['acces']) && $_SESSION['acces'] == 'yes'){
+        $session = True;
+    }
+    else{
+        $session = False;
+    }
+    if($session){
+        
         $panier = $this->modelePanier->getArticles($_SESSION['user']->getId());
+    }
+    else {
+    if(isset($_SESSION['panier'])){
+        $panier = $_SESSION['panier'];
+    }
+    else{$panier = new Panier([], []);}
+    }
+        
         if ($panier === null) {
             $_SESSION['changes_error'] = 'Panier indisponible pour le moment. Réessayez plus tard.';
             header('Location: index.php?route=home');
@@ -100,6 +116,28 @@ class ControleurPanier {
                 $_SESSION['changes_error'] = 'Produit introuvable.';
             } else {
                 $_SESSION['changes_error'] = 'Erreur lors de l\'ajout au panier.';
+            }
+        }
+        header('Location: index.php?route=panier');
+        exit;
+    }
+
+    public function do_AjouterNotConnected(): void {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $idProduit = (int) ($_POST['id_produit'] ?? 0);
+            if (!isset($_SESSION['panier'])){
+                $_SESSION['panier'] = new Panier([],[]);
+            }
+            $produit = $this->modelePanier->getProduitById($idProduit);
+            $deja = $_SESSION['panier']->getQuantites()[$idProduit] ?? 0;
+
+            if ($produit === null) {
+                $_SESSION['changes_error'] = 'Produit introuvable.';
+            } elseif ($deja + 1 > (int) $produit->getStock()) {
+                $_SESSION['changes_error'] = 'Stock insuffisant pour ajouter ce produit.';
+            } else {
+                $_SESSION['panier']->ajouterArticle($produit);
+                $_SESSION['changes_ok'] = 'Produit ajouté au panier.';
             }
         }
         header('Location: index.php?route=panier');

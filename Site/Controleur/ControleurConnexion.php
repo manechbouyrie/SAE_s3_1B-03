@@ -14,7 +14,7 @@ class ControleurConnexion {
     public function login(): void
     {
         if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
-            header('Location: index.php?route=login');
+            header('Location: index.php?route=connexion');
             exit;
         }
 
@@ -32,11 +32,20 @@ class ControleurConnexion {
         $compte = $modelConnexion->getCompteByEmail($identifiant, $mot_de_passe);
         
         if ($compte !== null) {
-            
             session_regenerate_id(true);
             unset($_SESSION['admin']);
             $_SESSION['user'] = $compte;
             $_SESSION['acces'] = 'yes';
+
+            // Le panier rempli avant la connexion passe dans le panier du compte
+            if (isset($_SESSION['panier'])) {
+                foreach ($_SESSION['panier']->getQuantites() as $idProduit => $quantite) {
+                    if ($modelConnexion->ajouterArticle($compte->getId(), $idProduit, $quantite) !== 'ok') {
+                        $_SESSION['changes_error'] = 'Certains articles n\'ont pas pu être ajoutés à votre panier (stock insuffisant ou indisponible).';
+                    }
+                }
+                unset($_SESSION['panier']);
+            }
 
             if ($souvenir) {
                 setcookie('identifiant_souvenu', $identifiant, [
